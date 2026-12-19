@@ -441,6 +441,22 @@ a[role="button"]:not([data-no-tactile]):active {
   animation: intro-pendulum-drop 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes intro-grid-breathe {
+  0%, 100% {
+    opacity: 0.92;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-12px, -12px, 0);
+  }
+}
+
+.intro-blueprint-grid {
+  animation: intro-grid-breathe 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 @keyframes ambDrift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -500,7 +516,8 @@ html[data-theme="dark"] .section-num-outline {
     display: none !important;
   }
 
-  .intro-pendulum-rig {
+  .intro-pendulum-rig,
+  .intro-blueprint-grid {
     animation: none !important;
   }
 }
