@@ -5,6 +5,7 @@ import { translations, LanguageMode } from '../data/translations';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { HeroDotMatrix } from './HeroDotMatrix';
 import { RoleFlipbook } from './hero/RoleFlipbook';
+import { VideoBackground } from './VideoBackground';
 
 interface HeroSectionProps {
   lang: LanguageMode;
@@ -329,8 +330,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       ref={heroRef}
       className="hero-ref-surface relative z-20 min-h-[100dvh] lg:h-[100dvh] w-full overflow-hidden rounded-b-[2rem] text-[var(--ink)]"
     >
+      {/* Ambient Full-Bleed Looping Video Background (scoped inside relative Hero behind UI) */}
+      <VideoBackground
+        mode="hero"
+        paused={paused || !heroInView}
+        videoClassName={
+          theme === 'dark'
+            ? 'opacity-65 transition-opacity duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+            : 'opacity-32 transition-opacity duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+        }
+        scrimClassName={
+          theme === 'dark'
+            ? 'bg-gradient-to-r from-[#141413]/70 via-[#141413]/45 to-[#141413]/30 transition-colors duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+            : 'bg-[#F6F7F4]/64 transition-colors duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+        }
+      />
+
       {/* Subtle 04 Dot Matrix Reveal + 08 Warped Grid Interactive Texture */}
-      <div className="pointer-events-none absolute inset-0 opacity-35" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 z-[1] opacity-35" aria-hidden="true">
         <HeroDotMatrix
           revealKey={revealKey}
           stagedDim={false}
@@ -342,7 +359,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Vertical soft top/bottom paper glow vignette */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`pointer-events-none absolute inset-0 z-[2] transition-opacity duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
           theme === 'dark'
             ? 'opacity-0'
             : 'bg-gradient-to-b from-[#F0ECE8]/35 via-transparent to-[#F0ECE8]/35 opacity-100'

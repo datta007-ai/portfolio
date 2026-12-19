@@ -469,6 +469,10 @@ html[data-theme="dark"] .section-num-outline {
   .story-amb-drift {
     animation: none !important;
   }
+
+  .bg-video-layer__media {
+    display: none !important;
+  }
 }
 
 

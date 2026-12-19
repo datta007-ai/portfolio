@@ -31,7 +31,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com; frame-src https://www.figma.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none';"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net; connect-src 'self' https://api.web3forms.com; frame-src https://www.figma.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none';"
         }
       ]
     },
