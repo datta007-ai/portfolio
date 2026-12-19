@@ -12,7 +12,9 @@ import {
   Languages,
   Layers,
   Mail,
+  Send,
 } from 'lucide-react';
+import { ReachOutBlueprintForm } from '../contact/ReachOutBlueprintForm';
 import {
   DisciplineDoorId,
   portfolioData,
@@ -508,7 +510,20 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
               <Languages className="h-3.5 w-3.5 text-[#E63946]" />
               <span>{translations[lang].dock.apps.nihongo.label}</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenWindow('contact')}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[#FF5A36] cursor-pointer"
+            >
+              <Send className="h-3.5 w-3.5 text-[#FF5A36]" />
+              <span>{translations[lang].apps.contact.reachOutBtn}</span>
+            </button>
           </div>
+
+          <section id="reach-out" aria-label={translations[lang].apps.contact.reachOut.heading} className="mt-10">
+            <ReachOutBlueprintForm lang={lang} variant="section" />
+          </section>
 
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 border-t border-[var(--border)] pt-12">
             <div>

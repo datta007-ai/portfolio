@@ -105,6 +105,51 @@
   inherits: true;
   initial-value: rgba(255, 255, 255, 0.45);
 }
+@property --bp-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #F6F7F4;
+}
+@property --bp-card {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #FFFFFF;
+}
+@property --bp-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0F172A;
+}
+@property --bp-navy {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1E2E4A;
+}
+@property --bp-navy-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #FFFFFF;
+}
+@property --bp-steel {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #334155;
+}
+@property --bp-muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #475569;
+}
+@property --bp-line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(30, 46, 74, 0.16);
+}
+@property --bp-grid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(30, 46, 74, 0.045);
+}
 
 @layer base {
   :root,
@@ -128,6 +173,16 @@
     --nav-studio-bg: rgba(251, 250, 248, 0.94);
     --story-center-glow: rgba(252, 250, 248, 0.88);
     --hero-watermark: rgba(255, 255, 255, 0.45);
+    --bp-bg: #F6F7F4;
+    --bp-card: #FFFFFF;
+    --bp-ink: #0F172A;
+    --bp-navy: #1E2E4A;
+    --bp-navy-ink: #FFFFFF;
+    --bp-steel: #334155;
+    --bp-muted: #475569;
+    --bp-line: rgba(30, 46, 74, 0.16);
+    --bp-grid: rgba(30, 46, 74, 0.045);
+    --bp-coral: #FF5A36;
     --bg-primary: var(--bg);
     --bg-white: var(--surface-subtle);
     --bg-alabaster: var(--bg);
@@ -157,6 +212,16 @@
     --nav-studio-bg: rgba(24, 23, 22, 0.94);
     --story-center-glow: rgba(24, 23, 22, 0.85);
     --hero-watermark: rgba(255, 255, 255, 0.06);
+    --bp-bg: #0E1626;
+    --bp-card: #152036;
+    --bp-ink: #F6F7F4;
+    --bp-navy: #F6F7F4;
+    --bp-navy-ink: #0F172A;
+    --bp-steel: #CBD5E1;
+    --bp-muted: #94A3B8;
+    --bp-line: rgba(148, 163, 184, 0.24);
+    --bp-grid: rgba(148, 163, 184, 0.07);
+    --bp-coral: #FF5A36;
   }
 
   html {
@@ -181,7 +246,16 @@
       --nav-stuck-bg 450ms cubic-bezier(0.16, 1, 0.3, 1),
       --nav-studio-bg 450ms cubic-bezier(0.16, 1, 0.3, 1),
       --story-center-glow 450ms cubic-bezier(0.16, 1, 0.3, 1),
-      --hero-watermark 450ms cubic-bezier(0.16, 1, 0.3, 1);
+      --hero-watermark 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      --bp-bg 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      --bp-card 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      --bp-ink 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      --bp-navy 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      --bp-navy-ink 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      --bp-steel 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      --bp-muted 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      --bp-line 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      --bp-grid 450ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   html,

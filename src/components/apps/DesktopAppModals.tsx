@@ -18,6 +18,7 @@ import {
   SQUASH_STRETCH_PRESS,
 } from '../../lib/motionPrinciples';
 import { translations, LanguageMode } from '../../data/translations';
+import { ReachOutBlueprintForm } from '../contact/ReachOutBlueprintForm';
 
 interface WindowLangProps {
   lang: LanguageMode;
@@ -186,70 +187,76 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-4 text-[var(--ink)]">
-      <div className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
-        <div>
-          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#E63946]" />
-            {t.emailLabel}
-          </span>
-          <p className="mt-2 font-mono-tech text-base sm:text-lg font-bold text-[var(--ink)] break-all">
-            {runtimeEmail}
+    <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-4 text-[var(--ink)]">
+      <ReachOutBlueprintForm lang={lang} variant="modal" />
+
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A36]" />
+              {t.emailLabel}
+            </span>
+            <p className="mt-1.5 font-mono-tech text-sm sm:text-base font-bold text-[var(--ink)] break-all">
+              {runtimeEmail}
+            </p>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            <motion.button
+              type="button"
+              data-no-tactile=""
+              onClick={handleCopy}
+              animate={copied && !prefersReducedMotion ? { scale: EXAGGERATED_POP_SCALE } : { scale: 1 }}
+              whileTap={prefersReducedMotion ? undefined : SQUASH_STRETCH_PRESS}
+              transition={EXAGGERATED_TRANSITION}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider cursor-pointer ${
+                copied
+                  ? 'bg-[#E63946] text-[#FFFFFF]'
+                  : 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF]'
+              }`}
+            >
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copied ? t.copiedBtn : t.copyBtn}</span>
+            </motion.button>
+
+            <button
+              type="button"
+              onClick={handleEmailLaunch}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              <span>{t.mailAppBtn}</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="flex-1 border border-[var(--border)] bg-[var(--surface-card)] p-4 flex flex-col justify-between gap-2.5">
+          <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
+            {t.channelsHeading}
           </p>
-        </div>
 
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <motion.button
-            type="button"
-            data-no-tactile=""
-            onClick={handleCopy}
-            animate={copied && !prefersReducedMotion ? { scale: EXAGGERATED_POP_SCALE } : { scale: 1 }}
-            whileTap={prefersReducedMotion ? undefined : SQUASH_STRETCH_PRESS}
-            transition={EXAGGERATED_TRANSITION}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider cursor-pointer ${
-              copied ? 'bg-[#E63946] text-[#FFFFFF]' : 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF]'
-            }`}
-          >
-            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            <span>{copied ? t.copiedBtn : t.copyBtn}</span>
-          </motion.button>
-
-          <button
-            type="button"
-            onClick={handleEmailLaunch}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
-          >
-            <Mail className="h-3.5 w-3.5" />
-            <span>{t.mailAppBtn}</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="border border-[var(--border)] bg-[var(--surface-card)] p-4 flex flex-col justify-between gap-2.5">
-        <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
-          {t.channelsHeading}
-        </p>
-
-        <div className="space-y-2">
-          {channels.map((ch) => {
-            const href = getAllowlistedLink(ch.linkKey);
-            return (
-              <a
-                key={ch.label}
-                href={href}
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 hover:border-[#E63946]"
-              >
-                <div>
-                  <span className="block text-sm font-bold text-[var(--ink)]">{ch.label}</span>
-                  <span className="font-mono-tech text-[10px] text-[var(--mute)]">{ch.sub}</span>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink)] group-hover:border-[#E63946] group-hover:text-[#E63946]">
-                  {t.platformOpen} <ArrowUpRight className="h-3 w-3" />
-                </span>
-              </a>
-            );
-          })}
+          <div className="space-y-2">
+            {channels.map((ch) => {
+              const href = getAllowlistedLink(ch.linkKey);
+              return (
+                <a
+                  key={ch.label}
+                  href={href}
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 hover:border-[#E63946]"
+                >
+                  <div>
+                    <span className="block text-sm font-bold text-[var(--ink)]">{ch.label}</span>
+                    <span className="font-mono-tech text-[10px] text-[var(--mute)]">{ch.sub}</span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink)] group-hover:border-[#E63946] group-hover:text-[#E63946]">
+                    {t.platformOpen} <ArrowUpRight className="h-3 w-3" />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

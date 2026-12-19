@@ -15,10 +15,29 @@ function resolveSiteUrl(mode: string): string {
   return raw.replace(/\/+$/, '');
 }
 
+function resolveWeb3FormsKey(mode: string): string {
+  const procEnv =
+    (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+  const loaded = loadEnv(mode, '.', '');
+  return (
+    loaded.VITE_WEB3FORMS_KEY ||
+    procEnv.VITE_WEB3FORMS_KEY ||
+    loaded.NEXT_PUBLIC_WEB3FORMS_KEY ||
+    procEnv.NEXT_PUBLIC_WEB3FORMS_KEY ||
+    loaded.NEXT_WEB3FORMS_KEY ||
+    procEnv.NEXT_WEB3FORMS_KEY ||
+    ''
+  ).trim();
+}
+
 export default defineConfig(({ mode }) => {
   const siteUrl = resolveSiteUrl(mode);
+  const web3formsKey = resolveWeb3FormsKey(mode);
 
   return {
+    define: {
+      'import.meta.env.VITE_WEB3FORMS_KEY': JSON.stringify(web3formsKey),
+    },
     plugins: [
       react(),
       tailwindcss(),
