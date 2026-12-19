@@ -1,0 +1,593 @@
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type Lenis from 'lenis';
+import { ArrowUp } from 'lucide-react';
+import type { DisciplineDoorId, SelectedWorkItem, WindowId } from './data/portfolioData';
+import { ensureJaTranslations, LanguageMode, translations } from './data/translations';
+import { getValidatedLanguage, saveValidatedLanguage } from './lib/security';
+import type { LaunchOriginOffset } from './lib/motionPrinciples';
+import { useAnyExternalScrollLock } from './lib/scrollLock';
+import { IntroGate } from './components/intro/IntroGate';
+import { Navbar } from './components/Navbar';
+import type { DoorNavigationCommand, ScrollTargetId } from './components/doors/DoorsShowcaseSection';
+
+const HeroSection = lazy(() =>
+  import('./components/HeroSection').then((m) => ({ default: m.HeroSection }))
+);
+
+const MotionShell = lazy(() =>
+  import('./components/MotionShell').then((m) => ({ default: m.MotionShell }))
+);
+const PullCordSwitch = lazy(() =>
+  import('./components/controls/PullCordSwitch').then((m) => ({ default: m.PullCordSwitch }))
+);
+
+const EditorialSections = lazy(() =>
+  import('./components/sections/EditorialSections').then((m) => ({ default: m.EditorialSections }))
+);
+const FullscreenMenuOverlay = lazy(() =>
+  import('./components/controls/FullscreenMenuOverlay').then((m) => ({
+    default: m.FullscreenMenuOverlay,
+  }))
+);
+const AbilityCardModal = lazy(() =>
+  import('./components/modals/AbilityCardModal').then((m) => ({ default: m.AbilityCardModal }))
+);
+const CaseStudyModal = lazy(() =>
+  import('./components/CaseStudyModal').then((m) => ({ default: m.CaseStudyModal }))
+);
+const AppWindowManager = lazy(() =>
+  import('./components/AppWindowManager').then((m) => ({ default: m.AppWindowManager }))
+);
+
+function shouldSkipIntroOnLoad(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dismissed = sessionStorage.getItem('portfolio_intro_dismissed') === '1';
+    const hasDoorDeepLink = /^#(web|app|uiux|graphic)$/.test(window.location.hash);
+    return reduced || dismissed || hasDoorDeepLink;
+  } catch {
+    return false;
+  }
+}
+
+export function App() {
+  const [introOpen, setIntroOpen] = useState<boolean>(() => !shouldSkipIntroOnLoad());
+  const [heroMounted, setHeroMounted] = useState<boolean>(() => shouldSkipIntroOnLoad());
+  const [introDismissed, setIntroDismissed] = useState<boolean>(() => shouldSkipIntroOnLoad());
+  const [flipState, setFlipState] = useState<unknown>(null);
+  const [revealKey, setRevealKey] = useState<number>(0);
+
+  const [lang, setLang] = useState<LanguageMode>('en');
+  const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
+  const [activeCaseStudy, setActiveCaseStudy] = useState<SelectedWorkItem | null>(null);
+  const [doorWorkspaceOpen, setDoorWorkspaceOpen] = useState<boolean>(false);
+  const [activeDoorId, setActiveDoorId] = useState<DisciplineDoorId | null>(null);
+  const [doorCommand, setDoorCommand] = useState<DoorNavigationCommand | null>(null);
+  const [fullscreenMenuOpen, setFullscreenMenuOpen] = useState<boolean>(false);
+  const [abilityCardOpen, setAbilityCardOpen] = useState<boolean>(false);
+  const [studioDark, setStudioDark] = useState<boolean>(false);
+
+  const [openApps, setOpenApps] = useState<WindowId[]>([]);
+  const [minimizedApps, setMinimizedApps] = useState<WindowId[]>([]);
+  const [windowOrder, setWindowOrder] = useState<WindowId[]>([]);
+  const [focusedApp, setFocusedApp] = useState<WindowId | null>(null);
+  const [originMap, setOriginMap] = useState<Partial<Record<WindowId, LaunchOriginOffset>>>({});
+
+  const lenisRef = useRef<Lenis | null>(null);
+  const scrollTriggerRefreshRef = useRef<(() => void) | null>(null);
+  const savedHomeScrollYRef = useRef<number | null>(null);
+  const prevDoorWorkspaceOpenRef = useRef<boolean>(false);
+  const [studioHostEl, setStudioHostEl] = useState<HTMLElement | null>(null);
+  const externalScrollLocked = useAnyExternalScrollLock();
+
+  useEffect(() => {
+    if (getValidatedLanguage() === 'ja') {
+      void ensureJaTranslations().then(() => setLang('ja'));
+    }
+  }, []);
+
+  const handleSetLang = useCallback((next: LanguageMode) => {
+    saveValidatedLanguage(next);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = next;
+    }
+    if (next === 'ja') {
+      void ensureJaTranslations().then(() => setLang('ja'));
+      return;
+    }
+    setLang(next);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+
+    // Load heavy CJK Noto Sans JP font stylesheet strictly on demand when JA mode is activated
+    if (lang === 'ja' && typeof document !== 'undefined') {
+      const jpFontId = 'studio-jp-fonts';
+      if (!document.getElementById(jpFontId)) {
+        const link = document.createElement('link');
+        link.id = jpFontId;
+        link.rel = 'stylesheet';
+        link.href =
+          'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap';
+        document.head.appendChild(link);
+      }
+    }
+  }, [lang]);
+
+  // Reflect pull-cord studio lamp polarity cleanly without disturbing default warm stone palette
+  useEffect(() => {
+    if (studioDark) {
+      document.documentElement.setAttribute('data-studio-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-studio-theme');
+    }
+    return () => {
+      document.documentElement.removeAttribute('data-studio-theme');
+    };
+  }, [studioDark]);
+
+  // Dynamically load & sync Lenis + ScrollTrigger only after IntroGate closes (zero blocking boot cost)
+  useEffect(() => {
+    if (!introDismissed) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    let cancelled = false;
+    let cleanup: (() => void) | null = null;
+    const raf = window.requestAnimationFrame(() => {
+      void Promise.all([import('lenis'), import('gsap'), import('gsap/ScrollTrigger')]).then(
+        ([{ default: LenisCtor }, { default: gsapMod }, { ScrollTrigger: ScrollTriggerMod }]) => {
+          if (cancelled) return;
+          gsapMod.registerPlugin(ScrollTriggerMod);
+          const lenis = new LenisCtor({
+            duration: 1.15,
+            smoothWheel: true,
+            allowNestedScroll: true,
+            prevent: (node) => Boolean(node?.closest?.('[data-lenis-prevent]')),
+          });
+          lenisRef.current = lenis;
+          scrollTriggerRefreshRef.current = () => ScrollTriggerMod.refresh();
+
+          lenis.on('scroll', ScrollTriggerMod.update);
+          const tick = (time: number) => {
+            lenis.raf(time * 1000);
+          };
+          gsapMod.ticker.add(tick);
+          gsapMod.ticker.lagSmoothing(0);
+
+          cleanup = () => {
+            gsapMod.ticker.remove(tick);
+            lenis.destroy();
+            lenisRef.current = null;
+            scrollTriggerRefreshRef.current = null;
+          };
+        }
+      );
+    });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf);
+      cleanup?.();
+    };
+  }, [introDismissed]);
+
+  // Show subtle circular Back-to-top button once scrolled down (rAF-throttled)
+  useEffect(() => {
+    let raf = 0;
+    const syncBackTop = () => {
+      raf = 0;
+      const vh = window.innerHeight || 800;
+      const next = window.scrollY > vh * 0.45;
+      setShowBackToTop((prev) => (prev === next ? prev : next));
+    };
+    const scheduleSync = () => {
+      if (raf !== 0) return;
+      raf = window.requestAnimationFrame(syncBackTop);
+    };
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    return () => {
+      if (raf !== 0) window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
+    };
+  }, [doorWorkspaceOpen]);
+
+  const handleDismissIntro = useCallback((capturedFlip?: unknown) => {
+    if (capturedFlip) {
+      setFlipState(capturedFlip);
+    }
+    setHeroMounted(true);
+    setIntroOpen(false);
+    setIntroDismissed(true);
+    setRevealKey((k) => k + 1);
+  }, []);
+
+  const handleConsumeFlipState = useCallback(() => {
+    setFlipState(null);
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    setFlipState(null);
+    setIntroOpen(true);
+  }, []);
+
+  const executeDirectScroll = useCallback((id: ScrollTargetId) => {
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    lenisRef.current?.start();
+
+    window.requestAnimationFrame(() => {
+      lenisRef.current?.resize();
+      if (id === 'top') {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { force: true, duration: 0.72 });
+        } else {
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              ? 'auto'
+              : 'smooth',
+          });
+        }
+        return;
+      }
+
+      const target = document.getElementById(id);
+      if (!target) return;
+      const topPos = Math.max(
+        0,
+        target.getBoundingClientRect().top + window.scrollY - (id === 'doors' ? 12 : 72)
+      );
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(topPos, { force: true, duration: 0.75 });
+      } else {
+        window.scrollTo({
+          top: topPos,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+        });
+      }
+    });
+  }, []);
+
+  const handleRequestFocusDoors = useCallback(() => {
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    lenisRef.current?.start();
+    lenisRef.current?.resize();
+    const target = document.getElementById('doors');
+    if (!target) return;
+    const topPos = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 24);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(topPos, { force: true, duration: 0.34 });
+    } else {
+      window.scrollTo({
+        top: topPos,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth',
+      });
+    }
+  }, []);
+
+  const handleScrollToSection = useCallback(
+    (id: ScrollTargetId) => {
+      if (doorWorkspaceOpen) {
+        // Exit current room cleanly back to hallway first, then scroll to destination
+        setDoorCommand((prev) => ({ type: 'exit_to', target: id, seq: (prev?.seq ?? 0) + 1 }));
+      } else {
+        executeDirectScroll(id);
+      }
+    },
+    [doorWorkspaceOpen, executeDirectScroll]
+  );
+
+  const handleOpenDoorDirect = useCallback((doorId: DisciplineDoorId) => {
+    setDoorCommand((prev) => ({ type: 'open', doorId, seq: (prev?.seq ?? 0) + 1 }));
+  }, []);
+
+  const handleDoorWorkspaceOpenChange = useCallback(
+    (isOpen: boolean, capturedHomeScrollY?: number) => {
+      if (isOpen && typeof capturedHomeScrollY === 'number' && capturedHomeScrollY > 0) {
+        savedHomeScrollYRef.current = capturedHomeScrollY;
+      }
+      setDoorWorkspaceOpen(isOpen);
+    },
+    []
+  );
+
+  // Sync root window scroll synchronously when swapping between Home hallway and window-scrolled Door Studio
+  useLayoutEffect(() => {
+    const wasOpen = prevDoorWorkspaceOpenRef.current;
+    prevDoorWorkspaceOpenRef.current = doorWorkspaceOpen;
+
+    if (!wasOpen && doorWorkspaceOpen) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+      lenisRef.current?.resize();
+      return;
+    }
+
+    if (wasOpen && !doorWorkspaceOpen) {
+      const doorsEl = document.getElementById('doors');
+      const fallbackDoorsY = doorsEl
+        ? Math.max(0, doorsEl.getBoundingClientRect().top + window.scrollY - 24)
+        : 0;
+      const restoreY =
+        savedHomeScrollYRef.current !== null && savedHomeScrollYRef.current > 0
+          ? savedHomeScrollYRef.current
+          : fallbackDoorsY;
+      window.scrollTo({ top: restoreY, behavior: 'auto' });
+      lenisRef.current?.scrollTo(restoreY, { immediate: true, force: true });
+      lenisRef.current?.resize();
+      scrollTriggerRefreshRef.current?.();
+    }
+  }, [doorWorkspaceOpen]);
+
+  // Lock background scroll (html + body) & Lenis smooth wheel ONLY while a modal or transition veil is open
+  const anyModalOrTransitionLock =
+    fullscreenMenuOpen ||
+    abilityCardOpen ||
+    Boolean(activeCaseStudy) ||
+    externalScrollLocked;
+
+  useEffect(() => {
+    if (anyModalOrTransitionLock) {
+      lenisRef.current?.stop();
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenisRef.current?.start();
+      window.requestAnimationFrame(() => lenisRef.current?.resize());
+    }
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    };
+  }, [anyModalOrTransitionLock]);
+
+  const focusApp = useCallback((id: WindowId) => {
+    setFocusedApp(id);
+    setWindowOrder((prev) => [...prev.filter((item) => item !== id), id]);
+  }, []);
+
+  const handleOpenWindow = useCallback(
+    (id: WindowId, origin?: LaunchOriginOffset) => {
+      if (origin) {
+        setOriginMap((prev) => ({ ...prev, [id]: origin }));
+      }
+      setOpenApps((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      setMinimizedApps((prev) => prev.filter((item) => item !== id));
+      focusApp(id);
+    },
+    [focusApp]
+  );
+
+  const handleCloseApp = useCallback(
+    (id: WindowId) => {
+      setOpenApps((prev) => prev.filter((item) => item !== id));
+      setMinimizedApps((prev) => prev.filter((item) => item !== id));
+      setWindowOrder((prev) => {
+        const next = prev.filter((item) => item !== id);
+        setFocusedApp((current) => {
+          if (current !== id) return current;
+          const visibleNext = next.filter((item) => !minimizedApps.includes(item));
+          return visibleNext[visibleNext.length - 1] ?? null;
+        });
+        return next;
+      });
+    },
+    [minimizedApps]
+  );
+
+  const handleMinimizeApp = useCallback(
+    (id: WindowId) => {
+      setMinimizedApps((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      setFocusedApp((current) => {
+        if (current !== id) return current;
+        const visibleRemaining = windowOrder.filter(
+          (item) => item !== id && openApps.includes(item) && !minimizedApps.includes(item)
+        );
+        return visibleRemaining[visibleRemaining.length - 1] ?? null;
+      });
+    },
+    [windowOrder, openApps, minimizedApps]
+  );
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        introOpen ||
+        activeCaseStudy ||
+        doorWorkspaceOpen ||
+        anyModalOrTransitionLock ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.shiftKey
+      )
+        return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const key = e.key.toLowerCase();
+      if (key === 'p') {
+        e.preventDefault();
+        handleOpenWindow('projects');
+      } else if (key === 'l') {
+        e.preventDefault();
+        handleOpenWindow('linkedin');
+      } else if (key === 'g') {
+        e.preventDefault();
+        handleOpenWindow('github');
+      } else if (key === 'r') {
+        e.preventDefault();
+        handleOpenWindow('resume');
+      } else if (key === 'a') {
+        e.preventDefault();
+        handleOpenWindow('about_txt');
+      } else if (key === 'c') {
+        e.preventDefault();
+        handleOpenWindow('contact');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [introOpen, activeCaseStudy, doorWorkspaceOpen, anyModalOrTransitionLock, handleOpenWindow]);
+
+  return (
+    <div
+      className={`studio-canvas relative min-h-screen w-full bg-[#E8E4E0] text-[#1A1818] selection:bg-[#E63946] selection:text-[#FFFFFF] ${
+        lang === 'ja' ? 'font-jp' : ''
+      }`}
+    >
+      <IntroGate
+        isOpen={introOpen}
+        lang={lang}
+        onStartExit={() => setHeroMounted(true)}
+        onDismiss={handleDismissIntro}
+      />
+
+      {/* Hanging Wooden Pull-Cord Switch (Hides gracefully inside doors & modals) */}
+      {introDismissed && !doorWorkspaceOpen && !anyModalOrTransitionLock && (
+        <Suspense fallback={null}>
+          <MotionShell>
+            <PullCordSwitch
+              isDark={studioDark}
+              ariaLabel={translations[lang].headerExt.pullCordAria}
+              onToggle={() => setStudioDark((prev) => !prev)}
+            />
+          </MotionShell>
+        </Suspense>
+      )}
+
+      <Navbar
+        lang={lang}
+        introDismissed={introDismissed}
+        flipState={flipState}
+        activeDoorId={activeDoorId}
+        inDoorStudio={doorWorkspaceOpen}
+        onConsumeFlipState={handleConsumeFlipState}
+        onSetLang={handleSetLang}
+        onReplayIntro={handleReplayIntro}
+        onOpenFullscreenMenu={() => setFullscreenMenuOpen(true)}
+        onOpenDoorDirect={handleOpenDoorDirect}
+        onScrollToSection={handleScrollToSection}
+      />
+
+      <main ref={setStudioHostEl} className="relative w-full">
+        <div className={doorWorkspaceOpen ? 'hidden' : 'block'}>
+          {heroMounted ? (
+            <Suspense fallback={<div className="min-h-[100dvh] w-full bg-[#E8E4E0]" />}>
+              <HeroSection
+                lang={lang}
+                introDismissed={introDismissed}
+                revealKey={revealKey}
+                paused={doorWorkspaceOpen || anyModalOrTransitionLock || introOpen}
+                onOpenAbilityCard={() => setAbilityCardOpen(true)}
+                onNavigateSection={(sec) => handleScrollToSection(sec)}
+              />
+            </Suspense>
+          ) : (
+            <div className="min-h-[100dvh] w-full bg-[#E8E4E0]" aria-hidden="true" />
+          )}
+
+          {introDismissed && (
+            <Suspense fallback={null}>
+              <MotionShell>
+                <EditorialSections
+                  lang={lang}
+                  doorCommand={doorCommand}
+                  isDoorStudioOpen={doorWorkspaceOpen}
+                  studioHostEl={studioHostEl}
+                  onActiveDoorChange={setActiveDoorId}
+                  onDoorWorkspaceOpenChange={handleDoorWorkspaceOpenChange}
+                  onRequestFocusDoors={handleRequestFocusDoors}
+                  onExitNavigationComplete={executeDirectScroll}
+                  onOpenDoorDirect={handleOpenDoorDirect}
+                  onNavigateSection={(sec) => handleScrollToSection(sec)}
+                  onSelectCaseStudy={setActiveCaseStudy}
+                  onOpenWindow={handleOpenWindow}
+                />
+              </MotionShell>
+            </Suspense>
+          )}
+        </div>
+      </main>
+
+      {/* Floating Bottom-Right Back-to-Top Arrow when scrolled down */}
+      {showBackToTop && !anyModalOrTransitionLock && introDismissed && (
+        <button
+          type="button"
+          onClick={() => executeDirectScroll('top')}
+          aria-label={translations[lang].headerExt.backToTop}
+          title={translations[lang].headerExt.backToTop}
+          className="no-print fixed bottom-6 right-6 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#1A1818] text-[#FBFAF8] shadow-[0_12px_28px_rgba(26,24,24,0.3)] transition hover:bg-[#E63946] hover:scale-105 cursor-pointer"
+        >
+          <ArrowUp className="h-4 w-4" />
+        </button>
+      )}
+
+      <Suspense fallback={null}>
+        <MotionShell>
+          {fullscreenMenuOpen && (
+            <FullscreenMenuOverlay
+              isOpen={fullscreenMenuOpen}
+              lang={lang}
+              onClose={() => setFullscreenMenuOpen(false)}
+              onNavigateSection={(target) => handleScrollToSection(target)}
+              onOpenDoorDirect={handleOpenDoorDirect}
+            />
+          )}
+
+          {abilityCardOpen && (
+            <AbilityCardModal
+              isOpen={abilityCardOpen}
+              lang={lang}
+              onClose={() => setAbilityCardOpen(false)}
+            />
+          )}
+
+          {activeCaseStudy && (
+            <CaseStudyModal
+              item={activeCaseStudy}
+              lang={lang}
+              onClose={() => setActiveCaseStudy(null)}
+            />
+          )}
+
+          {openApps.length > 0 && (
+            <AppWindowManager
+              lang={lang}
+              openApps={openApps}
+              minimizedApps={minimizedApps}
+              focusedApp={focusedApp}
+              windowOrder={windowOrder}
+              originMap={originMap}
+              onFocusApp={focusApp}
+              onCloseApp={handleCloseApp}
+              onMinimizeApp={handleMinimizeApp}
+              onReplayIntro={handleReplayIntro}
+            />
+          )}
+        </MotionShell>
+      </Suspense>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 680" fill="none">
+  <defs>
+    <!-- Studio Rim & Key Lighting Gradients -->
+    <linearGradient id="jacketGrad" x1="80" y1="420" x2="440" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27272A" />
+      <stop offset="45%" stop-color="#17171A" />
+      <stop offset="100%" stop-color="#0E0E10" />
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="260" y1="390" x2="260" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1E22" />
+      <stop offset="100%" stop-color="#0A0A0B" />
+    </linearGradient>
+    <linearGradient id="skinLight" x1="175" y1="150" x2="345" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7D5CE" />
+      <stop offset="52%" stop-color="#A6A39B" />
+      <stop offset="100%" stop-color="#6A6862" />
+    </linearGradient>
+    <linearGradient id="neckShadow" x1="260" y1="320" x2="260" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A4844" />
+      <stop offset="45%" stop-color="#7B7872" />
+      <stop offset="100%" stop-color="#3C3B38" />
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="170" y1="70" x2="350" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2C2C30" />
+      <stop offset="60%" stop-color="#141417" />
+      <stop offset="100%" stop-color="#0B0B0D" />
+    </linearGradient>
+    <linearGradient id="rimHighlight" x1="130" y1="120" x2="250" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFEEE9" stop-opacity="0.72" />
+      <stop offset="60%" stop-color="#EFEEE9" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#EFEEE9" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="redRim" x1="420" y1="190" x2="350" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E63946" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#E63946" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="cheekLight" cx="0.35" cy="0.42" r="0.55">
+      <stop offset="0%" stop-color="#EFEEE9" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#EFEEE9" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="fadeBottom" x1="260" y1="540" x2="260" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C0C0C" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0C0C0C" stop-opacity="0.96" />
+    </linearGradient>
+  </defs>
+
+  <!-- Shoulders / Minimalist Architectural Jacket Silhouette (Transparent Outside) -->
+  <path
+    d="M42 680 C48 595, 62 516, 98 476 C132 438, 184 424, 214 416 L306 416 C336 424, 388 438, 422 476 C458 516, 472 595, 478 680 Z"
+    fill="url(#jacketGrad)"
+  />
+
+  <!-- Subtle Jacket Rim Lighting -->
+  <path
+    d="M44 678 C50 595, 64 518, 99 478 C132 440, 184 426, 214 418"
+    stroke="url(#rimHighlight)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M476 678 C470 595, 456 518, 421 478 C388 440, 336 426, 306 418"
+    stroke="url(#redRim)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- Inner Mock-Neck / Turtleneck -->
+  <path
+    d="M206 404 C206 392, 224 388, 260 388 C296 388, 314 392, 314 404 L322 505 L260 640 L198 505 Z"
+    fill="url(#shirtGrad)"
+    stroke="#EFEEE9"
+    stroke-opacity="0.12"
+    stroke-width="1"
+  />
+
+  <!-- Tailored Lapels -->
+  <path
+    d="M208 416 L168 486 L192 504 L172 522 L242 652 L208 416 Z"
+    fill="#19191D"
+    stroke="#EFEEE9"
+    stroke-opacity="0.14"
+    stroke-width="1"
+  />
+  <path
+    d="M312 416 L352 486 L328 504 L348 522 L278 652 L312 416 Z"
+    fill="#121215"
+    stroke="#EFEEE9"
+    stroke-opacity="0.1"
+    stroke-width="1"
+  />
+
+  <!-- Minimalist Hanko Vermilion Lapel Pin -->
+  <rect x="180" y="534" width="10" height="10" rx="1.5" fill="#E63946" />
+  <line x1="185" y1="536.5" x2="185" y2="541.5" stroke="#EFEEE9" stroke-width="1" />
+  <line x1="182.5" y1="539" x2="187.5" y2="539" stroke="#EFEEE9" stroke-width="1" />
+
+  <!-- Neck & Clavicle -->
+  <path
+    d="M217 318 L212 406 C212 426, 236 436, 260 436 C284 436, 308 426, 308 406 L303 318 Z"
+    fill="url(#neckShadow)"
+  />
+  <!-- Jawline cast shadow on neck -->
+  <path
+    d="M216 320 C226 355, 245 370, 260 370 C276 370, 294 355, 304 320 C290 342, 276 352, 260 352 C244 352, 230 342, 216 320 Z"
+    fill="#1B1B1D"
+    fill-opacity="0.65"
+  />
+
+  <!-- Ears -->
+  <path
+    d="M174 224 C162 224, 159 250, 165 268 C169 278, 177 282, 182 276 Z"
+    fill="#9E9B93"
+    stroke="#EFEEE9"
+    stroke-opacity="0.25"
+    stroke-width="0.8"
+  />
+  <path
+    d="M346 224 C358 224, 361 250, 355 268 C351 278, 343 282, 338 276 Z"
+    fill="#65635D"
+  />
+
+  <!-- Sculpted Head / Face -->
+  <path
+    d="M176 190 C176 125, 212 96, 260 96 C308 96, 344 125, 344 190 C344 246, 336 286, 315 314 C298 336, 276 346, 260 346 C244 346, 222 336, 205 314 C184 286, 176 246, 176 190 Z"
+    fill="url(#skinLight)"
+  />
+  <!-- Editorial Cheek Key Light -->
+  <ellipse cx="222" cy="236" rx="46" ry="68" fill="url(#cheekLight)" />
+
+  <!-- Subtle Jaw & Cheekbone Shadowing (Editorial High-Contrast Studio) -->
+  <path
+    d="M294 176 C318 190, 334 226, 332 268 C328 298, 304 328, 264 344 C284 334, 304 310, 312 280 C318 250, 314 210, 294 176 Z"
+    fill="#242321"
+    fill-opacity="0.45"
+  />
+
+  <!-- Brows -->
+  <path d="M204 205 C216 198, 232 199, 244 204" stroke="#18181B" stroke-width="4.2" stroke-linecap="round" />
+  <path d="M276 204 C288 199, 304 198, 316 205" stroke="#141417" stroke-width="4.2" stroke-linecap="round" />
+
+  <!-- Nose Bridge & Shadow -->
+  <path d="M258 206 L252 256 C250 262, 256 266, 264 265" stroke="#363532" stroke-width="2" stroke-linecap="round" />
+  <path d="M259 208 L266 262 L273 259 C269 242, 265 224, 262 208 Z" fill="#4B4945" fill-opacity="0.45" />
+
+  <!-- Minimalist Architectural Eyewear (Wireframe + Subtle Reflection) -->
+  <g stroke="#141417" stroke-width="2.6">
+    <rect x="196" y="213" width="52" height="34" rx="8" fill="#EFEEE9" fill-opacity="0.06" />
+    <rect x="272" y="213" width="52" height="34" rx="8" fill="#EFEEE9" fill-opacity="0.06" />
+    <path d="M248 227 C254 224, 266 224, 272 227" />
+    <line x1="176" y1="226" x2="196" y2="227" />
+    <line x1="324" y1="227" x2="344" y2="226" />
+  </g>
+  <!-- Eyewear specular diagonal reflections -->
+  <line x1="205" y1="219" x2="215" y2="241" stroke="#EFEEE9" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="281" y1="219" x2="291" y2="241" stroke="#EFEEE9" stroke-opacity="0.24" stroke-width="1.5" stroke-linecap="round" />
+
+  <!-- Calm Gaze Behind Frames -->
+  <g>
+    <ellipse cx="222" cy="229" rx="7" ry="4" fill="#18181B" />
+    <circle cx="220" cy="228" r="1.4" fill="#EFEEE9" />
+    <ellipse cx="298" cy="229" rx="7" ry="4" fill="#141417" />
+    <circle cx="296" cy="228" r="1.4" fill="#EFEEE9" />
+  </g>
+
+  <!-- Subtle Mouth Expression -->
+  <path d="M241 292 C252 296, 268 296, 279 292" stroke="#363430" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M249 299 C256 301, 264 301, 271 299" stroke="#22211E" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
+
+  <!-- Styled Textured Hair -->
+  <path
+    d="M172 198 C166 154, 178 106, 212 84 C236 68, 286 68, 314 88 C346 112, 356 158, 348 198 C343 176, 336 154, 318 142 C292 125, 250 130, 224 148 C200 164, 184 176, 172 198 Z"
+    fill="url(#hairGrad)"
+  />
+  <!-- Hair Side Sweeps -->
+  <path
+    d="M196 122 C226 98, 284 96, 318 124 C290 118, 240 120, 206 144"
+    stroke="#EFEEE9"
+    stroke-opacity="0.18"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M174 196 C172 152, 188 106, 226 84"
+    stroke="url(#rimHighlight)"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
+
+  <!-- Soft Editorial Bottom Vignette Blend into Hero Base -->
+  <rect x="0" y="540" width="520" height="140" fill="url(#fadeBottom)" />
+</svg>

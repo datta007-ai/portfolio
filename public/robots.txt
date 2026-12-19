@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://datta-ayyagari.vercel.app/sitemap.xml
