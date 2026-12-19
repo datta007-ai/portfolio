@@ -1,8 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight } from 'lucide-react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { portfolioProfile } from '../../data/portfolioProfile';
-import { LanguageMode, translations } from '../../data/translations';
+import { useVerlet } from '../../hooks/useVerlet';
+import { translations, LanguageMode } from '../../data/translations';
+import { Lanyard } from './Lanyard';
+import { InkFlower } from './InkFlower';
+import { AgentCursors } from './AgentCursors';
+import { BootLog } from './BootLog';
 
 interface IntroGateProps {
   isOpen: boolean;
@@ -11,63 +14,98 @@ interface IntroGateProps {
   onDismiss: (flipState?: unknown) => void;
 }
 
-const PULL_THRESHOLD_PX = 110;
-const MAX_VISUAL_PULL_PX = 170;
+const PORT_LINES = ['PORT', 'FO', 'LIO'] as const;
+const LEFT_CAPTION = ['This', 'is', 'my'] as const;
+const INITIAL_LEFT_WORDS_STYLE: React.CSSProperties = {
+  opacity: 0.05,
+  transform: 'translate3d(0, 12px, 0)',
+};
+const INITIAL_GATE_LETTER_STYLE: React.CSSProperties = {
+  opacity: 0.92,
+  transform: 'translate3d(0, 24%, 0)',
+};
 
 export const IntroGate: React.FC<IntroGateProps> = ({ isOpen, lang, onStartExit, onDismiss }) => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const t = translations[lang].intro;
-  const profile = portfolioProfile;
 
-  const [pullY, setPullY] = useState(0);
-  const [dragging, setDragging] = useState(false);
-  const [exiting, setExiting] = useState(false);
-  const [entered, setEntered] = useState(false);
+  const gateRef = useRef<HTMLDivElement | null>(null);
+  const leftWordsRef = useRef<HTMLDivElement | null>(null);
+  const portWordRef = useRef<HTMLDivElement | null>(null);
+  const bigMaskRef = useRef<HTMLDivElement | null>(null);
 
-  const exitingRef = useRef(false);
-  const draggingRef = useRef(false);
-  const startPointerYRef = useRef(0);
-  const activePointerIdRef = useRef<number | null>(null);
-  const exitTimerRef = useRef<number>(0);
+  const tickerListenersRef = useRef<Set<(dt: number) => void>>(new Set());
+  const elapsedRef = useRef<number>(0);
+  const hasInteractedRef = useRef<boolean>(false);
+  const exitingRef = useRef<boolean>(false);
+  const exitElapsedRef = useRef<number>(0);
+  const autoPullTimerRef = useRef<number>(0);
+  const autoPullStartPosRef = useRef<{ x: number; y: number } | null>(null);
+  const autoPullDomRef = useRef<HTMLDivElement | null>(null);
 
-  // Immediately skip overlay under prefers-reduced-motion
+  const [bloomActive, setBloomActive] = useState<boolean>(false);
+  const [cursorsActive, setCursorsActive] = useState<boolean>(false);
+  const [showHintChip, setShowHintChip] = useState<boolean>(false);
+  const [isExiting, setIsExiting] = useState<boolean>(false);
+  const [fadeOutFlowers, setFadeOutFlowers] = useState<number>(0);
+  const [ariaStatus, setAriaStatus] = useState<string>('Portfolio intro initializing.');
+  const [autoPullActive, setAutoPullActive] = useState<boolean>(false);
+
   useEffect(() => {
     if (isOpen && prefersReducedMotion) {
       try {
         sessionStorage.setItem('portfolio_intro_dismissed', '1');
       } catch {
-        // Ignore storage errors
+        // Ignore storage failures
       }
       onDismiss(null);
     }
   }, [isOpen, prefersReducedMotion, onDismiss]);
 
-  // Reset interactive state whenever intro opens cleanly
-  useEffect(() => {
-    if (!isOpen || prefersReducedMotion) return;
-    exitingRef.current = false;
-    draggingRef.current = false;
-    activePointerIdRef.current = null;
-    setPullY(0);
-    setDragging(false);
-    setExiting(false);
-    setEntered(false);
-
-    const raf = window.requestAnimationFrame(() => {
-      setEntered(true);
-    });
+  const registerTicker = useCallback((fn: (dt: number) => void) => {
+    tickerListenersRef.current.add(fn);
     return () => {
-      window.cancelAnimationFrame(raf);
-      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+      tickerListenersRef.current.delete(fn);
     };
-  }, [isOpen, prefersReducedMotion]);
+  }, []);
 
-  const dismissIntro = useCallback(() => {
+  const verletTriggerOpenRef = useRef<() => void>(() => {});
+
+  const {
+    canvasRef,
+    cardRef,
+    chainRef,
+    isDragging,
+    pullProgress,
+    startDrop,
+    triggerWhipExit,
+    setProgrammaticDrag,
+    getTipWorldPosition,
+    getOpenThresholdPx,
+    tickFrame,
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerUp,
+  } = useVerlet({
+    reducedMotion: prefersReducedMotion,
+    onPullOpen: () => verletTriggerOpenRef.current(),
+    onFirstDrag: () => {
+      hasInteractedRef.current = true;
+      setAutoPullActive(false);
+      setShowHintChip(false);
+    },
+  });
+
+  // Hand off cleanly with CSS compositor transitions & whip retract (zero GSAP overhead on initial load)
+  const triggerOpenSequence = useCallback(() => {
     if (exitingRef.current) return;
     exitingRef.current = true;
-    draggingRef.current = false;
-    setDragging(false);
-    setExiting(true);
+    exitElapsedRef.current = 0;
+    hasInteractedRef.current = true;
+    setIsExiting(true);
+    setShowHintChip(false);
+    setAutoPullActive(false);
+    setAriaStatus('Unlocking portfolio...');
 
     try {
       sessionStorage.setItem('portfolio_intro_dismissed', '1');
@@ -85,237 +123,306 @@ export const IntroGate: React.FC<IntroGateProps> = ({ isOpen, lang, onStartExit,
       return;
     }
 
-    exitTimerRef.current = window.setTimeout(() => {
-      onDismiss(null);
-    }, 520);
-  }, [onStartExit, onDismiss, prefersReducedMotion]);
+    triggerWhipExit();
 
-  // Keyboard support: Escape or Enter dismisses cleanly
+    if (bigMaskRef.current) {
+      const letters = bigMaskRef.current.querySelectorAll<HTMLElement>('.gate-letter');
+      letters.forEach((el, idx) => {
+        const delayMs = idx * 15;
+        el.style.transition = `transform 0.45s cubic-bezier(0.55, 0, 1, 0.45) ${delayMs}ms, opacity 0.45s cubic-bezier(0.55, 0, 1, 0.45) ${delayMs}ms`;
+        el.style.transform = 'translate3d(0, -115%, 0)';
+        el.style.opacity = '0';
+      });
+    }
+    if (leftWordsRef.current) {
+      const lw = leftWordsRef.current;
+      lw.style.transition =
+        'transform 0.38s cubic-bezier(0.55, 0, 1, 0.45), opacity 0.38s cubic-bezier(0.55, 0, 1, 0.45)';
+      lw.style.transform = 'translate3d(0, -16px, 0)';
+      lw.style.opacity = '0';
+    }
+
+    if (gateRef.current) {
+      gateRef.current.style.transition = 'opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.46s';
+      gateRef.current.style.opacity = '0';
+    }
+
+    window.setTimeout(() => {
+      onDismiss(null);
+    }, 460);
+  }, [onStartExit, onDismiss, prefersReducedMotion, triggerWhipExit]);
+
+  verletTriggerOpenRef.current = triggerOpenSequence;
+
   useEffect(() => {
     if (!isOpen || prefersReducedMotion) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.key === 'Enter') {
-        e.preventDefault();
-        dismissIntro();
+
+    exitingRef.current = false;
+    exitElapsedRef.current = 0;
+    hasInteractedRef.current = false;
+    elapsedRef.current = 0;
+    autoPullTimerRef.current = 0;
+    autoPullStartPosRef.current = null;
+
+    setBloomActive(false);
+    setCursorsActive(false);
+    setShowHintChip(false);
+    setIsExiting(false);
+    setFadeOutFlowers(0);
+    setAutoPullActive(false);
+    setAriaStatus('Designer ID pass dropping in. Pull down or press Enter to enter.');
+  }, [isOpen, prefersReducedMotion]);
+
+  // ONE Shared rAF ticker driving Verlet + Sakura + Cursors + Timeline
+  useEffect(() => {
+    if (!isOpen || prefersReducedMotion) return;
+
+    let droppedFlag = false;
+    let wordsShown = false;
+    let portShown = false;
+    let bloomFlag = false;
+    let cursorsFlag = false;
+    let hintFlag = false;
+    let autoPullTriggered = false;
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const onMasterTick = (now: number) => {
+      rafId = window.requestAnimationFrame(onMasterTick);
+      const deltaMs = now - lastTime;
+      lastTime = now;
+      if (document.hidden) return;
+      const dtClampedMs = Math.min(deltaMs || 16.67, 50);
+      const dtSec = dtClampedMs * 0.001;
+      elapsedRef.current += dtClampedMs;
+      const tElapsed = elapsedRef.current;
+
+      if (exitingRef.current && exitElapsedRef.current < 0.46) {
+        exitElapsedRef.current = Math.min(0.46, exitElapsedRef.current + dtSec);
+        const u = exitElapsedRef.current / 0.46;
+        setFadeOutFlowers(1 - Math.pow(1 - u, 2));
       }
+
+      if (!wordsShown && tElapsed >= 20 && leftWordsRef.current) {
+        wordsShown = true;
+        const lw = leftWordsRef.current;
+        lw.style.transition =
+          'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1)';
+        lw.style.opacity = '1';
+        lw.style.transform = 'translate3d(0, 0, 0)';
+      }
+
+      if (!portShown && tElapsed >= 20 && portWordRef.current) {
+        portShown = true;
+        const letters = portWordRef.current.querySelectorAll<HTMLElement>('.gate-letter');
+        letters.forEach((el, idx) => {
+          const delayMs = idx * 32;
+          el.style.transition = `transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms, opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`;
+          el.style.transform = 'translate3d(0, 0, 0)';
+          el.style.opacity = '1';
+        });
+      }
+
+      if (!bloomFlag && tElapsed >= 500) {
+        bloomFlag = true;
+        setBloomActive(true);
+      }
+
+      if (!droppedFlag && tElapsed >= 800) {
+        droppedFlag = true;
+        startDrop();
+      }
+
+      if (!cursorsFlag && tElapsed >= 1600) {
+        cursorsFlag = true;
+        setCursorsActive(true);
+      }
+
+      if (!hintFlag && tElapsed >= 3000 && !hasInteractedRef.current) {
+        hintFlag = true;
+        setShowHintChip(true);
+        setAriaStatus(t.pullUnlock);
+      }
+
+      if (!autoPullTriggered && tElapsed >= 5000 && !hasInteractedRef.current && !exitingRef.current) {
+        autoPullTriggered = true;
+        setAutoPullActive(true);
+        setShowHintChip(false);
+        autoPullTimerRef.current = 0;
+        const w = window.innerWidth || 1280;
+        autoPullStartPosRef.current = { x: w * 0.82, y: 120 };
+      }
+
+      if (autoPullTriggered && !hasInteractedRef.current && !exitingRef.current) {
+        autoPullTimerRef.current += dtSec;
+        const apT = autoPullTimerRef.current;
+        const tip = getTipWorldPosition();
+        const cardHandleX = tip.x + 12;
+        const cardHandleY = tip.y + 240;
+
+        if (apT <= 0.65) {
+          const u = Math.min(1, apT / 0.65);
+          const ease = u * u * (3 - 2 * u);
+          const start = autoPullStartPosRef.current!;
+          const cx = (start.x + cardHandleX) / 2 + 80;
+          const cy = Math.min(start.y, cardHandleY) - 40;
+          const inv = 1 - ease;
+          const px = inv * inv * start.x + 2 * inv * ease * cx + ease * ease * cardHandleX;
+          const py = inv * inv * start.y + 2 * inv * ease * cy + ease * ease * cardHandleY;
+          if (autoPullDomRef.current) {
+            autoPullDomRef.current.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+          }
+        } else if (apT <= 1.45) {
+          const pullU = Math.min(1, (apT - 0.65) / 0.8);
+          const easePull = 1 - Math.pow(1 - pullU, 2);
+          const threshold = getOpenThresholdPx() + 34;
+          const pullStartTipY = chainRef.current?.restTipY ?? window.innerHeight * 0.24;
+          const curY = pullStartTipY + threshold * easePull;
+          setProgrammaticDrag(true, window.innerWidth / 2, curY);
+          if (autoPullDomRef.current) {
+            autoPullDomRef.current.style.transform = `translate3d(${cardHandleX.toFixed(1)}px, ${(curY + 235).toFixed(1)}px, 0)`;
+          }
+        } else {
+          setProgrammaticDrag(false, window.innerWidth / 2, tip.y);
+          triggerOpenSequence();
+        }
+      }
+
+      tickFrame(dtSec);
+      tickerListenersRef.current.forEach((cb) => cb(dtSec));
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, prefersReducedMotion, dismissIntro]);
+
+    rafId = window.requestAnimationFrame(onMasterTick);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [
+    isOpen,
+    prefersReducedMotion,
+    startDrop,
+    tickFrame,
+    getTipWorldPosition,
+    getOpenThresholdPx,
+    setProgrammaticDrag,
+    triggerOpenSequence,
+    chainRef,
+    t.pullUnlock,
+  ]);
 
   if (!isOpen || prefersReducedMotion) return null;
 
-  const progress = Math.min(1, pullY / PULL_THRESHOLD_PX);
-  const strapHeightPx = 96 + pullY;
-
-  const handleBadgePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (exitingRef.current) return;
-    // Let clicks on Enter Portfolio button trigger button click cleanly without starting drag
-    if ((e.target as HTMLElement)?.closest('button')) return;
-    draggingRef.current = true;
-    activePointerIdRef.current = e.pointerId;
-    startPointerYRef.current = e.clientY;
-    setDragging(true);
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      // Ignore capture errors
-    }
-  };
-
-  const handleBadgePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!draggingRef.current || activePointerIdRef.current !== e.pointerId || exitingRef.current) return;
-    const rawDelta = Math.max(0, e.clientY - startPointerYRef.current);
-    const damped =
-      rawDelta <= MAX_VISUAL_PULL_PX
-        ? rawDelta
-        : MAX_VISUAL_PULL_PX + (rawDelta - MAX_VISUAL_PULL_PX) * 0.25;
-    setPullY(damped);
-
-    if (rawDelta > PULL_THRESHOLD_PX) {
-      dismissIntro();
-    }
-  };
-
-  const handleBadgePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!draggingRef.current || activePointerIdRef.current !== e.pointerId) return;
-    draggingRef.current = false;
-    activePointerIdRef.current = null;
-    setDragging(false);
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // Ignore release errors
-    }
-    if (pullY > PULL_THRESHOLD_PX) {
-      dismissIntro();
-      return;
-    }
-    setPullY(0);
-  };
-
   return (
     <div
+      ref={gateRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Interactive Portfolio Entry Gate"
-      data-intro-overlay="black-lanyard"
-      style={{
-        opacity: exiting ? 0 : 1,
-        transform: exiting ? 'translate3d(0, -100%, 0)' : 'translate3d(0, 0, 0)',
-        transition:
-          'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms cubic-bezier(0.22, 1, 0.36, 1)',
-      }}
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-start overflow-hidden bg-[#F6F7F4] text-[#07162B] select-none"
+      aria-label="Interactive Portfolio Gate"
+      className="fixed inset-0 z-[70] bg-[#F8F7F4] overflow-hidden select-none text-[#111111]"
     >
-      {/* Subtle Animated Swiss Architectural Blueprint Hairline Grid */}
       <div
         aria-hidden="true"
-        className="intro-blueprint-grid pointer-events-none absolute -inset-6"
+        className="pointer-events-none fixed inset-0 opacity-60"
         style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(7, 22, 43, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(7, 22, 43, 0.06) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
+          backgroundImage: 'radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
         }}
       />
 
-      {/* Lanyard Strap + Hanging Badge Rig anchored from top center */}
-      <div
-        className="relative"
-        style={{
-          transform: exiting
-            ? 'translate3d(0, -64px, 0) scale(0.96)'
-            : `translate3d(0, ${pullY.toFixed(1)}px, 0)`,
-          transition: dragging
-            ? 'none'
-            : 'transform 560ms cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
+      <div className="sr-only" aria-live="polite">
+        {ariaStatus}
+      </div>
+
+      <InkFlower
+        src="/sakura-left.webp"
+        origin={[0.12, 0.22]}
+        bloomActive={bloomActive}
+        fadeOutProgress={fadeOutFlowers}
+        reducedMotion={prefersReducedMotion}
+        registerTicker={registerTicker}
+        className="fixed -left-6 sm:left-0 top-10 sm:top-4 z-10 h-[44vh] sm:h-[58vh] w-[52vw] max-w-[440px]"
+      />
+
+      <InkFlower
+        src="/sakura-right.webp"
+        origin={[0.88, 0.3]}
+        bloomActive={bloomActive}
+        fadeOutProgress={fadeOutFlowers}
+        reducedMotion={prefersReducedMotion}
+        registerTicker={registerTicker}
+        className="fixed -right-6 sm:right-0 bottom-14 sm:top-16 z-10 h-[42vh] sm:h-[58vh] w-[50vw] max-w-[440px]"
+      />
+
+      <button
+        type="button"
+        onClick={triggerOpenSequence}
+        className="fixed top-5 right-6 z-40 rounded-full border border-black/20 bg-white/95 px-4 py-1.5 font-mono-tech text-[11px] uppercase tracking-widest text-[#111111] transition hover:bg-[#111111] hover:text-[#FFFFFF] cursor-pointer"
       >
-        <div className="intro-pendulum-rig relative flex flex-col items-center">
-        {/* Top Lanyard Strap Gradient (#FF5A36 -> #3B6FA8) */}
+        {t.skipBtn}
+      </button>
+
+      <div ref={bigMaskRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[15]">
         <div
-          aria-hidden="true"
-          style={{
-            height: `${strapHeightPx.toFixed(1)}px`,
-            marginTop: `${-pullY.toFixed(1)}px`,
-            background: 'linear-gradient(180deg, #FF5A36 0%, #3B6FA8 100%)',
-          }}
-          className="relative w-3 rounded-b-[2px] shadow-[0_6px_18px_rgba(7,22,43,0.16)] transition-[height] duration-75"
+          ref={leftWordsRef}
+          style={INITIAL_LEFT_WORDS_STYLE}
+          className="hidden md:flex fixed right-[calc(50%+155px)] top-[calc(50%+68px)] flex-col items-end text-right font-bodoni-italic text-2xl lg:text-3xl leading-[1.08] text-[#111111]"
         >
-          <span className="absolute inset-x-0.5 top-0 bottom-2 border-x border-white/35" />
+          {LEFT_CAPTION.map((word) => (
+            <span key={word}>{word}</span>
+          ))}
         </div>
 
-        {/* Metallic Clasp */}
         <div
-          aria-hidden="true"
-          className="-mt-1 z-10 h-4 w-7 rounded-[3px] border border-[#07162B]/25 bg-[#07162B] shadow-sm flex items-center justify-center"
+          ref={portWordRef}
+          className="fixed right-4 sm:right-auto sm:left-[calc(50%+148px)] lg:left-[calc(50%+162px)] top-1/2 -translate-y-1/2 font-archivo font-black uppercase text-[#111111] leading-[0.82] tracking-[-0.04em]"
+          style={{ fontSize: 'clamp(64px, 11vw, 190px)' }}
         >
-          <span className="h-1 w-3 rounded-full bg-[#FF5A36]" />
-        </div>
-
-        {/* Crisp Architectural White/Chalk ID Badge (#FFFFFF) */}
-        <div
-          tabIndex={0}
-          role="button"
-          aria-label={`${profile.nameUpper} — ${t.badgeSubtitle}. ${t.pullThresholdHint}`}
-          onPointerDown={handleBadgePointerDown}
-          onPointerMove={handleBadgePointerMove}
-          onPointerUp={handleBadgePointerEnd}
-          onPointerCancel={handleBadgePointerEnd}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
-              e.preventDefault();
-              dismissIntro();
-            }
-          }}
-          style={{
-            touchAction: 'none',
-            boxShadow:
-              '0 24px 60px rgba(7, 22, 43, 0.14), 0 0 0 1px rgba(7, 22, 43, 0.08)',
-          }}
-          className={`relative -mt-1 w-[min(320px,calc(100vw-40px))] rounded-[14px] border border-[#07162B]/14 bg-[#FFFFFF] p-5 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A36] ${
-            dragging ? 'cursor-grabbing' : 'cursor-grab'
-          }`}
-        >
-          {/* Slot Cutout */}
-          <div
-            aria-hidden="true"
-            className="mx-auto mb-3 h-2 w-12 rounded-full border border-[#07162B]/15 bg-[#F6F7F4]"
-          />
-
-          {/* Top Header Meta */}
-          <div className="flex items-center justify-between border-b border-[#07162B]/12 pb-2.5 font-mono-tech text-[10px] tracking-[0.16em]">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#3B6FA8]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A36]" aria-hidden="true" />
-              PRTF // 2026
-            </span>
-            <span className="font-medium text-[#07162B]/65">ID-DA07</span>
-          </div>
-
-          {/* Monochrome Cutout Portrait Frame (clean chalk backing, zero dark box artifacts) */}
-          <div className="mx-auto mt-4 h-[156px] w-[132px] overflow-hidden rounded-[8px] border border-[#07162B]/12 bg-[#F6F7F4]">
-            <img
-              src={profile.portraitUrl}
-              width={864}
-              height={1152}
-              alt={profile.name}
-              draggable={false}
-              className="h-full w-full object-contain object-bottom pointer-events-none select-none"
-            />
-          </div>
-
-          {/* Animated Name & Subtitle */}
-          <div
-            style={{
-              opacity: entered ? 1 : 0,
-              transform: entered ? 'translate3d(0, 0, 0)' : 'translate3d(0, 12px, 0)',
-              transition:
-                'opacity 560ms cubic-bezier(0.22, 1, 0.36, 1) 180ms, transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 180ms',
-            }}
-            className="mt-4"
-          >
-            <h1 className="font-display text-2xl font-black tracking-[-0.02em] text-[#07162B] leading-none">
-              DATTA AYYAGARI
-            </h1>
-            <p className="mt-2 font-mono-tech text-[10px] font-semibold tracking-[0.18em] text-[#FF5A36]">
-              {t.badgeSubtitle}
-            </p>
-          </div>
-
-          {/* Interactive Pull Meter */}
-          <div className="mt-4 border-t border-[#07162B]/12 pt-3">
-            <div className="flex items-center justify-between font-mono-tech text-[9.5px] uppercase tracking-[0.14em] text-[#07162B]/70">
-              <span>{t.pullThresholdHint}</span>
-              <ArrowDown
-                className={`h-3 w-3 text-[#FF5A36] transition-transform ${
-                  pullY > 12 ? 'translate-y-0.5' : ''
-                }`}
-              />
+          {PORT_LINES.map((line) => (
+            <div key={line} className="overflow-hidden">
+              {Array.from(line).map((char, cIdx) => (
+                <span key={cIdx} style={INITIAL_GATE_LETTER_STYLE} className="gate-letter inline-block">
+                  {char}
+                </span>
+              ))}
             </div>
-
-            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#07162B]/10">
-              <div
-                style={{
-                  width: `${Math.round(progress * 100)}%`,
-                  background: 'linear-gradient(90deg, #FF5A36 0%, #3B6FA8 100%)',
-                }}
-                className="h-full transition-[width] duration-75"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={dismissIntro}
-              data-no-tactile=""
-              className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#07162B] px-5 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#F6F7F4] hover:bg-[#FF5A36] hover:text-[#07162B] transition-colors cursor-pointer"
-            >
-              <span>{t.enterPortfolio}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          ))}
         </div>
       </div>
-      </div>
+
+      <Lanyard
+        lang={lang}
+        canvasRef={canvasRef}
+        cardRef={cardRef}
+        isDragging={isDragging}
+        pullProgress={pullProgress}
+        showHintChip={showHintChip}
+        isExiting={isExiting}
+        onPointerDown={(e) => {
+          hasInteractedRef.current = true;
+          handlePointerDown(e);
+        }}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onKeyOpen={triggerOpenSequence}
+      />
+
+      <AgentCursors
+        active={cursorsActive}
+        isExiting={isExiting}
+        cardRef={cardRef}
+        autoPullActive={autoPullActive}
+        autoPullDomRef={autoPullDomRef}
+        registerTicker={registerTicker}
+      />
+
+      <p
+        className={`fixed bottom-6 left-6 z-30 font-bodoni-italic text-[14px] text-[#111111] transition-opacity duration-400 ${
+          isExiting ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        Design, data and AI.
+      </p>
+
+      <BootLog isOpen={isOpen} isExiting={isExiting} />
     </div>
   );
 };

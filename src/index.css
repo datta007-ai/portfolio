@@ -415,48 +415,6 @@ a[role="button"]:not([data-no-tactile]):active {
     repeating-linear-gradient(42deg, rgba(128, 128, 128, 0.035) 0 1px, transparent 1px 12px);
 }
 
-@keyframes intro-pendulum-drop {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -140px, 0) rotate(-4.5deg);
-  }
-  45% {
-    opacity: 1;
-    transform: translate3d(0, 10px, 0) rotate(2.6deg);
-  }
-  70% {
-    transform: translate3d(0, -4px, 0) rotate(-1.2deg);
-  }
-  88% {
-    transform: translate3d(0, 2px, 0) rotate(0.4deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-}
-
-.intro-pendulum-rig {
-  transform-origin: top center;
-  animation: intro-pendulum-drop 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes intro-grid-breathe {
-  0%, 100% {
-    opacity: 0.92;
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(-12px, -12px, 0);
-  }
-}
-
-.intro-blueprint-grid {
-  animation: intro-grid-breathe 14s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
 @keyframes ambDrift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -514,11 +472,6 @@ html[data-theme="dark"] .section-num-outline {
 
   .bg-video-layer__media {
     display: none !important;
-  }
-
-  .intro-pendulum-rig,
-  .intro-blueprint-grid {
-    animation: none !important;
   }
 }
 
