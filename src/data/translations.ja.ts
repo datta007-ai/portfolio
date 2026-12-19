@@ -510,4 +510,31 @@ export const jaTranslations = {
         },
       ] as const,
     },
+    conversionPack: {
+      workEyebrow: 'SELECTED WORK // 領域別フィルタ',
+      workHeading: '制作実績一覧',
+      workSubheading: '専門領域ごとに実績を絞り込み、GSAP Flipで滑らかに並び替えます。',
+      filterAria: '専門領域でプロジェクトを絞り込む',
+      replayIntroBtn: 'イントロを再再生',
+      copyStackEmailBtn: '経歴と連絡先をコピー',
+      copiedStackEmailBtn: 'コピーしました',
+      stackSummary:
+        'Datta Ayyagari — UI/UX · データ分析 · AIエンジニア (Vijayawada, IST) | GitHub: https://github.com/datta007-ai/profile | LinkedIn: https://www.linkedin.com/in/datta-ayyagari-6823022b7/',
+      tracks: {
+        all: 'すべて',
+        aiFullStack: 'AI・フルスタック',
+        dataQuant: 'データ・金融定量',
+        uiuxSystems: 'UI/UXシステム',
+      },
+      projectSummaries: {
+        investmentCase:
+          'SEC EDGAR XBRL・Finnhub・FRED連携と.xlsx出力を備えたFastAPI + React/TS米国株DCFバリュエーション基盤。',
+        krishnaCorridor:
+          'Vercel上に構築したインタラクティブグラフ最適化・救急経路アルゴリズム演習ラボ。',
+        hackRanker:
+          'モダンWebスタックで構築した開発者スキル評価・ランキングワークフロー。',
+        srmPortal:
+          'Figmaで設計した大学ポータルの情報設計刷新・コンポーネントシステム。',
+      },
+    },
 } as const satisfies TranslationBundle;

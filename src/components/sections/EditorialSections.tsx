@@ -15,6 +15,8 @@ import {
   Send,
 } from 'lucide-react';
 import { ReachOutBlueprintForm } from '../contact/ReachOutBlueprintForm';
+import { ReplayIntroTrigger } from '../PortfolioMotionPolish';
+import { RoleFilteredWorkGrid } from '../RecruiterConversion';
 import {
   DisciplineDoorId,
   portfolioData,
@@ -44,6 +46,8 @@ interface EditorialSectionsProps {
   onNavigateSection?: (target: ScrollTargetId) => void;
   onSelectCaseStudy: (item: SelectedWorkItem) => void;
   onOpenWindow: (id: WindowId) => void;
+  onReplayIntro?: () => void;
+  onContactSubmittingChange?: (submitting: boolean) => void;
 }
 
 export const EditorialSections: React.FC<EditorialSectionsProps> = ({
@@ -59,6 +63,8 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   onNavigateSection,
   onSelectCaseStudy,
   onOpenWindow,
+  onReplayIntro,
+  onContactSubmittingChange,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const timelineCardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -79,6 +85,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   const footerT = translations[lang].footerSection;
   const footerBandT = translations[lang].footerBand;
   const headerExtT = translations[lang].headerExt;
+  const convT = translations[lang].conversionPack;
 
   useEffect(() => {
     setRuntimeEmail(getContactEmail());
@@ -192,13 +199,43 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
         onSelectCaseStudy={onSelectCaseStudy}
       />
 
-      {/* ================= STORY PAPER WEAVE CONTINUUM ("Let's go back in time.") ================= */}
-      <div
-        ref={storyContainerRef}
-        className={`story-ref-paper relative border-t border-[var(--border)] shadow-[inset_0_28px_36px_-28px_rgba(17,17,17,0.14)] pb-28 ${
+      {/* ================= ROLE-FILTERED SELECTED WORK MATRIX (GSAP Flip) ================= */}
+      <section
+        id="work"
+        className={`relative z-10 border-t border-[var(--border)] bg-[var(--bp-bg)] py-16 sm:py-20 ${
           isDoorStudioOpen ? 'hidden' : ''
         }`}
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, var(--bp-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--bp-grid) 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
+        }}
       >
+        <div className="mx-auto max-w-[82rem] px-5 sm:px-10 md:pr-28">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--bp-line)] pb-5">
+            <div>
+              <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF5A36]">
+                02 // {convT.workEyebrow}
+              </p>
+              <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--bp-ink)]">
+                {convT.workHeading}
+              </h2>
+            </div>
+            <p className="max-w-md text-xs sm:text-sm leading-relaxed text-[var(--bp-muted)]">
+              {convT.workSubheading}
+            </p>
+          </div>
+
+          <RoleFilteredWorkGrid lang={lang} />
+        </div>
+      </section>
+
+      {/* ================= STORY & PROOF CONTINUUM ("Let's go back in time.") ================= */}
+      <div id="proof" className={isDoorStudioOpen ? 'hidden' : ''}>
+        <div
+          ref={storyContainerRef}
+          className="story-ref-paper relative border-t border-[var(--border)] shadow-[inset_0_28px_36px_-28px_rgba(17,17,17,0.14)] pb-28"
+        >
         {/* Sticky Drifting Multi-Chapter Edge Glows */}
         <div
           aria-hidden="true"
@@ -407,6 +444,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
           })()}
         </section>
       </div>
+      </div>
 
       {/* ================= CONTACT FOOTER (Coordinated Surface & High-Contrast Controls) ================= */}
       <footer
@@ -506,7 +544,11 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
           </div>
 
           <section id="reach-out" aria-label={translations[lang].apps.contact.reachOut.heading} className="mt-10">
-            <ReachOutBlueprintForm lang={lang} variant="section" />
+            <ReachOutBlueprintForm
+              lang={lang}
+              variant="section"
+              onSubmittingChange={onContactSubmittingChange}
+            />
           </section>
 
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 border-t border-[var(--border)] pt-12">
@@ -588,14 +630,23 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 font-mono-tech text-[11px] text-[var(--mute)]">
             <span>{footerT.copyright}</span>
             <span>{footerBandT.privacyLabel}</span>
-            <button
-              type="button"
-              onClick={() => onNavigateSection?.('top')}
-              className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition hover:text-[#E63946] cursor-pointer"
-            >
-              <span>{headerExtT.backToTop}</span>
-              <ArrowUp className="h-3.5 w-3.5" />
-            </button>
+            <div className="flex flex-wrap items-center gap-4">
+              {onReplayIntro && (
+                <ReplayIntroTrigger
+                  onReplay={onReplayIntro}
+                  label={convT.replayIntroBtn}
+                  ariaLabel={translations[lang].nav.replayIdAria}
+                />
+              )}
+              <button
+                type="button"
+                onClick={() => onNavigateSection?.('top')}
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition hover:text-[#E63946] cursor-pointer"
+              >
+                <span>{headerExtT.backToTop}</span>
+                <ArrowUp className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </footer>

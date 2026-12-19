@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { HeroDotMatrix } from './HeroDotMatrix';
 import { RoleFlipbook } from './hero/RoleFlipbook';
 import { VideoBackground } from './VideoBackground';
+import { PortraitReactionRig } from './PortfolioMotionPolish';
 
 interface HeroSectionProps {
   lang: LanguageMode;
@@ -13,6 +14,8 @@ interface HeroSectionProps {
   introDismissed: boolean;
   revealKey?: number;
   paused?: boolean;
+  reactionActive?: boolean;
+  onHireHoverChange?: (hovered: boolean) => void;
   onOpenAbilityCard: () => void;
   onNavigateSection: (target: 'doors' | 'contact' | 'work') => void;
 }
@@ -23,6 +26,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   introDismissed,
   revealKey = 0,
   paused = false,
+  reactionActive = false,
+  onHireHoverChange,
   onOpenAbilityCard,
   onNavigateSection,
 }) => {
@@ -298,11 +303,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   }, [introDismissed, prefersReducedMotion]);
 
   return (
-    <section
-      id="home"
-      ref={heroRef}
-      className="hero-ref-surface relative z-20 min-h-[100dvh] lg:h-[100dvh] w-full overflow-hidden rounded-b-[2rem] text-[var(--ink)]"
-    >
+    <div id="hero" className="relative">
+      <section
+        id="home"
+        ref={heroRef}
+        className="hero-ref-surface relative z-20 min-h-[100dvh] lg:h-[100dvh] w-full overflow-hidden rounded-b-[2rem] text-[var(--ink)]"
+      >
       {/* Ambient Full-Bleed Looping Video Background (scoped inside relative Hero behind UI) */}
       <VideoBackground
         mode="hero"
@@ -369,6 +375,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={() => onNavigateSection('contact')}
+              onMouseEnter={() => onHireHoverChange?.(true)}
+              onMouseLeave={() => onHireHoverChange?.(false)}
+              onFocus={() => onHireHoverChange?.(true)}
+              onBlur={() => onHireHoverChange?.(false)}
+              data-hire-me-cta=""
               className="group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--btn-primary-bg)] pl-6 pr-2.5 text-sm font-medium text-[var(--btn-primary-ink)] shadow-[0_12px_28px_-10px_rgba(17,17,17,0.35)] transition hover:bg-[#E63946] hover:text-white cursor-pointer"
             >
               <span>{heroExtT.ctaHire}</span>
@@ -419,60 +430,67 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             style={{ perspective: '900px' }}
             className="relative h-full w-full flex items-end justify-center pointer-events-none"
           >
-            <div
-              ref={portraitBoxRef}
-              style={{
-                transformOrigin: 'bottom center',
-              }}
-              data-portrait-rig="layered"
-              className="relative h-full w-full flex items-end justify-center"
+            <PortraitReactionRig
+              src="/images/datta-cutout.png"
+              reactionActive={reactionActive}
+              paused={paused || !heroInView}
+              className="h-full w-full flex items-end justify-center"
             >
-              {/* Dark inner crew-neck collar cavity synced with torso so diagonal head sweeps stay sealed */}
-              <svg
-                ref={torsoCavityRef}
-                aria-hidden="true"
-                viewBox="0 0 765 1026"
-                preserveAspectRatio="xMidYMax meet"
-                style={{ transformOrigin: 'bottom center' }}
-                className="pointer-events-none select-none absolute inset-0 z-0 h-full w-full"
+              <div
+                ref={portraitBoxRef}
+                style={{
+                  transformOrigin: 'bottom center',
+                }}
+                data-portrait-rig="layered"
+                className="relative h-full w-full flex items-end justify-center"
               >
-                <path
-                  d="M299 401 C309 403, 345 452, 405 478 C448 474, 466 456, 474 440 L478 446 L478 490 L424 504 L348 496 L298 444 Z"
-                  fill="#181818"
+                {/* Dark inner crew-neck collar cavity synced with torso so diagonal head sweeps stay sealed */}
+                <svg
+                  ref={torsoCavityRef}
+                  aria-hidden="true"
+                  viewBox="0 0 765 1026"
+                  preserveAspectRatio="xMidYMax meet"
+                  style={{ transformOrigin: 'bottom center' }}
+                  className="pointer-events-none select-none absolute inset-0 z-0 h-full w-full"
+                >
+                  <path
+                    d="M299 401 C309 403, 345 452, 405 478 C448 474, 466 456, 474 440 L478 446 L478 490 L424 504 L348 496 L298 444 Z"
+                    fill="#181818"
+                  />
+                </svg>
+
+                {/* Head & Glasses Layer (1.2x parallax depth + nod, tucked behind collar lip) */}
+                <img
+                  ref={headLayerRef}
+                  src={profile.headLayerUrl}
+                  width={765}
+                  height={1026}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  fetchPriority="high"
+                  decoding="async"
+                  style={{ transformOrigin: 'bottom center' }}
+                  data-portrait-layer="head"
+                  className="pointer-events-none select-none absolute inset-0 z-10 h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
                 />
-              </svg>
 
-              {/* Head & Glasses Layer (1.2x parallax depth + nod, tucked behind collar lip) */}
-              <img
-                ref={headLayerRef}
-                src={profile.headLayerUrl}
-                width={765}
-                height={1026}
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-                fetchPriority="high"
-                decoding="async"
-                style={{ transformOrigin: 'bottom center' }}
-                data-portrait-layer="head"
-                className="pointer-events-none select-none absolute inset-0 z-10 h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
-              />
-
-              {/* Shoulders & Sweater Layer (0.6x parallax depth anchored over neck base) */}
-              <img
-                ref={torsoLayerRef}
-                src={profile.torsoLayerUrl}
-                width={765}
-                height={1026}
-                alt={`${profile.name} — ${profile.roleFinalEn}`}
-                draggable={false}
-                fetchPriority="high"
-                decoding="async"
-                style={{ transformOrigin: 'bottom center' }}
-                data-portrait-layer="torso"
-                className="pointer-events-none select-none relative z-20 h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
-              />
-            </div>
+                {/* Shoulders & Sweater Layer (0.6x parallax depth anchored over neck base) */}
+                <img
+                  ref={torsoLayerRef}
+                  src={profile.torsoLayerUrl}
+                  width={765}
+                  height={1026}
+                  alt={`${profile.name} — ${profile.roleFinalEn}`}
+                  draggable={false}
+                  fetchPriority="high"
+                  decoding="async"
+                  style={{ transformOrigin: 'bottom center' }}
+                  data-portrait-layer="torso"
+                  className="pointer-events-none select-none relative z-20 h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
+                />
+              </div>
+            </PortraitReactionRig>
           </div>
 
           {/* Exact "My ability card" high-contrast pill anchored over lower-left shoulder */}
@@ -503,6 +521,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </button>
         </div>
       </div>
-    </section>
+      </section>
+    </div>
   );
 };

@@ -9,6 +9,7 @@ interface NavbarProps {
   flipState: unknown;
   activeDoorId?: DisciplineDoorId | null;
   inDoorStudio?: boolean;
+  reactionActive?: boolean;
   onConsumeFlipState: () => void;
   onSetLang: (next: LanguageMode) => void;
   onReplayIntro: () => void;
@@ -53,6 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   flipState,
   activeDoorId = null,
   inDoorStudio = false,
+  reactionActive = false,
   onConsumeFlipState,
   onSetLang,
   onReplayIntro,
@@ -106,8 +108,11 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-4 px-5 sm:px-8 xl:px-14">
-        {/* Left Navigation Area (clean text nav without DA circular icon) */}
-        <div className="flex items-center gap-3.5 shrink-0">
+        {/* Left Navigation Area (active nav indicator paired with .nav-dot-pulse) */}
+        <div
+          className="flex items-center gap-3.5 shrink-0"
+          data-reacting={reactionActive ? 'true' : 'false'}
+        >
           {/* Compact Bordered MENU Button below 1240px */}
           <button
             type="button"
@@ -117,6 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Menu className="h-3.5 w-3.5" />
             <span>{ext.menuBtn}</span>
+            <span className="nav-dot-pulse" aria-hidden="true" />
           </button>
 
           {/* Clean Flat Horizontal Links on >= 1240px Desktop */}
@@ -127,9 +133,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onScrollToSection('top')}
-              className="whitespace-nowrap transition hover:text-[#E63946] cursor-pointer"
+              className="inline-flex items-center gap-2 whitespace-nowrap transition hover:text-[#E63946] cursor-pointer"
             >
-              {ext.navHome}
+              <span className="nav-dot-pulse" aria-hidden="true" />
+              <span>{ext.navHome}</span>
             </button>
             <button
               type="button"

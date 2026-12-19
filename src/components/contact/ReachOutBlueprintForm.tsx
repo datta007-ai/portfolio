@@ -1,8 +1,9 @@
-import React, { useId, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Loader2, RotateCcw, Send } from 'lucide-react';
 import { LanguageMode, translations } from '../../data/translations';
 import { SLOW_IN_OUT_EASE, SNAPPY_TRANSITION, SQUASH_STRETCH_PRESS } from '../../lib/motionPrinciples';
+import { CopyStackEmailButton } from '../RecruiterConversion';
 
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
@@ -24,6 +25,7 @@ export type ReachOutPurpose =
 interface ReachOutBlueprintFormProps {
   lang: LanguageMode;
   variant?: 'section' | 'modal';
+  onSubmittingChange?: (submitting: boolean) => void;
 }
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -144,10 +146,12 @@ const FieldLabelRow: React.FC<FieldLabelRowProps> = ({
 export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
   lang,
   variant = 'section',
+  onSubmittingChange,
 }) => {
   const instanceId = useId();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const copy = translations[lang].apps.contact.reachOut;
+  const convT = translations[lang].conversionPack;
   const isModal = variant === 'modal';
 
   const [source, setSource] = useState<ReachOutSource>(DEFAULT_SOURCE);
@@ -157,6 +161,16 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    onSubmittingChange?.(status === 'submitting');
+  }, [status, onSubmittingChange]);
+
+  useEffect(() => {
+    return () => {
+      onSubmittingChange?.(false);
+    };
+  }, [onSubmittingChange]);
 
   const computedSubject = `New Portfolio Inquiry — ${purpose}`;
 
@@ -446,25 +460,33 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
             {source} · {purpose}
           </span>
 
-          <motion.button
-            type="submit"
-            disabled={isBusy}
-            data-no-tactile=""
-            whileTap={prefersReducedMotion || isBusy ? undefined : SQUASH_STRETCH_PRESS}
-            className="group inline-flex items-center gap-2 rounded-full bg-[var(--bp-navy)] px-6 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--bp-navy-ink)] hover:bg-[#FF5A36] hover:text-[#0F172A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
-          >
-            {isBusy ? (
-              <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#FF5A36] group-hover:text-[#0F172A]" />
-                <span>{copy.sendingBtn}</span>
-              </>
-            ) : (
-              <>
-                <Send className="h-3.5 w-3.5 text-[#FF5A36] group-hover:text-[#0F172A]" />
-                <span>{copy.submitBtn}</span>
-              </>
-            )}
-          </motion.button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <CopyStackEmailButton
+              label={convT.copyStackEmailBtn}
+              copiedLabel={convT.copiedStackEmailBtn}
+              summary={convT.stackSummary}
+            />
+
+            <motion.button
+              type="submit"
+              disabled={isBusy}
+              data-no-tactile=""
+              whileTap={prefersReducedMotion || isBusy ? undefined : SQUASH_STRETCH_PRESS}
+              className="group inline-flex items-center gap-2 rounded-full bg-[var(--bp-navy)] px-6 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--bp-navy-ink)] hover:bg-[#FF5A36] hover:text-[#0F172A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              {isBusy ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#FF5A36] group-hover:text-[#0F172A]" />
+                  <span>{copy.sendingBtn}</span>
+                </>
+              ) : (
+                <>
+                  <Send className="h-3.5 w-3.5 text-[#FF5A36] group-hover:text-[#0F172A]" />
+                  <span>{copy.submitBtn}</span>
+                </>
+              )}
+            </motion.button>
+          </div>
         </div>
       </form>
     </div>

@@ -1,0 +1,114 @@
+/* Swiss Architectural Blueprint — Motion & Recruiter Conversion Polish */
+:root {
+  --chalk: #F6F7F4;
+  --navy: #07162B;
+  --steel: #3B6FA8;
+  --coral: #FF5A36;
+  --hairline: rgba(7, 22, 43, 0.16);
+}
+
+html[data-theme="dark"] {
+  --navy: #F6F7F4;
+  --steel: #93C5FD;
+  --hairline: rgba(246, 247, 244, 0.18);
+}
+
+/* Portrait rig anchored at bottom center */
+.portrait-rig {
+  position: relative;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.portrait-rig__img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Subtle active nav dot coral pulse */
+.nav-dot-pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--navy);
+  transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+[data-reacting="true"] .nav-dot-pulse,
+.nav-dot-pulse[data-reacting="true"] {
+  background: var(--coral);
+  transform: scale(1.35);
+  box-shadow: 0 0 0 5px rgba(255, 90, 54, 0.22);
+}
+
+/* Scroll-linked blueprint ruler */
+.blueprint-ruler {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: none;
+  color: var(--navy);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.blueprint-ruler__item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  opacity: 0.48;
+  transition: opacity 200ms ease, color 200ms ease;
+}
+
+.blueprint-ruler__item[data-active="true"] {
+  opacity: 1;
+  color: var(--coral);
+  font-weight: 600;
+}
+
+.blueprint-ruler__tick {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right center;
+  transform: scaleX(var(--tick-scale, 0.45));
+}
+
+/* Flip-ready project grid */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .blueprint-ruler {
+    display: none;
+  }
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-rig,
+  .nav-dot-pulse,
+  .blueprint-ruler__tick {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -539,6 +539,32 @@ const enTranslations = {
         },
       ] as const,
     },
+    conversionPack: {
+      workEyebrow: 'SELECTED WORK // ROLE FILTERED',
+      workHeading: 'Selected Work',
+      workSubheading: 'Filter builds cleanly by focus track with GSAP Flip layout reordering.',
+      filterAria: 'Filter selected work by discipline',
+      replayIntroBtn: 'Replay Intro',
+      copyStackEmailBtn: 'Copy Stack + Email',
+      copiedStackEmailBtn: 'Copied Stack + Email',
+      stackSummary:
+        'Datta Ayyagari — UI/UX, Data & AI Builder (Vijayawada, IST) | GitHub: https://github.com/datta007-ai/profile | LinkedIn: https://www.linkedin.com/in/datta-ayyagari-6823022b7/',
+      tracks: {
+        all: 'All',
+        aiFullStack: 'AI & Full-Stack',
+        dataQuant: 'Data & Quant',
+        uiuxSystems: 'UI/UX Systems',
+      },
+      projectSummaries: {
+        investmentCase:
+          'FastAPI + React/TS DCF valuation platform with SEC EDGAR XBRL, Finnhub, FRED, and .xlsx export.',
+        krishnaCorridor:
+          'Interactive Design and Analysis of Algorithms routing lab deployed on Vercel.',
+        hackRanker: 'Developer evaluation and ranking workflow built with modern web tooling.',
+        srmPortal:
+          'Architectural campus portal redesign and component system crafted in Figma.',
+      },
+    },
 } as const;
 
 export type TranslationBundle = WidenLiterals<typeof enTranslations>;

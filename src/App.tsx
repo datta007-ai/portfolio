@@ -21,6 +21,9 @@ const MotionShell = lazy(() =>
 const PullCordSwitch = lazy(() =>
   import('./components/controls/PullCordSwitch').then((m) => ({ default: m.PullCordSwitch }))
 );
+const BlueprintRuler = lazy(() =>
+  import('./components/PortfolioMotionPolish').then((m) => ({ default: m.BlueprintRuler }))
+);
 
 const EditorialSections = lazy(() =>
   import('./components/sections/EditorialSections').then((m) => ({ default: m.EditorialSections }))
@@ -68,6 +71,9 @@ export function App() {
   const [fullscreenMenuOpen, setFullscreenMenuOpen] = useState<boolean>(false);
   const [abilityCardOpen, setAbilityCardOpen] = useState<boolean>(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [isHireHovered, setIsHireHovered] = useState<boolean>(false);
+  const [isContactSubmitting, setIsContactSubmitting] = useState<boolean>(false);
+  const reactionActive = isHireHovered || isContactSubmitting;
 
   const [openApps, setOpenApps] = useState<WindowId[]>([]);
   const [minimizedApps, setMinimizedApps] = useState<WindowId[]>([]);
@@ -465,7 +471,7 @@ export function App() {
       {/* Low-Opacity Dual-Track Scrolling Name & Role Background */}
       <ScrollNameBackdrop paused={doorWorkspaceOpen || !introDismissed} />
 
-      {/* Hanging Wooden Pull-Cord Switch (Hides gracefully inside doors & modals) */}
+      {/* Hanging Wooden Pull-Cord Switch & Scroll-Linked Blueprint Ruler (Hide cleanly inside doors & modals) */}
       {introDismissed && !doorWorkspaceOpen && !anyModalOrTransitionLock && (
         <Suspense fallback={null}>
           <MotionShell>
@@ -474,6 +480,7 @@ export function App() {
               ariaLabel={translations[lang].headerExt.pullCordAria}
               onToggle={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
             />
+            <BlueprintRuler />
           </MotionShell>
         </Suspense>
       )}
@@ -484,6 +491,7 @@ export function App() {
         flipState={flipState}
         activeDoorId={activeDoorId}
         inDoorStudio={doorWorkspaceOpen}
+        reactionActive={reactionActive}
         onConsumeFlipState={handleConsumeFlipState}
         onSetLang={handleSetLang}
         onReplayIntro={handleReplayIntro}
@@ -502,6 +510,8 @@ export function App() {
                 introDismissed={introDismissed}
                 revealKey={revealKey}
                 paused={doorWorkspaceOpen || anyModalOrTransitionLock || introOpen}
+                reactionActive={reactionActive}
+                onHireHoverChange={setIsHireHovered}
                 onOpenAbilityCard={() => setAbilityCardOpen(true)}
                 onNavigateSection={(sec) => handleScrollToSection(sec)}
               />
@@ -526,6 +536,8 @@ export function App() {
                   onNavigateSection={(sec) => handleScrollToSection(sec)}
                   onSelectCaseStudy={setActiveCaseStudy}
                   onOpenWindow={handleOpenWindow}
+                  onReplayIntro={handleReplayIntro}
+                  onContactSubmittingChange={setIsContactSubmitting}
                 />
               </MotionShell>
             </Suspense>
