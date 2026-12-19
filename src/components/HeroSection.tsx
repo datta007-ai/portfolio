@@ -36,9 +36,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const portraitWrapRef = useRef<HTMLDivElement | null>(null);
   const portraitRevealRef = useRef<HTMLDivElement | null>(null);
   const portraitBoxRef = useRef<HTMLDivElement | null>(null);
-  const headLayerRef = useRef<HTMLImageElement | null>(null);
-  const torsoLayerRef = useRef<HTMLImageElement | null>(null);
-  const torsoCavityRef = useRef<SVGSVGElement | null>(null);
+  const portraitImgRef = useRef<HTMLImageElement | null>(null);
 
   const prefersReducedMotion = usePrefersReducedMotion();
   const profile = portfolioProfile;
@@ -75,21 +73,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => io.disconnect();
   }, []);
 
-  // Cursor-reactive layered portrait tracking:
+  // Cursor-reactive 3D portrait parallax & tilt:
   // - Deadzone (0.06) around center + normalized [-1, 1] pointer vector
   // - Smooth 0.15 stiffness damping
-  // - Head layer 1.2x (max +-12px X, +-8px Y, +-3deg rotateY, +-2deg rotateX)
-  // - Torso/sweater layer 0.6x (max +-6px X, +-4px Y, +-1.5deg rotateY, +-1deg rotateX)
-  // - Hover/click micro-nod + subtle 1.015 scale inside perspective(900px) anchored at bottom center
+  // - Translates & lightly tilts in cursor direction (max +-12px X, +-8px Y, +-3deg rotateY, +-2deg rotateX)
+  // - Anchored at 50% 100% inside perspective(900px); disabled on touch & reduced motion
   useEffect(() => {
-    const headEl = headLayerRef.current;
-    const torsoEl = torsoLayerRef.current;
+    const imgEl = portraitImgRef.current;
     const boxEl = portraitBoxRef.current;
-    if (!headEl || !torsoEl || !boxEl) return;
+    if (!imgEl || !boxEl) return;
 
     if (motionDisabled || paused || !heroInView) {
-      headEl.style.transform = '';
-      torsoEl.style.transform = '';
+      imgEl.style.transform = '';
       boxEl.style.transform = '';
       return;
     }
@@ -135,29 +130,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         curNod = targetNod;
       }
 
-      // Base vector gives Head 1.2x (= +-12px X, +-8px Y, +-3deg Y, +-2deg X) & Torso 0.6x (= +-6px X, +-4px Y)
-      const headX = curNx * 12;
-      const headY = curNy * 8 + curNod;
-      const headRy = curNx * 3;
-      const headRx = -curNy * 2;
+      const moveX = curNx * 12;
+      const moveY = curNy * 8 + curNod;
+      const rotY = curNx * 3;
+      const rotX = -curNy * 2;
 
-      const torsoX = curNx * 6;
-      const torsoY = curNy * 4;
-      const torsoRy = curNx * 1.5;
-      const torsoRx = -curNy * 1;
-
-      headEl.style.transform =
+      imgEl.style.transform =
         curNx === 0 && curNy === 0 && curNod === 0
           ? ''
-          : `perspective(900px) translate3d(${headX.toFixed(2)}px, ${headY.toFixed(2)}px, 0) rotateY(${headRy.toFixed(2)}deg) rotateX(${headRx.toFixed(2)}deg)`;
-
-      const torsoTransform =
-        curNx === 0 && curNy === 0
-          ? ''
-          : `perspective(900px) translate3d(${torsoX.toFixed(2)}px, ${torsoY.toFixed(2)}px, 0) rotateY(${torsoRy.toFixed(2)}deg) rotateX(${torsoRx.toFixed(2)}deg)`;
-
-      torsoEl.style.transform = torsoTransform;
-      if (torsoCavityRef.current) torsoCavityRef.current.style.transform = torsoTransform;
+          : `perspective(900px) translate3d(${moveX.toFixed(2)}px, ${moveY.toFixed(2)}px, 0) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
 
       boxEl.style.transform = curScale === 1 ? '' : `scale(${curScale.toFixed(4)})`;
 
@@ -439,55 +420,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div
                 ref={portraitBoxRef}
                 style={{
-                  transformOrigin: 'bottom center',
+                  transformOrigin: '50% 100%',
                 }}
-                data-portrait-rig="layered"
-                className="relative h-full w-full flex items-end justify-center"
+                data-portrait-rig="repaired-cutout"
+                className="relative h-full w-full flex items-end justify-center bg-transparent"
               >
-                {/* Dark inner crew-neck collar cavity synced with torso so diagonal head sweeps stay sealed */}
-                <svg
-                  ref={torsoCavityRef}
-                  aria-hidden="true"
-                  viewBox="0 0 765 1026"
-                  preserveAspectRatio="xMidYMax meet"
-                  style={{ transformOrigin: 'bottom center' }}
-                  className="pointer-events-none select-none absolute inset-0 z-0 h-full w-full"
-                >
-                  <path
-                    d="M299 401 C309 403, 345 452, 405 478 C448 474, 466 456, 474 440 L478 446 L478 490 L424 504 L348 496 L298 444 Z"
-                    fill="#181818"
-                  />
-                </svg>
-
-                {/* Head & Glasses Layer (1.2x parallax depth + nod, tucked behind collar lip) */}
                 <img
-                  ref={headLayerRef}
-                  src={profile.headLayerUrl}
-                  width={765}
-                  height={1026}
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  fetchPriority="high"
-                  decoding="async"
-                  style={{ transformOrigin: 'bottom center' }}
-                  data-portrait-layer="head"
-                  className="pointer-events-none select-none absolute inset-0 z-10 h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
-                />
-
-                {/* Shoulders & Sweater Layer (0.6x parallax depth anchored over neck base) */}
-                <img
-                  ref={torsoLayerRef}
-                  src={profile.torsoLayerUrl}
-                  width={765}
-                  height={1026}
+                  ref={portraitImgRef}
+                  src="/images/datta-cutout.png"
+                  width={864}
+                  height={1152}
                   alt={`${profile.name} — ${profile.roleFinalEn}`}
                   draggable={false}
                   fetchPriority="high"
                   decoding="async"
-                  style={{ transformOrigin: 'bottom center' }}
-                  data-portrait-layer="torso"
-                  className="pointer-events-none select-none relative z-20 h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
+                  style={{ transformOrigin: '50% 100%' }}
+                  data-portrait-img=""
+                  className="pointer-events-none select-none h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
                 />
               </div>
             </PortraitReactionRig>
