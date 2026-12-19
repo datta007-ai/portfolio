@@ -8,6 +8,7 @@ import { RoleFlipbook } from './hero/RoleFlipbook';
 
 interface HeroSectionProps {
   lang: LanguageMode;
+  theme?: 'light' | 'dark';
   introDismissed: boolean;
   revealKey?: number;
   paused?: boolean;
@@ -17,6 +18,7 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   lang,
+  theme = 'light',
   introDismissed,
   revealKey = 0,
   paused = false,
@@ -325,33 +327,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="home"
       ref={heroRef}
-      className="hero-ref-surface relative z-20 min-h-[100dvh] lg:h-[100dvh] w-full overflow-hidden rounded-b-[2rem] text-[#1A1818]"
+      className="hero-ref-surface relative z-20 min-h-[100dvh] lg:h-[100dvh] w-full overflow-hidden rounded-b-[2rem] text-[var(--ink)]"
     >
       {/* Subtle 04 Dot Matrix Reveal + 08 Warped Grid Interactive Texture */}
       <div className="pointer-events-none absolute inset-0 opacity-35" aria-hidden="true">
-        <HeroDotMatrix revealKey={revealKey} stagedDim={false} paused={paused || !heroInView} />
+        <HeroDotMatrix
+          revealKey={revealKey}
+          stagedDim={false}
+          paused={paused || !heroInView}
+          theme={theme}
+        />
       </div>
 
       {/* Vertical soft top/bottom paper glow vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0ECE8]/35 via-transparent to-[#F0ECE8]/35"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          theme === 'dark'
+            ? 'opacity-0'
+            : 'bg-gradient-to-b from-[#F0ECE8]/35 via-transparent to-[#F0ECE8]/35 opacity-100'
+        }`}
       />
 
       {/* Main Content Container */}
       <div className="relative mx-auto flex min-h-[100dvh] lg:h-full max-w-[88rem] flex-col justify-between lg:justify-center px-5 sm:px-14 lg:px-[5.5rem] pt-24 pb-[3.5rem]">
         {/* Left Column */}
         <div className="relative z-20 max-w-[44rem] pt-2 lg:pt-0">
-          <p className="inline-flex items-center gap-2 font-mono-tech text-[11px] sm:text-xs tracking-[0.06em] text-[#857878]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#857878]" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 font-mono-tech text-[11px] sm:text-xs tracking-[0.06em] text-[var(--mute)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--mute)]" aria-hidden="true" />
             <span>{heroExtT.kicker}</span>
           </p>
 
           <h1 className="mt-3 sm:mt-4 font-display tracking-[-0.04em] leading-[1.0]">
-            <span className="hero-title-ink block text-[clamp(44px,5.6vw,84px)] font-bold text-[#1A1818]">
+            <span className="hero-title-ink block text-[clamp(44px,5.6vw,84px)] font-bold text-[var(--ink)]">
               {heroExtT.hiLine}
             </span>
-            <span className="block text-[clamp(40px,5.1vw,76px)] font-bold text-[#857878]">
+            <span className="block text-[clamp(40px,5.1vw,76px)] font-bold text-[var(--mute)]">
               {heroExtT.iAmALine}
             </span>
           </h1>
@@ -368,10 +379,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={() => onNavigateSection('contact')}
-              className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#1A1818] pl-6 pr-2.5 text-sm font-medium text-[#E8E4E0] shadow-[0_12px_28px_-10px_rgba(26,24,24,0.35)] transition hover:bg-[#E63946] cursor-pointer"
+              className="group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--btn-primary-bg)] pl-6 pr-2.5 text-sm font-medium text-[var(--btn-primary-ink)] shadow-[0_12px_28px_-10px_rgba(17,17,17,0.35)] transition hover:bg-[#E63946] hover:text-white cursor-pointer"
             >
               <span>{heroExtT.ctaHire}</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E8E4E0] text-[#1A1818] transition-transform duration-200 group-hover:translate-x-0.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--btn-primary-ink)] text-[var(--btn-primary-bg)] transition-transform duration-200 group-hover:translate-x-0.5">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </button>
@@ -379,7 +390,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={() => onNavigateSection('doors')}
-              className="inline-flex h-12 items-center justify-center rounded-full border border-[#1A1818]/20 bg-transparent px-6 text-sm font-medium text-[#1A1818] transition hover:border-[#1A1818] hover:bg-[#1A1818]/5 cursor-pointer"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-6 text-sm font-medium text-[var(--btn-secondary-ink)] transition hover:border-[var(--ink)] cursor-pointer"
             >
               {heroExtT.ctaWork}
             </button>
@@ -395,11 +406,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none select-none absolute bottom-2 inset-x-[12%] h-[62%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(26,24,24,0.14)_0%,transparent_72%)]"
+            className="pointer-events-none select-none absolute bottom-2 inset-x-[12%] h-[62%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.14)_0%,transparent_72%)]"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none select-none absolute bottom-[22%] left-1/2 -translate-x-1/2 font-display text-[92px] sm:text-[138px] font-black tracking-[-0.06em] text-white/45 leading-none"
+            style={{ color: 'var(--hero-watermark)' }}
+            className="pointer-events-none select-none absolute bottom-[22%] left-1/2 -translate-x-1/2 font-display text-[92px] sm:text-[138px] font-black tracking-[-0.06em] leading-none"
           >
             DATTA
           </span>
@@ -510,11 +522,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Exact "My ability card" dark pill anchored over lower-left jacket */}
+          {/* Exact "My ability card" high-contrast pill anchored over lower-left jacket */}
           <button
             type="button"
             onClick={onOpenAbilityCard}
-            className="absolute left-[8%] bottom-[16%] z-30 inline-flex items-center justify-center rounded-full border border-white/25 bg-[#1A1818]/92 px-4 sm:px-5 py-2.5 text-xs font-medium text-[#F5F4F0] shadow-[0_12px_28px_rgba(26,24,24,0.3)] transition hover:bg-[#1A1818] hover:scale-105 cursor-pointer"
+            className="absolute left-[8%] bottom-[16%] z-30 inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--clock-bg)] px-4 sm:px-5 py-2.5 text-xs font-medium text-[var(--clock-ink)] shadow-[0_12px_28px_rgba(17,17,17,0.3)] transition hover:bg-[#E63946] hover:text-white hover:scale-105 cursor-pointer"
           >
             {heroExtT.abilityCardPill}
           </button>
@@ -522,14 +534,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Full-Width Bottom Hero Status Bar */}
-      <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-30 h-[3.5rem] border-t border-[#1A1818]/10 bg-transparent px-5 sm:px-14 lg:px-[5.5rem]">
-        <div className="mx-auto flex h-full max-w-[88rem] items-center justify-between font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#857878]">
+      <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-30 h-[3.5rem] border-t border-[var(--border)] bg-transparent px-5 sm:px-14 lg:px-[5.5rem]">
+        <div className="mx-auto flex h-full max-w-[88rem] items-center justify-between font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[var(--mute)]">
           <span className="truncate">{heroExtT.barLeft}</span>
           <span className="hidden sm:inline-block truncate">{heroExtT.barCenter}</span>
           <button
             type="button"
             onClick={() => onNavigateSection('doors')}
-            className="shrink-0 transition hover:text-[#1A1818] cursor-pointer"
+            className="shrink-0 transition hover:text-[var(--ink)] cursor-pointer"
           >
             {heroExtT.barRight}
           </button>

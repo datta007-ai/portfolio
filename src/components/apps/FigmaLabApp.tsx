@@ -42,12 +42,12 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
   };
 
   return (
-    <div className="space-y-4 text-[#111111]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-black/10 bg-[#F8F7F4] p-3">
+    <div className="space-y-4 text-[var(--ink)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
         <div
           role="tablist"
           aria-label="UI Lab sections"
-          className="inline-flex flex-wrap items-center rounded-full border border-black/12 bg-[#FFFFFF] p-0.5"
+          className="inline-flex flex-wrap items-center rounded-full border border-[var(--border)] bg-[var(--surface-card)] p-0.5"
         >
           {(
             [
@@ -67,7 +67,7 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
                 className={`rounded-full px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider transition cursor-pointer ${
                   active
                     ? 'bg-[#E63946] text-[#FFFFFF]'
-                    : 'text-[#5C5C5C] hover:text-[#111111]'
+                    : 'text-[var(--mute)] hover:text-[var(--ink)]'
                 }`}
               >
                 {tab.label}
@@ -80,7 +80,7 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
           href={safeFigmaUrl}
           rel="noopener noreferrer"
           role="button"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#E63946]"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF]"
         >
           <span>{t.openFigmaBtn}</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -88,13 +88,13 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
       </div>
 
       {activeTab === 'motion' && (
-        <Suspense fallback={<div className="h-[320px] border border-black/8 bg-[#F8F7F4]" />}>
+        <Suspense fallback={<div className="h-[320px] border border-[var(--border)] bg-[var(--surface-subtle)]" />}>
           <MotionPrinciplesLab lang={lang} />
         </Suspense>
       )}
 
       {activeTab === 'effects' && (
-        <Suspense fallback={<div className="h-[320px] border border-black/8 bg-[#F8F7F4]" />}>
+        <Suspense fallback={<div className="h-[320px] border border-[var(--border)] bg-[var(--surface-subtle)]" />}>
           <VisualEffectsLab lang={lang} active={isWindowVisible && activeTab === 'effects'} />
         </Suspense>
       )}
@@ -102,14 +102,14 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
       {activeTab === 'tokens' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center border border-black/12 bg-[#F8F7F4] p-0.5">
+            <div className="inline-flex items-center border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5">
               <button
                 type="button"
                 onClick={() => setTokenView('sandbox')}
                 className={`rounded-[2px] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-wider cursor-pointer ${
                   tokenView === 'sandbox'
-                    ? 'bg-[#111111] text-[#FFFFFF] font-semibold'
-                    : 'text-[#5C5C5C]'
+                    ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] font-semibold'
+                    : 'text-[var(--mute)]'
                 }`}
               >
                 {t.modeSandbox}
@@ -120,7 +120,7 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
                 className={`rounded-[2px] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-wider cursor-pointer ${
                   tokenView === 'embed'
                     ? 'bg-[#E63946] text-[#FFFFFF] font-semibold'
-                    : 'text-[#5C5C5C]'
+                    : 'text-[var(--mute)]'
                 }`}
               >
                 {t.modeEmbed}
@@ -128,7 +128,7 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
             </div>
 
             {tokenView === 'sandbox' && (
-              <div className="inline-flex items-center border border-black/12 bg-[#FFFFFF] p-0.5">
+              <div className="inline-flex items-center border border-[var(--border)] bg-[var(--surface-card)] p-0.5">
                 {t.segments.map((item) => (
                   <button
                     key={item.id}
@@ -137,7 +137,7 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
                     className={`rounded-[2px] px-2.5 py-1 font-mono-tech text-[10px] uppercase tracking-wider cursor-pointer ${
                       segment === item.id
                         ? 'bg-[#E63946] text-[#FFFFFF] font-medium'
-                        : 'text-[#5C5C5C]'
+                        : 'text-[var(--mute)]'
                     }`}
                   >
                     {item.label}
@@ -149,9 +149,9 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
 
           {tokenView === 'sandbox' ? (
             <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-4">
-              <div className="border border-black/10 bg-[#FFFFFF] p-4 space-y-3">
-                <div className="flex items-center justify-between border-b border-black/8 pb-2">
-                  <span className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C]">
+              <div className="border border-[var(--border)] bg-[var(--surface-card)] p-4 space-y-3">
+                <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
+                  <span className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
                     {t.tokensHeading}
                   </span>
                   <span className="font-mono-tech text-[10px] font-semibold uppercase text-[#E63946]">
@@ -167,18 +167,18 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
                         key={tok.hex}
                         type="button"
                         onClick={() => handleCopy(tok.hex)}
-                        className="flex w-full items-center justify-between border border-black/9 bg-[#F8F7F4] px-3 py-2 text-left hover:border-[#E63946] cursor-pointer"
+                        className="flex w-full items-center justify-between border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 text-left hover:border-[#E63946] cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
                           <span
-                            className="h-5 w-5 shrink-0 rounded-[2px] border border-black/15"
+                            className="h-5 w-5 shrink-0 rounded-[2px] border border-[var(--border)]"
                             style={{ backgroundColor: tok.hex }}
                           />
-                          <span className="text-xs font-medium text-[#111111]">
+                          <span className="text-xs font-medium text-[var(--ink)]">
                             {isJa ? tok.nameJa : tok.nameEn}
                           </span>
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#5C5C5C]">
+                        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[var(--mute)]">
                           {copied ? t.copied : tok.hex}
                           {copied ? (
                             <Check className="h-3.5 w-3.5 text-[#E63946]" />
@@ -192,10 +192,10 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
                 </div>
               </div>
 
-              <div className="border border-black/10 bg-[#F8F7F4] p-4 flex flex-col justify-between gap-4">
+              <div className="border border-[var(--border)] bg-[var(--surface-subtle)] p-4 flex flex-col justify-between gap-4">
                 <div>
-                  <div className="flex items-center justify-between border-b border-black/8 pb-2">
-                    <span className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C]">
+                  <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
+                    <span className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
                       {t.shapeHeading}
                     </span>
                     <button
@@ -206,17 +206,17 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
                       className={`rounded-[2px] px-2 py-0.5 font-mono-tech text-[10px] font-semibold cursor-pointer ${
                         tactileOn
                           ? 'bg-[#E63946] text-[#FFFFFF]'
-                          : 'bg-[#FFFFFF] text-[#5C5C5C] border border-black/15'
+                          : 'bg-[var(--surface-card)] text-[var(--mute)] border border-[var(--border)]'
                       }`}
                     >
                       {t.tactileLabel}: {tactileOn ? t.enabled : t.muted}
                     </button>
                   </div>
-                  <p className="mt-2.5 text-xs text-[#5C5C5C] leading-relaxed">{t.shapeNote}</p>
+                  <p className="mt-2.5 text-xs text-[var(--mute)] leading-relaxed">{t.shapeNote}</p>
                 </div>
 
-                <div className="space-y-2.5 border border-black/8 bg-[#FFFFFF] p-3.5">
-                  <p className="font-mono-tech text-[10px] text-[#111111]">
+                <div className="space-y-2.5 border border-[var(--border)] bg-[var(--surface-card)] p-3.5">
+                  <p className="font-mono-tech text-[10px] text-[var(--ink)]">
                     {segment === 'tokens' && 'ground #F8F7F4 · surface #FFFFFF · ink #111111 · accent #E63946'}
                     {segment === 'motion' && '10 principles + 10 effects · 60fps paused off-screen · reduced-motion aware'}
                     {segment === 'a11y' && 'AAA ink contrast · keyboard ESC close · reduced motion'}
@@ -226,14 +226,14 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
                     <button
                       type="button"
                       data-no-tactile={tactileOn ? undefined : 'true'}
-                      className="rounded-full bg-[#E63946] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#111111] cursor-pointer"
+                      className="rounded-full bg-[#E63946] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF] hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-ink)] cursor-pointer"
                     >
                       {t.btnPrimary}
                     </button>
                     <button
                       type="button"
                       data-no-tactile={tactileOn ? undefined : 'true'}
-                      className="rounded-[2px] border border-[#111111] bg-[#F8F7F4] px-3 py-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF] cursor-pointer"
+                      className="rounded-[2px] border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-ink)] cursor-pointer"
                     >
                       {t.btnSecondary}
                     </button>
@@ -246,8 +246,8 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
               </div>
             </div>
           ) : (
-            <div className="border border-black/12 bg-[#FFFFFF] overflow-hidden">
-              <div className="border-b border-black/8 bg-[#F8F7F4] px-4 py-2 font-mono-tech text-[10px] text-[#5C5C5C]">
+            <div className="border border-[var(--border)] bg-[var(--surface-card)] overflow-hidden">
+              <div className="border-b border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2 font-mono-tech text-[10px] text-[var(--mute)]">
                 {t.embedHint}
               </div>
               <iframe

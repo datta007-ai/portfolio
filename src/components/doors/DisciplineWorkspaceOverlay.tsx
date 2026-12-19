@@ -113,25 +113,25 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
     return (
       <article
         key={proj.id}
-        className="flex flex-col justify-between rounded-[20px] border border-black/10 bg-[#FFFFFF] p-6 shadow-[0_14px_32px_-20px_rgba(26,24,24,0.16)]"
+        className="flex flex-col justify-between rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] p-6 shadow-[0_14px_32px_-20px_rgba(17,17,17,0.16)]"
       >
         <div>
           <div className="flex items-center justify-between gap-3">
             <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#E63946]">
               {proj.number} // {badgeLabel}
             </span>
-            <span className="rounded-[2px] border border-black/10 bg-[#F8F7F4] px-2 py-0.5 font-mono-tech text-[10px] text-[#475569]">
+            <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--mute)]">
               {proj.focusCategories.join(' · ')}
             </span>
           </div>
-          <h3 className="mt-3 font-display text-2xl font-bold text-[#1A1818]">{title}</h3>
-          <p className="mt-1.5 text-sm text-[#475569]">{sub}</p>
+          <h3 className="mt-3 font-display text-2xl font-bold text-[var(--ink)]">{title}</h3>
+          <p className="mt-1.5 text-sm text-[var(--mute)]">{sub}</p>
 
-          <ul className="mt-4 space-y-2 border-t border-black/10 pt-4">
+          <ul className="mt-4 space-y-2 border-t border-[var(--border)] pt-4">
             {metrics.map((m) => (
               <li
                 key={m}
-                className="flex items-start gap-2 font-mono-tech text-[11.5px] text-[#1A1818]"
+                className="flex items-start gap-2 font-mono-tech text-[11.5px] text-[var(--ink)]"
               >
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E63946]" />
                 <span>{m}</span>
@@ -143,7 +143,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
             {proj.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-black/10 bg-[#F8F7F4] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#475569]"
+                className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono-tech text-[10px] text-[var(--mute)]"
               >
                 {tag}
               </span>
@@ -151,17 +151,17 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-black/10">
+        <div className="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border)]">
           {renderSafeLink(
             proj.liveUrl,
             translations[lang].workSection.liveBtn,
-            'inline-flex items-center gap-1.5 rounded-full bg-[#1A1818] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#FFFFFF] transition hover:bg-[#E63946] active:scale-[0.97]'
+            'inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--btn-primary-ink)] transition hover:bg-[#E63946] hover:text-white active:scale-[0.97]'
           )}
           {onSelectCaseStudy && (
             <button
               type="button"
               onClick={() => onSelectCaseStudy(proj)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-[#FFFFFF] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#1A1818] transition hover:border-[#1A1818] active:scale-[0.97] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--btn-secondary-ink)] transition hover:border-[var(--ink)] active:scale-[0.97] cursor-pointer"
             >
               {translations[lang].workSection.caseStudyBtn}
             </button>
@@ -182,7 +182,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
       animate={{ opacity: 1 }}
       exit={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
       transition={{ duration: reducedMotion ? 0.08 : 0.28 }}
-      className="relative z-10 min-h-[100dvh] w-full bg-[#FBFAF8] text-[#1A1818] pt-24 pb-20 px-5 sm:px-10 focus:outline-none"
+      className="theme-surface relative z-10 min-h-[100dvh] w-full bg-[var(--surface-subtle)] text-[var(--ink)] pt-24 pb-20 px-5 sm:px-10 focus:outline-none"
     >
       <div className="mx-auto max-w-6xl">
         {/* Top-Left "← Back to the doors" Pill matching inside-door layout cleanly */}
@@ -190,7 +190,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
           <button
             type="button"
             onClick={onBackToDoors}
-            className="inline-flex items-center gap-2 rounded-full border border-[#1A1818]/15 bg-[#1A1818]/6 px-4 py-2 font-mono-tech text-xs font-medium tracking-[0.04em] text-[#1A1818] transition hover:border-[#1A1818] hover:bg-[#1A1818] hover:text-[#FBFAF8] active:scale-[0.97] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-2 font-mono-tech text-xs font-medium tracking-[0.04em] text-[var(--btn-secondary-ink)] transition hover:border-[var(--ink)] hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-ink)] active:scale-[0.97] cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{doorsT.backToDoors}</span>
@@ -204,11 +204,11 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
           transition={
             reducedMotion ? { duration: 0.05 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
           }
-          className="border-b border-black/10 pb-6"
+          className="border-b border-[var(--border)] pb-6"
         >
           <div className="flex flex-wrap items-center gap-3">
             <span
-              className="h-3 w-3 rounded-full border border-black/15"
+              className="h-3 w-3 rounded-full border border-[var(--border)]"
               style={{ backgroundColor: door.wallColorHex }}
               aria-hidden="true"
             />
@@ -217,10 +217,10 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
             </span>
           </div>
 
-          <h2 className="mt-2.5 font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#1A1818] max-w-4xl leading-[1.04]">
+          <h2 className="mt-2.5 font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[var(--ink)] max-w-4xl leading-[1.04]">
             {spec.workspaceHeadline}
           </h2>
-          <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#475569]">
+          <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--mute)]">
             {spec.workspaceLead}
           </p>
         </motion.div>
@@ -242,19 +242,19 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
               {renderProjectCard(krishnaCorridor, doorsT.disciplines.web.primaryBuildLabel)}
 
               {/* Architecture & GitHub Summary */}
-              <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[20px] border border-black/10 bg-[#FFFFFF] p-6">
+              <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] p-6">
                 <div>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#475569]">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[var(--mute)]">
                     {doorsT.disciplines.web.stackLabel}
                   </span>
-                  <p className="mt-1.5 font-mono-tech text-xs sm:text-sm font-medium text-[#1A1818]">
+                  <p className="mt-1.5 font-mono-tech text-xs sm:text-sm font-medium text-[var(--ink)]">
                     {doorsT.disciplines.web.stackSummary}
                   </p>
                 </div>
                 {renderSafeLink(
                   EXTERNAL_LINKS.githubProfile,
                   doorsT.disciplines.web.githubCta,
-                  'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/15 bg-[#F8F7F4] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#1A1818] transition hover:border-[#E63946] hover:text-[#E63946]'
+                  'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--btn-secondary-ink)] transition hover:border-[#E63946] hover:text-[#E63946]'
                 )}
               </div>
             </div>
@@ -270,7 +270,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
 
               <div className="grid gap-5 lg:grid-cols-3">
                 {/* Dual-Degree Education Card */}
-                <div className="lg:col-span-2 rounded-[20px] border border-black/10 bg-[#FFFFFF] p-6 shadow-[0_14px_32px_-20px_rgba(26,24,24,0.16)]">
+                <div className="lg:col-span-2 rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] p-6 shadow-[0_14px_32px_-20px_rgba(17,17,17,0.16)]">
                   <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#E63946]">
                     <GraduationCap className="h-4 w-4" />
                     <span>{doorsT.disciplines.app.eduHeading}</span>
@@ -280,20 +280,20 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                     {[srmEdu, iitEdu].map((entry) => (
                       <div
                         key={entry.id}
-                        className="rounded-xl border border-black/10 bg-[#F8F7F4] p-4"
+                        className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4"
                       >
-                        <span className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#475569]">
+                        <span className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[var(--mute)]">
                           {lang === 'ja' ? entry.periodJa : entry.periodEn}
                         </span>
-                        <h3 className="mt-1.5 font-display text-lg font-bold text-[#1A1818]">
+                        <h3 className="mt-1.5 font-display text-lg font-bold text-[var(--ink)]">
                           {lang === 'ja' ? entry.titleJa : entry.titleEn}
                         </h3>
-                        <p className="mt-1 text-xs font-medium text-[#475569]">
+                        <p className="mt-1 text-xs font-medium text-[var(--mute)]">
                           {lang === 'ja' ? entry.subtitleJa : entry.subtitleEn}
                         </p>
-                        <ul className="mt-3 space-y-1.5 border-t border-black/10 pt-3">
+                        <ul className="mt-3 space-y-1.5 border-t border-[var(--border)] pt-3">
                           {(lang === 'ja' ? entry.bulletsJa : entry.bulletsEn).map((b) => (
-                            <li key={b} className="text-xs leading-relaxed text-[#475569]">
+                            <li key={b} className="text-xs leading-relaxed text-[var(--mute)]">
                               • {b}
                             </li>
                           ))}
@@ -305,8 +305,8 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
 
                 {/* Application Stack & GitHub Column */}
                 <div className="flex flex-col gap-5">
-                  <div className="rounded-[20px] border border-black/10 bg-[#FFFFFF] p-6">
-                    <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#1A1818]">
+                  <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] p-6">
+                    <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink)]">
                       <Layers className="h-4 w-4 text-[#E63946]" />
                       <span>{doorsT.disciplines.app.stackHeading}</span>
                     </div>
@@ -314,7 +314,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                       {portfolioData.coreStack.map((item) => (
                         <span
                           key={item}
-                          className="rounded-[4px] border border-black/10 bg-[#F8F7F4] px-2.5 py-1 font-mono-tech text-[11px] text-[#1A1818]"
+                          className="rounded-[4px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--ink)]"
                         >
                           {item}
                         </span>
@@ -322,7 +322,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                     </div>
                   </div>
 
-                  <div className="rounded-[20px] border border-black/10 bg-[#FFFFFF] p-6 flex-1 flex flex-col justify-between">
+                  <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] p-6 flex-1 flex flex-col justify-between">
                     <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#E63946]">
                       {doorsT.disciplines.app.linksHeading}
                     </span>
@@ -330,12 +330,12 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                       {renderSafeLink(
                         EXTERNAL_LINKS.githubProfile,
                         doorsT.disciplines.app.openGitHub,
-                        'flex items-center justify-between rounded-xl bg-[#1A1818] px-3.5 py-2.5 font-mono-tech text-xs text-[#FFFFFF] transition hover:bg-[#E63946]'
+                        'flex items-center justify-between rounded-xl bg-[var(--btn-primary-bg)] px-3.5 py-2.5 font-mono-tech text-xs text-[var(--btn-primary-ink)] transition hover:bg-[#E63946] hover:text-white'
                       )}
                       {renderSafeLink(
                         EXTERNAL_LINKS.theInvestmentCase,
                         lang === 'ja' ? investmentCase.titleJa : investmentCase.titleEn,
-                        'flex items-center justify-between rounded-xl border border-black/10 bg-[#F8F7F4] px-3.5 py-2.5 font-mono-tech text-xs text-[#1A1818] transition hover:border-[#1A1818]'
+                        'flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 font-mono-tech text-xs text-[var(--ink)] transition hover:border-[var(--ink)]'
                       )}
                     </div>
                   </div>
@@ -350,13 +350,13 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
               <div className="grid gap-5 md:grid-cols-2">
                 {renderProjectCard(srmPortal, 'FIGMA & UI SYSTEM')}
 
-                <div className="rounded-[20px] border border-black/10 bg-[#FFFFFF] p-6 shadow-[0_14px_32px_-20px_rgba(26,24,24,0.16)] flex flex-col justify-between">
+                <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] p-6 shadow-[0_14px_32px_-20px_rgba(17,17,17,0.16)] flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#E63946]">
                       <Sparkles className="h-4 w-4" />
                       <span>{doorsT.disciplines.uiux.craftCardTitle}</span>
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--mute)]">
                       {doorsT.disciplines.uiux.craftCardBody}
                     </p>
                   </div>
@@ -365,7 +365,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                     {renderSafeLink(
                       EXTERNAL_LINKS.figmaProfile,
                       doorsT.disciplines.uiux.openFigmaBtn,
-                      'inline-flex items-center gap-1.5 rounded-full bg-[#1A1818] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#FFFFFF] transition hover:bg-[#E63946]'
+                      'inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--btn-primary-ink)] transition hover:bg-[#E63946] hover:text-white'
                     )}
                     {onOpenWindow && (
                       <button
@@ -374,7 +374,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                           onBackToDoors();
                           onOpenWindow('figma');
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-[#FFFFFF] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#1A1818] transition hover:border-[#1A1818] active:scale-[0.97] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--btn-secondary-ink)] transition hover:border-[var(--ink)] active:scale-[0.97] cursor-pointer"
                       >
                         {doorsT.disciplines.uiux.openUiLabBtn}
                       </button>
@@ -384,25 +384,25 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
               </div>
 
               {/* Direct Embedded Interactive Showcase of All 10 Motion Principles & 10 Visual Effects */}
-              <div className="rounded-[24px] border border-black/10 bg-[#FFFFFF] p-5 sm:p-7 shadow-[0_16px_38px_-24px_rgba(26,24,24,0.2)]">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-4">
+              <div className="rounded-[24px] border border-[var(--border)] bg-[var(--surface-card)] p-5 sm:p-7 shadow-[0_16px_38px_-24px_rgba(17,17,17,0.2)]">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
                   <div>
                     <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E63946]">
                       INTERACTIVE ENGINEERING PLAYGROUND (20 DEMOS)
                     </span>
-                    <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#1A1818]">
+                    <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[var(--ink)]">
                       10 Motion Principles & 10 Visual Effects
                     </h3>
                   </div>
 
-                  <div className="inline-flex rounded-full border border-black/12 bg-[#F8F7F4] p-1">
+                  <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] p-1">
                     <button
                       type="button"
                       onClick={() => setUiuxLabTab('motion')}
                       className={`rounded-full px-4 py-1.5 font-mono-tech text-[11px] font-medium transition cursor-pointer ${
                         uiuxLabTab === 'motion'
-                          ? 'bg-[#1A1818] text-[#FFFFFF]'
-                          : 'text-[#5C5C5C] hover:text-[#1A1818]'
+                          ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]'
+                          : 'text-[var(--mute)] hover:text-[var(--ink)]'
                       }`}
                     >
                       01–10 Motion Principles
@@ -412,8 +412,8 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                       onClick={() => setUiuxLabTab('effects')}
                       className={`rounded-full px-4 py-1.5 font-mono-tech text-[11px] font-medium transition cursor-pointer ${
                         uiuxLabTab === 'effects'
-                          ? 'bg-[#1A1818] text-[#FFFFFF]'
-                          : 'text-[#5C5C5C] hover:text-[#1A1818]'
+                          ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]'
+                          : 'text-[var(--mute)] hover:text-[var(--ink)]'
                       }`}
                     >
                       01–10 Visual Effects
@@ -447,16 +447,16 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
 
               <div className="grid gap-5 md:grid-cols-2">
                 {/* Typography & Editorial Palette Specimen Card */}
-                <div className="rounded-[20px] border border-black/10 bg-[#FFFFFF] p-6 shadow-[0_14px_32px_-20px_rgba(26,24,24,0.16)] flex flex-col justify-between">
+                <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] p-6 shadow-[0_14px_32px_-20px_rgba(17,17,17,0.16)] flex flex-col justify-between">
                   <div>
                     <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#E63946]">
                       {doorsT.disciplines.graphic.specimenHeading}
                     </span>
-                    <div className="mt-5 rounded-2xl border border-black/10 bg-[#F8F7F4] p-5">
-                      <p className="font-display text-4xl sm:text-5xl font-black tracking-tight text-[#1A1818] leading-none">
+                    <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
+                      <p className="font-display text-4xl sm:text-5xl font-black tracking-tight text-[var(--ink)] leading-none">
                         Aa Bb 01
                       </p>
-                      <p className="mt-3 font-bodoni-italic text-xl italic text-[#1A1818] leading-snug">
+                      <p className="mt-3 font-bodoni-italic text-xl italic text-[var(--ink)] leading-snug">
                         "{doorsT.disciplines.graphic.specimenQuote}"
                       </p>
                     </div>
@@ -467,13 +467,13 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                     {portfolioData.apps.uiLab.tokens.map((tok) => (
                       <div
                         key={tok.hex}
-                        className="rounded-xl border border-black/10 bg-[#F8F7F4] p-2.5"
+                        className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-2.5"
                       >
                         <div
-                          className="h-7 w-full rounded-lg border border-black/10"
+                          className="h-7 w-full rounded-lg border border-[var(--border)]"
                           style={{ backgroundColor: tok.hex }}
                         />
-                        <span className="mt-1.5 block font-mono-tech text-[10px] font-semibold text-[#1A1818]">
+                        <span className="mt-1.5 block font-mono-tech text-[10px] font-semibold text-[var(--ink)]">
                           {tok.hex}
                         </span>
                       </div>
@@ -482,9 +482,9 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                 </div>
 
                 {/* Same-Tab Links & Runtime Assembled Email Card */}
-                <div className="rounded-[20px] border border-black/10 bg-[#FFFFFF] p-6 shadow-[0_14px_32px_-20px_rgba(26,24,24,0.16)] flex flex-col justify-between">
+                <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] p-6 shadow-[0_14px_32px_-20px_rgba(17,17,17,0.16)] flex flex-col justify-between">
                   <div>
-                    <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#1A1818]">
+                    <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink)]">
                       {doorsT.disciplines.graphic.channelsHeading}
                     </span>
 
@@ -492,27 +492,27 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                       {renderSafeLink(
                         EXTERNAL_LINKS.figmaProfile,
                         'Figma — UI & Poster Craft',
-                        'flex items-center justify-between rounded-xl border border-black/10 bg-[#F8F7F4] px-4 py-3 font-mono-tech text-xs font-medium text-[#1A1818] transition hover:border-[#1A1818]'
+                        'flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--ink)] transition hover:border-[var(--ink)]'
                       )}
                       {renderSafeLink(
                         EXTERNAL_LINKS.theInvestmentCase,
                         'The Investment Case — Visual Terminal',
-                        'flex items-center justify-between rounded-xl border border-black/10 bg-[#F8F7F4] px-4 py-3 font-mono-tech text-xs font-medium text-[#1A1818] transition hover:border-[#1A1818]'
+                        'flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--ink)] transition hover:border-[var(--ink)]'
                       )}
                       {renderSafeLink(
                         EXTERNAL_LINKS.linkedinProfile,
                         'LinkedIn — Built in Public',
-                        'flex items-center justify-between rounded-xl border border-black/10 bg-[#F8F7F4] px-4 py-3 font-mono-tech text-xs font-medium text-[#1A1818] transition hover:border-[#1A1818]'
+                        'flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--ink)] transition hover:border-[var(--ink)]'
                       )}
                     </div>
                   </div>
 
                   {/* Runtime Assembled Email Action Bar */}
-                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-black/10 pt-5">
+                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-5">
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#1A1818] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#FFFFFF] transition hover:bg-[#E63946] active:scale-[0.97] cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--btn-primary-ink)] transition hover:bg-[#E63946] hover:text-white active:scale-[0.97] cursor-pointer"
                     >
                       {copiedEmail ? (
                         <>
@@ -530,7 +530,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
                     <button
                       type="button"
                       onClick={() => openSafeMailto(getContactEmail(), { subject: 'Portfolio Inquiry' })}
-                      className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-[#FFFFFF] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#1A1818] transition hover:border-[#1A1818] active:scale-[0.97] cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--btn-secondary-ink)] transition hover:border-[var(--ink)] active:scale-[0.97] cursor-pointer"
                     >
                       <Mail className="h-3.5 w-3.5" />
                       <span>{doorsT.disciplines.graphic.mailBtn}</span>

@@ -25,19 +25,19 @@ const DemoCardShell: React.FC<{
   hint: string;
   children: React.ReactNode;
 }> = ({ num, title, hint, children }) => (
-  <div className="flex flex-col justify-between border border-[rgba(15,23,42,0.09)] bg-[#FFFFFF] p-3.5 text-[#111111]">
+  <div className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-card)] p-3.5 text-[var(--ink)]">
     <div className="mb-2.5 flex items-start justify-between gap-2">
       <div>
         <div className="flex items-center gap-2">
-          <span className="rounded-[2px] border border-[rgba(15,23,42,0.12)] bg-[#F8F7F4] px-1.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#E63946]">
+          <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#E63946]">
             {num}
           </span>
-          <h4 className="text-xs font-bold tracking-tight text-[#111111]">{title}</h4>
+          <h4 className="text-xs font-bold tracking-tight text-[var(--ink)]">{title}</h4>
         </div>
-        <p className="mt-1 font-mono-tech text-[10px] text-[#5C5C5C]">{hint}</p>
+        <p className="mt-1 font-mono-tech text-[10px] text-[var(--mute)]">{hint}</p>
       </div>
     </div>
-    <div className="relative flex h-[92px] items-center justify-center overflow-hidden border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] p-3">
+    <div className="relative flex h-[92px] items-center justify-center overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
       {children}
     </div>
   </div>
@@ -90,7 +90,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
           >
             {t.demoActionTrigger}
           </motion.button>
-          <span className="rounded-[2px] border border-[rgba(15,23,42,0.12)] bg-[#FFFFFF] px-2 py-0.5 font-mono-tech text-[10px] text-[#5C5C5C]">
+          <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--mute)]">
             {pressed01 ? '1.12 × 0.86' : '1.00 × 1.00'}
           </span>
         </div>
@@ -112,7 +112,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
                 : { y: 0, scale: 1 }
             }
             transition={{ duration: 0.085 }}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[rgba(15,23,42,0.12)] bg-[#FFFFFF] text-[#E63946]"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-card)] text-[#E63946]"
           >
             <Folder className="h-5 w-5" />
           </motion.span>
@@ -123,7 +123,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
                 : { opacity: 0.35, y: 10, scale: 0.9 }
             }
             transition={{ duration: 0.28, ease: SLOW_IN_OUT_EASE }}
-            className="rounded-[2px] border border-[rgba(15,23,42,0.12)] bg-[#FFFFFF] px-3 py-1 font-mono-tech text-[10px] font-medium"
+            className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-3 py-1 font-mono-tech text-[10px] font-medium text-[var(--ink)]"
           >
             {stage02 === 'windup' ? '90ms WIND-UP' : stage02 === 'launched' ? 'OPENED' : 'READY'}
           </motion.div>
@@ -138,7 +138,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
           className="relative flex w-full h-full items-center justify-between gap-2 cursor-pointer px-2"
         >
           <span
-            className={`h-10 w-12 border border-[rgba(15,23,42,0.12)] bg-[#FFFFFF] transition-all duration-250 ${
+            className={`h-10 w-12 border border-[var(--border)] bg-[var(--surface-card)] transition-all duration-250 ${
               staged03 ? 'opacity-35 blur-[1.5px]' : 'opacity-100'
             }`}
           />
@@ -148,14 +148,14 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
             className={`z-10 flex h-11 items-center gap-1.5 rounded-[2px] border px-3 font-mono-tech text-[10px] font-semibold ${
               staged03
                 ? 'border-[#E63946] bg-[#E63946] text-[#FFFFFF] shadow-md'
-                : 'border-[rgba(15,23,42,0.14)] bg-[#FFFFFF] text-[#111111]'
+                : 'border-[var(--border)] bg-[var(--surface-card)] text-[var(--ink)]'
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
             FOCUS
           </motion.span>
           <span
-            className={`h-10 w-12 border border-[rgba(15,23,42,0.12)] bg-[#FFFFFF] transition-all duration-250 ${
+            className={`h-10 w-12 border border-[var(--border)] bg-[var(--surface-card)] transition-all duration-250 ${
               staged03 ? 'opacity-35 blur-[1.5px]' : 'opacity-100'
             }`}
           />
@@ -180,7 +180,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
                 : { rotate: 6, y: 2, scale: 1.12 }
             }
             transition={POSE_SPRING}
-            className="flex h-10 w-16 items-center justify-center border border-[rgba(15,23,42,0.16)] bg-[#FFFFFF] font-mono-tech text-[11px] font-bold text-[#E63946]"
+            className="flex h-10 w-16 items-center justify-center border border-[var(--border)] bg-[var(--surface-card)] font-mono-tech text-[11px] font-bold text-[#E63946]"
           >
             POSE {pose04 + 1}
           </motion.div>
@@ -190,8 +190,8 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
                 key={lbl}
                 className={`rounded-[2px] px-2 py-0.5 font-mono-tech text-[9px] font-medium ${
                   pose04 === idx
-                    ? 'bg-[#111111] text-[#FFFFFF]'
-                    : 'bg-[#FFFFFF] text-[#5C5C5C] border border-[rgba(15,23,42,0.1)]'
+                    ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]'
+                    : 'bg-[var(--surface-card)] text-[var(--mute)] border border-[var(--border)]'
                 }`}
               >
                 {lbl}
@@ -211,7 +211,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
           <motion.div
             animate={{ x: follow05 ? 110 : 0 }}
             transition={POSE_SPRING}
-            className="h-9 w-16 border border-[#111111] bg-[#FFFFFF] flex items-center justify-center font-mono-tech text-[10px] font-bold"
+            className="h-9 w-16 border border-[var(--ink)] bg-[var(--surface-card)] flex items-center justify-center font-mono-tech text-[10px] font-bold text-[var(--ink)]"
           >
             MAIN
           </motion.div>
@@ -237,14 +237,14 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
           className="w-full space-y-2.5 cursor-pointer px-1"
         >
           <div className="flex items-center gap-2">
-            <span className="w-14 text-left font-mono-tech text-[9px] text-[#5C5C5C]">
+            <span className="w-14 text-left font-mono-tech text-[9px] text-[var(--mute)]">
               {t.demoLinear}
             </span>
-            <div className="relative h-3 flex-1 bg-[#FFFFFF] border border-[rgba(15,23,42,0.1)]">
+            <div className="relative h-3 flex-1 bg-[var(--surface-card)] border border-[var(--border)]">
               <motion.span
                 animate={{ x: race06 ? 132 : 0 }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: 'linear' }}
-                className="block h-full w-4 bg-[#111111]"
+                className="block h-full w-4 bg-[var(--ink)]"
               />
             </div>
           </div>
@@ -252,7 +252,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
             <span className="w-14 text-left font-mono-tech text-[9px] font-semibold text-[#E63946]">
               {t.demoAsymmetric}
             </span>
-            <div className="relative h-3 flex-1 bg-[#FFFFFF] border border-[rgba(15,23,42,0.1)]">
+            <div className="relative h-3 flex-1 bg-[var(--surface-card)] border border-[var(--border)]">
               <motion.span
                 animate={{ x: race06 ? 132 : 0 }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: SLOW_IN_OUT_EASE }}
@@ -294,7 +294,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
             transition={{ duration: 0.45, ease: SLOW_IN_OUT_EASE }}
             className="relative z-10 h-5 w-5 rounded-full bg-[#E63946] shadow-sm"
           />
-          <span className="font-mono-tech text-[9px] text-[#5C5C5C]">PARABOLIC ARC</span>
+          <span className="font-mono-tech text-[9px] text-[var(--mute)]">PARABOLIC ARC</span>
         </button>
       </DemoCardShell>
 
@@ -319,7 +319,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
             <motion.span
               animate={prefersReducedMotion ? undefined : { y: sec08 ? -3 : 0, scale: sec08 ? 1.08 : 1 }}
               transition={POSE_SPRING}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-[#FFFFFF]"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]"
             >
               <Sparkles className="h-4 w-4" />
             </motion.span>
@@ -327,7 +327,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
           <motion.span
             animate={prefersReducedMotion ? undefined : { rotate: sec08 ? -4 : 0 }}
             transition={POSE_SPRING}
-            className="rounded-[2px] border border-[rgba(15,23,42,0.14)] bg-[#FFFFFF] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#E63946]"
+            className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#E63946]"
           >
             {sec08 ? 'HALO + TILT' : 'IDLE'}
           </motion.span>
@@ -337,7 +337,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
       {/* 09. Snappy Timing */}
       <DemoCardShell num={cards[8].num} title={cards[8].title} hint={cards[8].hint}>
         <div className="flex items-center gap-3">
-          <div className="relative inline-flex rounded-full border border-[rgba(15,23,42,0.14)] bg-[#FFFFFF] p-0.5">
+          <div className="relative inline-flex rounded-full border border-[var(--border)] bg-[var(--surface-card)] p-0.5">
             {(['A', 'B'] as const).map((opt) => {
               const active = snap09 === opt;
               return (
@@ -346,7 +346,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
                   type="button"
                   onClick={() => setSnap09(opt)}
                   className={`relative z-10 h-8 w-10 rounded-full font-mono-tech text-[11px] font-semibold cursor-pointer ${
-                    active ? 'text-[#FFFFFF]' : 'text-[#5C5C5C]'
+                    active ? 'text-[#FFFFFF]' : 'text-[var(--mute)]'
                   }`}
                 >
                   {active && (
@@ -361,7 +361,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
               );
             })}
           </div>
-          <span className="font-mono-tech text-[10px] text-[#5C5C5C]">160ms // STATE {snap09}</span>
+          <span className="font-mono-tech text-[10px] text-[var(--mute)]">160ms // STATE {snap09}</span>
         </div>
       </DemoCardShell>
 
@@ -381,7 +381,7 @@ export const MotionPrinciplesLab: React.FC<MotionPrinciplesLabProps> = ({ lang }
           }
           transition={EXAGGERATED_TRANSITION}
           className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider cursor-pointer ${
-            pop10 ? 'bg-[#E63946] text-[#FFFFFF]' : 'bg-[#111111] text-[#FFFFFF]'
+            pop10 ? 'bg-[#E63946] text-[#FFFFFF]' : 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]'
           }`}
         >
           {pop10 && <Check className="h-3.5 w-3.5" />}

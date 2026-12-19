@@ -99,14 +99,14 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
         exit={reducedMotion ? { opacity: 0 } : { y: '100%' }}
         transition={{ duration: 0.34, ease: SLOW_IN_OUT_EASE }}
         style={{ zIndex: Math.max(46, Math.min(54, zIndex)) }}
-        className="no-print fixed inset-x-0 bottom-0 h-[88dvh] flex flex-col overflow-hidden rounded-t-[20px] border-t border-black/12 bg-[#FFFFFF] text-[#111111] shadow-[0_-16px_44px_rgba(17,17,17,0.14)]"
+        className="no-print fixed inset-x-0 bottom-0 h-[88dvh] flex flex-col overflow-hidden rounded-t-[20px] border-t border-[var(--border)] bg-[var(--surface-card)] text-[var(--ink)] shadow-[0_-16px_44px_rgba(17,17,17,0.14)]"
       >
-        <div className="border-b border-black/10 bg-[#F8F7F4]/95 backdrop-blur-md px-4 pt-2.5 pb-3">
-          <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-black/15" />
+        <div className="border-b border-[var(--border)] bg-[var(--surface-subtle)]/95 backdrop-blur-md px-4 pt-2.5 pb-3">
+          <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-[var(--border)]" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <span className="text-[#E63946] shrink-0">{renderWindowIcon(windowId, 'h-4 w-4')}</span>
-              <span className="font-mono-tech text-xs font-medium text-[#111111] truncate">
+              <span className="font-mono-tech text-xs font-medium text-[var(--ink)] truncate">
                 {appMeta.title}
               </span>
             </div>
@@ -116,7 +116,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
                   href={liveUrl}
                   rel="noopener noreferrer"
                   role="button"
-                  className="inline-flex items-center gap-1 rounded-full border border-black/14 bg-[#FFFFFF] px-2.5 py-1 font-mono-tech text-[10px] font-medium text-[#111111]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-2.5 py-1 font-mono-tech text-[10px] font-medium text-[var(--btn-secondary-ink)]"
                 >
                   {dockText.liveShort} <ArrowUpRight className="h-3 w-3" />
                 </a>
@@ -125,7 +125,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label={dockText.closeWindow}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-black/14 bg-[#FFFFFF] text-[#111111]"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] text-[var(--btn-secondary-ink)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -135,7 +135,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
 
         <div
           data-lenis-prevent=""
-          className="window-scroll flex-1 overflow-y-auto overscroll-contain bg-[#FFFFFF] p-4"
+          className="window-scroll flex-1 overflow-y-auto overscroll-contain bg-[var(--surface-card)] p-4"
         >
           {renderWindowBody()}
         </div>
@@ -184,7 +184,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
                 maxHeight: 'calc(100dvh - 172px)',
               }
         }
-        className="pointer-events-auto relative flex flex-col overflow-hidden rounded-[14px] border border-black/12 bg-[#FFFFFF] text-[#111111] shadow-[0_28px_72px_-16px_rgba(17,17,17,0.20)]"
+        className="pointer-events-auto relative flex flex-col overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--surface-card)] text-[var(--ink)] shadow-[0_28px_72px_-16px_rgba(17,17,17,0.20)]"
       >
         <div
           onPointerDown={(e) => {
@@ -193,7 +193,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
               dragControls.start(e);
             }
           }}
-          className={`flex items-center justify-between gap-4 border-b border-black/10 bg-[#F8F7F4]/95 backdrop-blur-md px-4 py-2.5 select-none ${
+          className={`flex items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--surface-subtle)]/95 backdrop-blur-md px-4 py-2.5 select-none ${
             isMaximized ? 'cursor-default' : 'cursor-grab active:cursor-grabbing'
           }`}
         >
@@ -233,7 +233,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
             className="flex items-center gap-2 min-w-0"
           >
             <span className="text-[#E63946] shrink-0">{renderWindowIcon(windowId, 'h-3.5 w-3.5')}</span>
-            <span className="font-mono-tech text-[11px] font-medium tracking-wide text-[#111111] truncate">
+            <span className="font-mono-tech text-[11px] font-medium tracking-wide text-[var(--ink)] truncate">
               {appMeta.title}
             </span>
           </motion.div>
@@ -252,13 +252,13 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
                 href={liveUrl}
                 rel="noopener noreferrer"
                 role="button"
-                className="inline-flex items-center gap-1 rounded-full border border-black/14 bg-[#FFFFFF] px-3 py-1 font-mono-tech text-[10px] font-medium text-[#111111] hover:border-[#E63946] hover:text-[#E63946]"
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[10px] font-medium text-[var(--btn-secondary-ink)] hover:border-[#E63946] hover:text-[#E63946]"
               >
                 <span>{dockText.openLiveSameTab}</span>
                 <ArrowUpRight className="h-3 w-3" />
               </a>
             )}
-            <span className="rounded-[2px] border border-black/10 bg-[#FFFFFF] px-1.5 py-0.5 font-mono-tech text-[9px] text-[#5C5C5C]">
+            <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-1.5 py-0.5 font-mono-tech text-[9px] text-[var(--mute)]">
               {dockText.escHint}
             </span>
           </motion.div>
@@ -266,7 +266,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
 
         <div
           data-lenis-prevent=""
-          className="window-scroll flex-1 overflow-y-auto overscroll-contain bg-[#FFFFFF] p-5 sm:p-6"
+          className="window-scroll flex-1 overflow-y-auto overscroll-contain bg-[var(--surface-card)] p-5 sm:p-6"
         >
           {renderWindowBody()}
         </div>

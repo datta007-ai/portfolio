@@ -34,10 +34,10 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
   const educationRows = timeline.slice(0, 2);
 
   return (
-    <div className="space-y-4 text-[#111111]">
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-black/10 bg-[#F8F7F4] p-4">
+    <div className="space-y-4 text-[var(--ink)]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
         <div className="flex items-center gap-3.5">
-          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-black/14 bg-[#FFFFFF]">
+          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface-card)]">
             <img
               src={avatarSrc}
               width={56}
@@ -51,10 +51,10 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <h3 className="text-lg font-bold tracking-tight text-[#111111]">
+              <h3 className="text-lg font-bold tracking-tight text-[var(--ink)]">
                 {profile.name}
               </h3>
-              <span className="font-mono-tech text-[11px] text-[#5C5C5C]">
+              <span className="font-mono-tech text-[11px] text-[var(--mute)]">
                 ({isJa ? profile.pronounsJa : profile.pronounsEn})
               </span>
             </div>
@@ -65,29 +65,29 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-black/12 bg-[#FFFFFF] px-2.5 py-1 font-mono-tech text-[11px] text-[#5C5C5C]">
+          <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--mute)]">
             <MapPin className="h-3.5 w-3.5 text-[#E63946]" />
             {isJa ? profile.locationJa : profile.locationEn}
           </span>
-          <span className="rounded-[2px] border border-black/12 bg-[#FFFFFF] px-2.5 py-1 font-mono-tech text-[11px] text-[#111111]">
+          <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--ink)]">
             {profile.followersCount} · {profile.connectionsCount}
           </span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-4">
-        <div className="border border-black/10 bg-[#FFFFFF] p-4 space-y-3">
-          <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C]">
+        <div className="border border-[var(--border)] bg-[var(--surface-card)] p-4 space-y-3">
+          <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
             {t.educationHeading}
           </p>
           {educationRows.map((edu) => (
-            <div key={edu.id} className="flex items-start gap-2.5 border-t border-black/8 pt-2.5">
+            <div key={edu.id} className="flex items-start gap-2.5 border-t border-[var(--border)] pt-2.5">
               <GraduationCap className="h-4 w-4 text-[#E63946] shrink-0 mt-0.5" />
               <div>
-                <p className="text-xs font-bold text-[#111111]">
+                <p className="text-xs font-bold text-[var(--ink)]">
                   {isJa ? edu.titleJa : edu.titleEn}
                 </p>
-                <p className="text-[11px] text-[#5C5C5C]">
+                <p className="text-[11px] text-[var(--mute)]">
                   {isJa ? edu.subtitleJa : edu.subtitleEn}
                 </p>
                 <span className="font-mono-tech text-[10px] text-[#E63946]">
@@ -98,9 +98,9 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
           ))}
         </div>
 
-        <div className="border border-black/10 bg-[#F8F7F4] p-4 flex flex-col justify-between gap-3">
+        <div className="border border-[var(--border)] bg-[var(--surface-subtle)] p-4 flex flex-col justify-between gap-3">
           <div>
-            <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C] mb-2">
+            <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)] mb-2">
               {t.focusHeading}
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -114,7 +114,7 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
                     className={`rounded-[2px] border px-2.5 py-1 font-mono-tech text-[11px] transition cursor-pointer ${
                       active
                         ? 'border-[#E63946] bg-[#E63946] text-[#FFFFFF]'
-                        : 'border-black/12 bg-[#FFFFFF] text-[#111111] hover:border-[#E63946]'
+                        : 'border-[var(--border)] bg-[var(--surface-card)] text-[var(--ink)] hover:border-[#E63946]'
                     }`}
                   >
                     {isJa ? mode.labelJa : mode.labelEn}
@@ -124,26 +124,26 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
             </div>
           </div>
 
-          <div className="border border-black/8 bg-[#FFFFFF] p-3">
+          <div className="border border-[var(--border)] bg-[var(--surface-card)] p-3">
             <p className="font-mono-tech text-[10px] font-semibold text-[#E63946]">
               {isJa ? activeMode.metricJa : activeMode.metricEn}
             </p>
-            <p className="mt-1 text-xs text-[#5C5C5C] leading-relaxed">
+            <p className="mt-1 text-xs text-[var(--mute)] leading-relaxed">
               {isJa ? activeMode.descJa : activeMode.descEn}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="border border-black/10 bg-[#FFFFFF] p-4">
-        <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C] mb-2">
+      <div className="border border-[var(--border)] bg-[var(--surface-card)] p-4">
+        <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)] mb-2">
           {t.stackHeading}
         </p>
         <div className="flex flex-wrap gap-1.5">
           {coreStack.map((tool) => (
             <span
               key={tool}
-              className="rounded-[2px] border border-black/12 bg-[#F8F7F4] px-2.5 py-1 font-mono-tech text-[11px] text-[#111111]"
+              className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--ink)]"
             >
               {tool}
             </span>
@@ -186,14 +186,14 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-4 text-[#111111]">
-      <div className="flex flex-col justify-between border border-black/10 bg-[#F8F7F4] p-5">
+    <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-4 text-[var(--ink)]">
+      <div className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C]">
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#E63946]" />
             {t.emailLabel}
           </span>
-          <p className="mt-2 font-mono-tech text-base sm:text-lg font-bold text-[#111111] break-all">
+          <p className="mt-2 font-mono-tech text-base sm:text-lg font-bold text-[var(--ink)] break-all">
             {runtimeEmail}
           </p>
         </div>
@@ -207,7 +207,7 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
             whileTap={prefersReducedMotion ? undefined : SQUASH_STRETCH_PRESS}
             transition={EXAGGERATED_TRANSITION}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider cursor-pointer ${
-              copied ? 'bg-[#E63946] text-[#FFFFFF]' : 'bg-[#111111] text-[#FFFFFF] hover:bg-[#E63946]'
+              copied ? 'bg-[#E63946] text-[#FFFFFF]' : 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF]'
             }`}
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -217,7 +217,7 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
           <button
             type="button"
             onClick={handleEmailLaunch}
-            className="inline-flex items-center gap-1.5 rounded-full border border-black/16 bg-[#FFFFFF] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#111111] hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
           >
             <Mail className="h-3.5 w-3.5" />
             <span>{t.mailAppBtn}</span>
@@ -225,8 +225,8 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
         </div>
       </div>
 
-      <div className="border border-black/10 bg-[#FFFFFF] p-4 flex flex-col justify-between gap-2.5">
-        <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C]">
+      <div className="border border-[var(--border)] bg-[var(--surface-card)] p-4 flex flex-col justify-between gap-2.5">
+        <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
           {t.channelsHeading}
         </p>
 
@@ -238,13 +238,13 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
                 key={ch.label}
                 href={href}
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between border border-black/10 bg-[#F8F7F4] px-3.5 py-2.5 hover:border-[#E63946]"
+                className="group flex items-center justify-between border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 hover:border-[#E63946]"
               >
                 <div>
-                  <span className="block text-sm font-bold text-[#111111]">{ch.label}</span>
-                  <span className="font-mono-tech text-[10px] text-[#5C5C5C]">{ch.sub}</span>
+                  <span className="block text-sm font-bold text-[var(--ink)]">{ch.label}</span>
+                  <span className="font-mono-tech text-[10px] text-[var(--mute)]">{ch.sub}</span>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-[2px] border border-black/12 bg-[#FFFFFF] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#111111] group-hover:border-[#E63946] group-hover:text-[#E63946]">
+                <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink)] group-hover:border-[#E63946] group-hover:text-[#E63946]">
                   {t.platformOpen} <ArrowUpRight className="h-3 w-3" />
                 </span>
               </a>
@@ -260,21 +260,21 @@ export const NihongoWindow: React.FC<WindowLangProps> = ({ lang }) => {
   const n = translations[lang].nihongoSection;
 
   return (
-    <div className="space-y-4 text-[#111111]">
-      <div className="border border-black/10 bg-[#F8F7F4] p-5">
+    <div className="space-y-4 text-[var(--ink)]">
+      <div className="border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
         <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#E63946]">
           <Languages className="h-3.5 w-3.5" />
           <span>{n.modalEyebrow}</span>
         </div>
-        <h3 className="mt-2 text-xl font-bold tracking-tight text-[#111111]">{n.modalTitle}</h3>
-        <p className="mt-1 font-mono-tech text-xs text-[#5C5C5C]">{n.modalGoal}</p>
+        <h3 className="mt-2 text-xl font-bold tracking-tight text-[var(--ink)]">{n.modalTitle}</h3>
+        <p className="mt-1 font-mono-tech text-xs text-[var(--mute)]">{n.modalGoal}</p>
       </div>
 
       <ul className="space-y-2.5">
         {n.modalNotes.map((note, idx) => (
           <li
             key={idx}
-            className="flex items-start gap-3 border border-black/10 bg-[#FFFFFF] p-4 text-xs sm:text-sm text-[#111111]"
+            className="flex items-start gap-3 border border-[var(--border)] bg-[var(--surface-card)] p-4 text-xs sm:text-sm text-[var(--ink)]"
           >
             <span className="mt-0.5 rounded-[2px] border border-[#E63946]/30 bg-[#E63946]/10 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#E63946]">
               0{idx + 1}

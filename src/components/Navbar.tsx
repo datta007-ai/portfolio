@@ -97,12 +97,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`no-print fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+      className={`no-print fixed top-0 inset-x-0 z-40 transition-all duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
         inDoorStudio
-          ? 'bg-[#FBFAF8]/94 backdrop-blur-sm shadow-[0_1px_0_rgba(26,24,24,0.08)] py-3.5'
+          ? 'bg-[var(--nav-studio-bg)] backdrop-blur-sm shadow-[0_1px_0_var(--border)] py-3.5'
           : stuck
-          ? 'bg-[#E8E4E0]/92 backdrop-blur-sm shadow-[0_1px_0_rgba(26,24,24,0.08)] py-3.5'
-          : 'bg-transparent py-5 sm:py-6'
+          ? 'bg-[var(--nav-stuck-bg)] backdrop-blur-sm shadow-[0_1px_0_var(--border)] py-3.5'
+          : 'bg-transparent py-4 sm:py-5'
       }`}
     >
       <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-4 px-5 sm:px-8 xl:px-14">
@@ -113,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onOpenFullscreenMenu}
             aria-label={t.menuOpen}
-            className="min-[1240px]:hidden inline-flex items-center gap-2 rounded-[14px] border border-[#1A1818]/20 bg-[#F2EEEB]/90 px-3.5 py-2 font-mono-tech text-[11px] font-medium uppercase tracking-[0.12em] text-[#1A1818] transition hover:border-[#1A1818] cursor-pointer"
+            className="min-[1240px]:hidden inline-flex items-center gap-2 rounded-[14px] border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3.5 py-2 font-mono-tech text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--btn-secondary-ink)] transition hover:border-[var(--ink)] whitespace-nowrap cursor-pointer"
           >
             <Menu className="h-3.5 w-3.5" />
             <span>{ext.menuBtn}</span>
@@ -122,21 +122,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Clean Flat Horizontal Links on >= 1240px Desktop */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden min-[1240px]:flex items-center gap-5 text-[14px] font-normal text-[#1A1818]/85 whitespace-nowrap"
+            className="hidden min-[1240px]:flex flex-nowrap items-center gap-5 text-[14px] font-medium text-[var(--ink)] whitespace-nowrap"
           >
             <button
               type="button"
               onClick={() => onScrollToSection('top')}
-              className="transition hover:text-[#1A1818] cursor-pointer"
+              className="whitespace-nowrap transition hover:text-[#E63946] cursor-pointer"
             >
               {ext.navHome}
             </button>
             <button
               type="button"
               onClick={() => onOpenDoorDirect('web')}
-              className={`transition hover:text-[#1A1818] cursor-pointer ${
+              className={`whitespace-nowrap transition hover:text-[#E63946] cursor-pointer ${
                 activeDoorId === 'web'
-                  ? 'underline underline-offset-4 decoration-2 decoration-[#E63946] text-[#1A1818]'
+                  ? 'underline underline-offset-4 decoration-2 decoration-[#E63946]'
                   : ''
               }`}
             >
@@ -145,9 +145,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenDoorDirect('app')}
-              className={`transition hover:text-[#1A1818] cursor-pointer ${
+              className={`whitespace-nowrap transition hover:text-[#E63946] cursor-pointer ${
                 activeDoorId === 'app'
-                  ? 'underline underline-offset-4 decoration-2 decoration-[#E63946] text-[#1A1818]'
+                  ? 'underline underline-offset-4 decoration-2 decoration-[#E63946]'
                   : ''
               }`}
             >
@@ -156,9 +156,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenDoorDirect('uiux')}
-              className={`transition hover:text-[#1A1818] cursor-pointer ${
+              className={`whitespace-nowrap transition hover:text-[#E63946] cursor-pointer ${
                 activeDoorId === 'uiux'
-                  ? 'underline underline-offset-4 decoration-2 decoration-[#E63946] text-[#1A1818]'
+                  ? 'underline underline-offset-4 decoration-2 decoration-[#E63946]'
                   : ''
               }`}
             >
@@ -167,9 +167,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenDoorDirect('graphic')}
-              className={`transition hover:text-[#1A1818] cursor-pointer ${
+              className={`whitespace-nowrap transition hover:text-[#E63946] cursor-pointer ${
                 activeDoorId === 'graphic'
-                  ? 'underline underline-offset-4 decoration-2 decoration-[#E63946] text-[#1A1818]'
+                  ? 'underline underline-offset-4 decoration-2 decoration-[#E63946]'
                   : ''
               }`}
             >
@@ -178,38 +178,38 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onScrollToSection('experience')}
-              className="transition hover:text-[#1A1818] cursor-pointer"
+              className="whitespace-nowrap transition hover:text-[#E63946] cursor-pointer"
             >
               {ext.navStory}
             </button>
             <button
               type="button"
               onClick={() => onScrollToSection('contact')}
-              className="transition hover:text-[#1A1818] cursor-pointer"
+              className="whitespace-nowrap transition hover:text-[#E63946] cursor-pointer"
             >
               {ext.navContact}
             </button>
           </nav>
         </div>
 
-        {/* Right Utility Cluster (EN|JA, Replay ID, Live Local Time Chip — offset cleanly from right PullCord) */}
-        <div className="flex items-center gap-2 mr-7 sm:mr-9 shrink-0">
-          {/* Replay ID Compact Icon */}
+        {/* Right Utility Cluster (Replay ID, EN|JA, High-Contrast Clock Pill — cleanly above top-14 cord) */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Replay ID Compact Icon (crisp #111111 / var(--ink) stroke) */}
           <button
             type="button"
             onClick={onReplayIntro}
             title={t.replayId}
             aria-label={t.replayIdAria}
-            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#1A1818]/18 bg-[#F2EEEB]/90 text-[#1A1818]/75 transition hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] text-[var(--ink)] transition hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" strokeWidth={2} />
           </button>
 
           {/* Compact Bilingual Toggle EN | JA */}
           <div
             role="group"
             aria-label="Language switch"
-            className="inline-flex items-center rounded-full border border-[#1A1818]/18 bg-[#F2EEEB]/92 p-0.5"
+            className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] p-0.5"
           >
             {(['en', 'ja'] as const).map((code) => {
               const active = lang === code;
@@ -219,12 +219,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={() => onSetLang(code)}
                   aria-pressed={active}
-                  className={`flex h-6 min-w-[30px] items-center justify-center rounded-full px-2 font-mono-tech text-[10px] font-medium uppercase tracking-wider transition cursor-pointer ${
+                  className={`flex h-6 min-w-[30px] items-center justify-center rounded-full px-2 font-mono-tech text-[10px] font-medium uppercase tracking-wider whitespace-nowrap transition cursor-pointer ${
                     active
                       ? code === 'ja'
-                        ? 'bg-[#E63946] text-[#FFFFFF]'
-                        : 'bg-[#1A1818] text-[#E8E4E0]'
-                      : 'text-[#857878] hover:text-[#1A1818]'
+                        ? 'bg-[#E63946] text-white'
+                        : 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]'
+                      : 'text-[var(--mute)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {code.toUpperCase()}
@@ -233,10 +233,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </div>
 
-          {/* Exact Frosted Reference Local Time Pill */}
-          <div className="hidden md:inline-flex items-center gap-2 rounded-[14px] border border-[#C4B0B0]/45 bg-[#F2EEEB]/90 px-3.5 py-1.5 font-mono-tech text-[11px] text-[#857878] whitespace-nowrap">
-            <span>{ext.localTime}</span>
-            <span className="font-semibold text-[#1A1818]">{clockText}</span>
+          {/* High-Contrast Local Time Pill */}
+          <div className="hidden md:inline-flex items-center gap-2 rounded-[14px] border border-[var(--border)] bg-[var(--clock-bg)] px-3.5 py-1.5 font-mono-tech text-[11px] text-[var(--clock-ink)] shadow-xs whitespace-nowrap">
+            <span style={{ color: 'var(--clock-label)' }}>{ext.localTime}</span>
+            <span className="font-semibold">{clockText}</span>
           </div>
         </div>
       </div>

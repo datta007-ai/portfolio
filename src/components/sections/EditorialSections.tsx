@@ -176,7 +176,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   const currentGlow = chapterGlows[activeTimelineIdx] ?? chapterGlows[0];
 
   return (
-    <div className="studio-canvas relative z-10 text-[#1A1818]">
+    <div className="studio-canvas relative z-10 text-[var(--ink)]">
       {/* ================= FOUR ARCHED DOORS INTERACTIVE STAGE ================= */}
       <DoorsShowcaseSection
         lang={lang}
@@ -193,7 +193,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
       {/* ================= STORY PAPER WEAVE CONTINUUM ("Let's go back in time.") ================= */}
       <div
         ref={storyContainerRef}
-        className={`story-ref-paper relative border-t border-[#1A1818]/10 shadow-[inset_0_28px_36px_-28px_rgba(26,24,24,0.14)] pb-28 ${
+        className={`story-ref-paper relative border-t border-[var(--border)] shadow-[inset_0_28px_36px_-28px_rgba(17,17,17,0.14)] pb-28 ${
           isDoorStudioOpen ? 'hidden' : ''
         }`}
       >
@@ -215,7 +215,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
               className="absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(ellipse at 50% 50%, rgba(252, 250, 248, 0.88) 28%, transparent 82%)',
+                  'radial-gradient(ellipse at 50% 50%, var(--story-center-glow) 28%, transparent 82%)',
               }}
             />
           </div>
@@ -241,7 +241,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                   <svg
                     viewBox="0 0 260 260"
                     aria-hidden="true"
-                    className="pointer-events-none absolute -left-10 -top-6 h-80 w-80 text-[#1A1818]/[0.07]"
+                    className="pointer-events-none absolute -left-10 -top-6 h-80 w-80 text-[var(--ink)] opacity-[0.07]"
                     fill="none"
                   >
                     <circle cx="130" cy="130" r="118" stroke="currentColor" strokeWidth="1" />
@@ -262,17 +262,17 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                   </svg>
 
                   <div className="relative z-10">
-                    <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#857878]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#857878]" />
+                    <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--mute)]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--mute)]" />
                       <span>{storyT.eyebrow}</span>
                     </div>
 
-                    <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1A1818]">
+                    <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink)]">
                       {storyT.heading}
                     </h2>
 
                     {/* Massive 4-Digit Vertical Odometer Reel Year */}
-                    <div className="mt-4 flex items-center gap-0.5 font-display text-[72px] sm:text-[96px] font-bold tracking-[-0.04em] text-[#1A1818] leading-none">
+                    <div className="mt-4 flex items-center gap-0.5 font-display text-[72px] sm:text-[96px] font-bold tracking-[-0.04em] text-[var(--ink)] leading-none">
                       {Array.from(activeYearStr).map((digit, dIdx) => (
                         <div key={dIdx} className="relative h-[1em] overflow-hidden">
                           <AnimatePresence mode="popLayout" initial={false}>
@@ -294,24 +294,24 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                       ))}
                     </div>
 
-                    <p className="mt-3 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#857878]">
+                    <p className="mt-3 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[var(--mute)]">
                       {activePeriod}
                     </p>
 
                     <div className="mt-5 flex items-center gap-3 max-w-[260px]">
-                      <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#1A1818]">
-                        <History className="h-3.5 w-3.5 text-[#857878]" />
+                      <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[var(--ink)]">
+                        <History className="h-3.5 w-3.5 text-[var(--mute)]" />
                         <span>
                           {String(activeTimelineIdx + 1).padStart(2, '0')} /{' '}
                           {String(entries.length).padStart(2, '0')}
                         </span>
                       </span>
 
-                      <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#1A1818]/12">
+                      <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[var(--border)]">
                         <motion.div
                           animate={{ width: `${progressPct}%` }}
                           transition={{ duration: prefersReducedMotion ? 0.05 : 0.3 }}
-                          className="h-full rounded-full bg-[#1A1818]"
+                          className="h-full rounded-full bg-[var(--ink)]"
                         />
                       </div>
                     </div>
@@ -319,8 +319,8 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                 </div>
 
                 {/* Right Vertical Track Timeline Items */}
-                <div className="lg:col-span-7 relative border-l border-[#1A1818]/15 pl-6 sm:pl-10 space-y-8">
-                  <p className="font-mono-tech text-[11px] text-[#857878] -mt-1">{expT.expandHint}</p>
+                <div className="lg:col-span-7 relative border-l border-[var(--border)] pl-6 sm:pl-10 space-y-8">
+                  <p className="font-mono-tech text-[11px] text-[var(--mute)] -mt-1">{expT.expandHint}</p>
 
                   {entries.map((entry, idx) => {
                     const expanded = expandedTimelineIds.includes(entry.id);
@@ -338,18 +338,18 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                       >
                         <span
                           aria-hidden="true"
-                          className={`absolute -left-[31px] sm:-left-[47px] top-4 h-3.5 w-3.5 rounded-full border-2 border-[#FBF9F7] transition-all ${
+                          className={`absolute -left-[31px] sm:-left-[47px] top-4 h-3.5 w-3.5 rounded-full border-2 border-[var(--surface)] transition-all ${
                             isActiveRow
                               ? idx === 0
                                 ? 'bg-[#7FB069] shadow-[0_0_0_5px_rgba(127,176,105,0.22)] scale-110'
-                                : 'bg-[#1A1818] scale-110'
-                              : 'bg-[#1A1818]/25'
+                                : 'bg-[var(--ink)] scale-110'
+                              : 'bg-[var(--mute)]/45'
                           }`}
                         />
 
                         <div
                           className={`rounded-2xl transition-opacity duration-300 ${
-                            isActiveRow ? 'opacity-100' : 'opacity-50 hover:opacity-85'
+                            isActiveRow ? 'opacity-100' : 'opacity-60 hover:opacity-90'
                           }`}
                         >
                           <button
@@ -363,33 +363,33 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                           >
                             <div>
                               <div className="flex flex-wrap items-center gap-2.5">
-                                <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#857878]">
+                                <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--mute)]">
                                   {isJa ? entry.periodJa : entry.periodEn}
                                 </span>
-                                <span className="rounded-full bg-[#1A1818]/8 px-2 py-0.5 font-mono-tech text-[10px] font-medium uppercase text-[#E63946]">
+                                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium uppercase text-[#E63946]">
                                   {isJa ? entry.kindJa : entry.kindEn}
                                 </span>
                               </div>
-                              <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-[#1A1818]">
+                              <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)]">
                                 {isJa ? entry.titleJa : entry.titleEn}
                               </h3>
-                              <p className="text-sm font-medium text-[#857878]">
+                              <p className="text-sm font-medium text-[var(--mute)]">
                                 {isJa ? entry.subtitleJa : entry.subtitleEn}
                               </p>
                             </div>
 
                             <ChevronDown
-                              className={`mt-2 h-5 w-5 text-[#857878] transition-transform duration-200 ${
+                              className={`mt-2 h-5 w-5 text-[var(--mute)] transition-transform duration-200 ${
                                 expanded ? 'rotate-180 text-[#E63946]' : ''
                               }`}
                             />
                           </button>
 
                           {expanded && (
-                            <ul className="mt-3 space-y-2 border-t border-[#1A1818]/10 pt-3 text-sm leading-relaxed text-[#475569]">
+                            <ul className="mt-3 space-y-2 border-t border-[var(--border)] pt-3 text-sm leading-relaxed text-[var(--mute)]">
                               {bullets.map((b, i) => (
                                 <li key={i} className="flex items-start gap-2.5">
-                                  <span className="text-[#857878]">—</span>
+                                  <span className="text-[var(--mute)]">—</span>
                                   <span>{b}</span>
                                 </li>
                               ))}
@@ -406,11 +406,11 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
         </section>
       </div>
 
-      {/* ================= CONTACT FOOTER (Rounded -32px Overlapping Charcoal CTA & Directory) ================= */}
+      {/* ================= CONTACT FOOTER (Coordinated Surface & High-Contrast Controls) ================= */}
       <footer
         id="contact"
         ref={footerContainerRef}
-        className={`relative z-20 -mt-8 overflow-hidden rounded-t-[2rem] border-t border-white/10 bg-[#1A1818] text-[#E8E4E0] pt-16 sm:pt-24 pb-16 ${
+        className={`relative z-20 -mt-8 overflow-hidden rounded-t-[2rem] border-t border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] pt-16 sm:pt-24 pb-16 shadow-[0_-12px_32px_-16px_rgba(17,17,17,0.12)] ${
           isDoorStudioOpen ? 'hidden' : ''
         }`}
       >
@@ -424,7 +424,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
               animationPlayState:
                 !footerInView || isDoorStudioOpen || prefersReducedMotion ? 'paused' : 'running',
             }}
-            className="flex w-max animate-marquee font-black text-7xl sm:text-9xl tracking-tight uppercase whitespace-nowrap text-[#FFFFFF]"
+            className="flex w-max animate-marquee font-black text-7xl sm:text-9xl tracking-tight uppercase whitespace-nowrap text-[var(--ink)]"
           >
             <span>{footerT.marqueeText.repeat(4)}</span>
             <span>{footerT.marqueeText.repeat(4)}</span>
@@ -432,26 +432,26 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
         </div>
 
         <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#A8A29E]">
+          <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--mute)]">
             <span className="relative flex h-2 w-2">
               <span
                 style={{
                   animationPlayState:
                     !footerInView || isDoorStudioOpen || prefersReducedMotion ? 'paused' : 'running',
                 }}
-                className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-70"
+                className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-70"
               />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22C55E]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#16A34A]" />
             </span>
             <span>{footerBandT.badge}</span>
           </div>
 
           <h2 className="mt-5 font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-[-0.035em] leading-[0.98]">
-            <span className="block text-[#FFFFFF]">{footerBandT.headlinePrimary}</span>
-            <span className="block text-[#78716C]">{footerBandT.headlineSecondary}</span>
+            <span className="block text-[var(--ink)]">{footerBandT.headlinePrimary}</span>
+            <span className="block text-[var(--mute)]">{footerBandT.headlineSecondary}</span>
           </h2>
 
-          <p className="mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[#A8A29E]">
+          <p className="mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[var(--mute)]">
             {footerBandT.subcopy}
           </p>
 
@@ -462,7 +462,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
               onClick={handleCopyEmail}
               animate={emailCopied && !prefersReducedMotion ? { scale: EXAGGERATED_POP_SCALE } : { scale: 1 }}
               transition={EXAGGERATED_TRANSITION}
-              className="inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] px-5 py-3 font-mono-tech text-xs font-semibold text-[#141413] hover:bg-[#E63946] hover:text-[#FFFFFF] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-5 py-3 font-mono-tech text-xs font-semibold text-[var(--btn-primary-ink)] shadow-sm transition-colors hover:bg-[#E63946] hover:text-white cursor-pointer"
             >
               {emailCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               <span>
@@ -473,7 +473,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             <button
               type="button"
               onClick={() => openSafeMailto(runtimeEmail || getContactEmail())}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 font-mono-tech text-xs font-medium text-[#FFFFFF] hover:border-[#E63946] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-5 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
             >
               <Mail className="h-4 w-4 text-[#E63946]" />
               <span>{footerT.openMail}</span>
@@ -485,7 +485,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               role="button"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-transparent px-4 py-3 font-mono-tech text-xs font-medium text-[#D6D3D1] hover:border-white/40 hover:text-[#FFFFFF] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[var(--ink)] cursor-pointer"
             >
               <FileUser className="h-3.5 w-3.5 text-[#E63946]" />
               <span>{footerT.resumeBtn}</span>
@@ -494,7 +494,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             <button
               type="button"
               onClick={() => onOpenWindow('figma')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-transparent px-4 py-3 font-mono-tech text-xs font-medium text-[#D6D3D1] hover:border-white/40 hover:text-[#FFFFFF] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[var(--ink)] cursor-pointer"
             >
               <Layers className="h-3.5 w-3.5 text-[#E63946]" />
               <span>{translations[lang].dock.apps.figma.label}</span>
@@ -503,16 +503,16 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             <button
               type="button"
               onClick={() => onOpenWindow('nihongo')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-transparent px-4 py-3 font-mono-tech text-xs font-medium text-[#D6D3D1] hover:border-white/40 hover:text-[#FFFFFF] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[var(--ink)] cursor-pointer"
             >
               <Languages className="h-3.5 w-3.5 text-[#E63946]" />
               <span>{translations[lang].dock.apps.nihongo.label}</span>
             </button>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 border-t border-white/12 pt-12">
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 border-t border-[var(--border)] pt-12">
             <div>
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#A8A29E] mb-4">
+              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--mute)] mb-4">
                 {footerBandT.colWork}
               </p>
               <div className="grid grid-cols-2 gap-y-2.5 gap-x-4">
@@ -521,7 +521,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                     key={d.id}
                     type="button"
                     onClick={() => onOpenDoorDirect?.(d.id)}
-                    className="text-left text-sm font-medium text-[#D6D3D1] transition hover:text-[#E63946] cursor-pointer"
+                    className="text-left text-sm font-medium text-[var(--ink)] transition hover:text-[#E63946] cursor-pointer"
                   >
                     {translations[lang].doorsSection.disciplines[d.id].nameplate}
                   </button>
@@ -530,7 +530,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             </div>
 
             <div>
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#A8A29E] mb-4">
+              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--mute)] mb-4">
                 {footerBandT.colNavigate}
               </p>
               <div className="grid grid-cols-2 gap-y-2.5 gap-x-4">
@@ -539,7 +539,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                     key={navItem.target}
                     type="button"
                     onClick={() => onNavigateSection?.(navItem.target)}
-                    className="text-left text-sm font-medium text-[#D6D3D1] transition hover:text-[#FFFFFF] cursor-pointer"
+                    className="text-left text-sm font-medium text-[var(--ink)] transition hover:text-[#E63946] cursor-pointer"
                   >
                     {navItem.label}
                   </button>
@@ -548,14 +548,14 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             </div>
 
             <div>
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#A8A29E] mb-4">
+              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--mute)] mb-4">
                 {footerBandT.colStatus}
               </p>
-              <ul className="space-y-1.5 text-sm text-[#D6D3D1]">
+              <ul className="space-y-1.5 text-sm font-medium text-[var(--ink)]">
                 {footerBandT.statusLines.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
-                <li className="font-mono-tech text-xs text-[#A8A29E]">
+                <li className="font-mono-tech text-xs font-normal text-[var(--mute)]">
                   {headerExtT.localTime}: {footerTimeText}
                 </li>
               </ul>
@@ -564,21 +564,21 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                 <a
                   href={safeLinkedinHref}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono-tech text-[11px] text-[#E7E5E4] hover:border-[#E63946] hover:text-[#FFFFFF]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[#E63946] hover:text-[#E63946]"
                 >
                   LinkedIn <ArrowUpRight className="h-3 w-3" />
                 </a>
                 <a
                   href={safeGithubHref}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono-tech text-[11px] text-[#E7E5E4] hover:border-[#E63946] hover:text-[#FFFFFF]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[#E63946] hover:text-[#E63946]"
                 >
                   GitHub <ArrowUpRight className="h-3 w-3" />
                 </a>
                 <a
                   href={safeFigmaHref}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono-tech text-[11px] text-[#E7E5E4] hover:border-[#E63946] hover:text-[#FFFFFF]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[#E63946] hover:text-[#E63946]"
                 >
                   Figma <ArrowUpRight className="h-3 w-3" />
                 </a>
@@ -586,13 +586,13 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             </div>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono-tech text-[11px] text-[#A8A29E]">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 font-mono-tech text-[11px] text-[var(--mute)]">
             <span>{footerT.copyright}</span>
             <span>{footerBandT.privacyLabel}</span>
             <button
               type="button"
               onClick={() => onNavigateSection?.('top')}
-              className="inline-flex items-center gap-1.5 text-[#D6D3D1] transition hover:text-[#FFFFFF] cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition hover:text-[#E63946] cursor-pointer"
             >
               <span>{headerExtT.backToTop}</span>
               <ArrowUp className="h-3.5 w-3.5" />

@@ -60,7 +60,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
         initial={prefersReducedMotion ? { opacity: 1 } : { y: 36, opacity: 0 }}
         animate={visible ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
         transition={{ duration: 0.45, ease: SLOW_IN_OUT_EASE }}
-        className="flex h-14 items-center gap-1.5 sm:gap-2 rounded-full border border-black/10 bg-[#FFFFFF]/90 px-2.5 sm:px-3 backdrop-blur-xl shadow-[0_14px_38px_-14px_rgba(17,17,17,0.18)]"
+        className="flex h-14 items-center gap-1.5 sm:gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-card)]/90 px-2.5 sm:px-3 backdrop-blur-xl shadow-[0_14px_38px_-14px_rgba(17,17,17,0.18)]"
       >
         {DOCK_APP_ORDER.map((id) => {
           const isOpen = openApps.includes(id);
@@ -81,7 +81,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                         ? { duration: 0 }
                         : { ...SNAPPY_TRANSITION, delay: FOLLOW_THROUGH_DELAY_SEC }
                     }
-                    className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[2px] border border-black/12 bg-[#111111] px-2.5 py-1 font-mono-tech text-[10px] font-medium text-[#FFFFFF] shadow-sm"
+                    className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[2px] border border-[var(--border)] bg-[var(--btn-primary-bg)] px-2.5 py-1 font-mono-tech text-[10px] font-medium text-[var(--btn-primary-ink)] shadow-sm"
                   >
                     {label}
                   </motion.div>
@@ -112,10 +112,10 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                 tabIndex={visible ? 0 : -1}
                 className={`relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border cursor-pointer transition-colors ${
                   isFocused
-                    ? 'border-[#111111] bg-[#111111] text-[#FFFFFF] shadow-sm'
+                    ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] shadow-sm'
                     : isOpen
-                    ? 'border-[#E63946]/40 bg-[#F8F7F4] text-[#E63946]'
-                    : 'border-transparent bg-transparent text-[#111111] hover:bg-[#F8F7F4] hover:text-[#E63946]'
+                    ? 'border-[#E63946]/40 bg-[var(--surface-subtle)] text-[#E63946]'
+                    : 'border-transparent bg-transparent text-[var(--ink)] hover:bg-[var(--surface-subtle)] hover:text-[#E63946]'
                 }`}
               >
                 {renderWindowIcon(id, 'h-[18px] w-[18px]')}
@@ -132,7 +132,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                       : { delay: FOLLOW_THROUGH_DELAY_SEC, type: 'spring', stiffness: 460, damping: 22 }
                   }
                   className={`absolute -bottom-0.5 h-1 w-1 rounded-full ${
-                    isFocused ? 'bg-[#E63946]' : 'bg-[#111111]'
+                    isFocused ? 'bg-[#E63946]' : 'bg-[var(--ink)]'
                   }`}
                 />
               )}

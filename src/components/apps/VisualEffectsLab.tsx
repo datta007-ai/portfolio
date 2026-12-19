@@ -14,21 +14,39 @@ const EffectCardShell: React.FC<{
   hint: string;
   children: React.ReactNode;
 }> = ({ num, title, hint, children }) => (
-  <div className="flex flex-col justify-between border border-[rgba(15,23,42,0.09)] bg-[#FFFFFF] p-3.5 text-[#111111]">
+  <div className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-card)] p-3.5 text-[var(--ink)]">
     <div className="mb-2.5 flex items-start justify-between gap-2">
       <div>
         <div className="flex items-center gap-2">
-          <span className="rounded-[2px] border border-[rgba(15,23,42,0.12)] bg-[#F8F7F4] px-1.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#E63946]">
+          <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#E63946]">
             {num}
           </span>
-          <h4 className="text-xs font-bold tracking-tight text-[#111111]">{title}</h4>
+          <h4 className="text-xs font-bold tracking-tight text-[var(--ink)]">{title}</h4>
         </div>
-        <p className="mt-1 font-mono-tech text-[10px] text-[#5C5C5C]">{hint}</p>
+        <p className="mt-1 font-mono-tech text-[10px] text-[var(--mute)]">{hint}</p>
       </div>
     </div>
     {children}
   </div>
 );
+
+/**
+ * Reactive dark/light mode check so canvas 2D effects stay visible across theme toggles.
+ */
+function useDocIsDark(): boolean {
+  const [isDark, setIsDark] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
+  );
+  useEffect(() => {
+    const el = document.documentElement;
+    const sync = () => setIsDark(el.dataset.theme === 'dark');
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(el, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => obs.disconnect();
+  }, []);
+  return isDark;
+}
 
 /**
  * Shared IntersectionObserver visibility hook so mini-canvases pause
@@ -106,7 +124,7 @@ const LiquidDistortionDemo: React.FC = () => {
         toggledRef.current = !toggledRef.current;
         scheduleAttrs(toggledRef.current ? 22 : 0);
       }}
-      className="relative flex h-[112px] items-center justify-center overflow-hidden border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] cursor-crosshair select-none"
+      className="relative flex h-[112px] items-center justify-center overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)] cursor-crosshair select-none"
     >
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
@@ -140,7 +158,7 @@ const LiquidDistortionDemo: React.FC = () => {
             LIQUID
           </span>
         </div>
-        <span className="font-mono-tech text-[9px] text-[#5C5C5C]">feDisplacementMap</span>
+        <span className="font-mono-tech text-[9px] text-[var(--mute)]">feDisplacementMap</span>
       </div>
     </div>
   );
@@ -161,7 +179,7 @@ const RecordWallDemo: React.FC = () => {
   return (
     <div
       onMouseLeave={() => setHoveredIdx(null)}
-      className="flex h-[112px] items-end justify-center overflow-hidden border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] px-3 pb-2.5"
+      className="flex h-[112px] items-end justify-center overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)] px-3 pb-2.5"
     >
       <div className="flex items-end -space-x-4">
         {sleeves.map((item, idx) => {
@@ -186,16 +204,16 @@ const RecordWallDemo: React.FC = () => {
               }
               transition={POSE_SPRING}
               style={{ zIndex: active ? 20 : 10 + idx }}
-              className="relative h-[78px] w-[76px] border border-[rgba(15,23,42,0.16)] bg-[#FFFFFF] p-2 text-left shadow-sm cursor-pointer"
+              className="relative h-[78px] w-[76px] border border-[var(--border)] bg-[var(--surface-card)] p-2 text-left shadow-sm cursor-pointer"
             >
               <span
                 className="block h-1.5 w-6"
                 style={{ backgroundColor: item.accent }}
               />
-              <span className="mt-2 block font-mono-tech text-[9px] font-bold text-[#111111] leading-tight">
+              <span className="mt-2 block font-mono-tech text-[9px] font-bold text-[var(--ink)] leading-tight">
                 {item.name}
               </span>
-              <span className="mt-1 block font-mono-tech text-[8px] text-[#5C5C5C]">
+              <span className="mt-1 block font-mono-tech text-[8px] text-[var(--mute)]">
                 #{item.num}
               </span>
             </motion.button>
@@ -213,6 +231,7 @@ const ParticleMorphDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const visible = useCanvasVisibility(canvasRef, tabActive);
+  const isDark = useDocIsDark();
   const [shapeIdx, setShapeIdx] = useState<0 | 1 | 2>(0);
   const shapeRef = useRef<number>(0);
 
@@ -276,7 +295,7 @@ const ParticleMorphDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
           cur[i].x += (tgt[i].x - cur[i].x) * 0.14;
           cur[i].y += (tgt[i].y - cur[i].y) * 0.14;
         }
-        ctx.fillStyle = shapeRef.current === 2 ? '#E63946' : '#111111';
+        ctx.fillStyle = shapeRef.current === 2 ? '#E63946' : isDark ? '#F5F4F0' : '#111111';
         ctx.beginPath();
         ctx.arc(cur[i].x, cur[i].y, 2, 0, Math.PI * 2);
         ctx.fill();
@@ -296,7 +315,7 @@ const ParticleMorphDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
     };
     rafId = window.requestAnimationFrame(loop);
     return () => window.cancelAnimationFrame(rafId);
-  }, [prefersReducedMotion, visible, shapeIdx]);
+  }, [prefersReducedMotion, visible, shapeIdx, isDark]);
 
   const shapeNames = ['CIRCLE', 'GRID', 'DA MONOGRAM'];
 
@@ -304,10 +323,10 @@ const ParticleMorphDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
     <button
       type="button"
       onClick={() => setShapeIdx((s) => ((s + 1) % 3) as 0 | 1 | 2)}
-      className="relative h-[112px] w-full overflow-hidden border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] cursor-pointer"
+      className="relative h-[112px] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)] cursor-pointer"
     >
       <canvas ref={canvasRef} className="h-full w-full block" />
-      <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-[2px] bg-[#FFFFFF]/90 px-1.5 py-0.5 font-mono-tech text-[9px] font-semibold text-[#E63946]">
+      <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-[2px] bg-[var(--surface-card)]/90 px-1.5 py-0.5 font-mono-tech text-[9px] font-semibold text-[#E63946]">
         {shapeNames[shapeIdx]}
       </span>
     </button>
@@ -321,6 +340,7 @@ const DotMatrixRevealDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) =>
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const visible = useCanvasVisibility(canvasRef, tabActive);
+  const isDark = useDocIsDark();
   const waveAgeRef = useRef<number>(0);
 
   useEffect(() => {
@@ -347,7 +367,16 @@ const DotMatrixRevealDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) =>
           const band = prefersReducedMotion ? 0 : Math.max(0, 1 - Math.abs(dist - front) / 36);
           const revealed = dist <= front;
           const rad = revealed ? 1.3 + band * 2.2 : 0.6;
-          ctx.fillStyle = band > 0.25 ? '#E63946' : revealed ? 'rgba(15, 23, 42, 0.45)' : 'rgba(15, 23, 42, 0.1)';
+          ctx.fillStyle =
+            band > 0.25
+              ? '#E63946'
+              : revealed
+              ? isDark
+                ? 'rgba(245, 244, 240, 0.5)'
+                : 'rgba(15, 23, 42, 0.45)'
+              : isDark
+              ? 'rgba(245, 244, 240, 0.14)'
+              : 'rgba(15, 23, 42, 0.1)';
           ctx.beginPath();
           ctx.arc(x, y, rad, 0, Math.PI * 2);
           ctx.fill();
@@ -371,7 +400,7 @@ const DotMatrixRevealDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) =>
     };
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [prefersReducedMotion, visible]);
+  }, [prefersReducedMotion, visible, isDark]);
 
   return (
     <button
@@ -379,10 +408,10 @@ const DotMatrixRevealDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) =>
       onClick={() => {
         waveAgeRef.current = 0;
       }}
-      className="relative h-[112px] w-full overflow-hidden border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] cursor-pointer"
+      className="relative h-[112px] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)] cursor-pointer"
     >
       <canvas ref={canvasRef} className="h-full w-full block" />
-      <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-[2px] bg-[#FFFFFF]/90 px-1.5 py-0.5 font-mono-tech text-[9px] text-[#111111]">
+      <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-[2px] bg-[var(--surface-card)]/90 px-1.5 py-0.5 font-mono-tech text-[9px] text-[var(--ink)]">
         REPLAY WAVE
       </span>
     </button>
@@ -410,7 +439,7 @@ const FloralScrambleDemo: React.FC = () => {
       onMouseEnter={() => setScattered(true)}
       onMouseLeave={() => setScattered(false)}
       onClick={() => setScattered((s) => !s)}
-      className="relative flex h-[112px] items-center justify-center overflow-hidden border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] cursor-pointer"
+      className="relative flex h-[112px] items-center justify-center overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)] cursor-pointer"
     >
       <div className="relative h-14 w-14 flex items-center justify-center">
         <span className="z-10 h-2.5 w-2.5 rounded-full bg-[#E63946]" />
@@ -428,7 +457,7 @@ const FloralScrambleDemo: React.FC = () => {
               }
               transition={POSE_SPRING}
               style={{ transformOrigin: '50% 100%' }}
-              className="absolute bottom-1/2 h-6 w-3 rounded-full border border-[rgba(15,23,42,0.2)] bg-[#FFFFFF]"
+              className="absolute bottom-1/2 h-6 w-3 rounded-full border border-[var(--border)] bg-[var(--surface-card)]"
             />
           );
         })}
@@ -458,15 +487,15 @@ const RiftTransitionDemo: React.FC = () => {
       <motion.div
         animate={{ x: open ? (prefersReducedMotion ? -20 : -34) : 0 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.36, ease: SLOW_IN_OUT_EASE }}
-        className="absolute inset-y-0 left-0 w-1/2 border-r border-[#111111]/25 bg-[#F8F7F4] flex items-center justify-end pr-2"
+        className="absolute inset-y-0 left-0 w-1/2 border-r border-[var(--border)] bg-[var(--surface-subtle)] flex items-center justify-end pr-2"
       >
-        <span className="font-mono-tech text-[9px] font-bold text-[#111111]">SPLIT</span>
+        <span className="font-mono-tech text-[9px] font-bold text-[var(--ink)]">SPLIT</span>
       </motion.div>
 
       <motion.div
         animate={{ x: open ? (prefersReducedMotion ? 20 : 34) : 0 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.36, ease: SLOW_IN_OUT_EASE }}
-        className="absolute inset-y-0 right-0 w-1/2 border-l border-[#111111]/25 bg-[#FFFFFF] flex items-center justify-start pl-2"
+        className="absolute inset-y-0 right-0 w-1/2 border-l border-[var(--border)] bg-[var(--surface-card)] flex items-center justify-start pl-2"
       >
         <span className="font-mono-tech text-[9px] font-bold text-[#E63946]">SEAM</span>
       </motion.div>
@@ -489,7 +518,7 @@ const GridCollageDemo: React.FC = () => {
     <button
       type="button"
       onClick={cycleOrder}
-      className="grid h-[112px] w-full grid-cols-3 grid-rows-2 gap-1.5 border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] p-2 cursor-pointer"
+      className="grid h-[112px] w-full grid-cols-3 grid-rows-2 gap-1.5 border border-[var(--border)] bg-[var(--surface-subtle)] p-2 cursor-pointer"
     >
       {order.map((id) => {
         const wide = id === 'A';
@@ -501,7 +530,7 @@ const GridCollageDemo: React.FC = () => {
             className={`flex items-center justify-center rounded-[2px] border font-mono-tech text-[10px] font-semibold ${
               wide
                 ? 'col-span-2 border-[#E63946] bg-[#E63946] text-[#FFFFFF]'
-                : 'border-[rgba(15,23,42,0.14)] bg-[#FFFFFF] text-[#111111]'
+                : 'border-[var(--border)] bg-[var(--surface-card)] text-[var(--ink)]'
             }`}
           >
             {id}
@@ -519,6 +548,7 @@ const WarpedGridDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const visible = useCanvasVisibility(canvasRef, tabActive);
+  const isDark = useDocIsDark();
   const ptrRef = useRef<{ x: number; y: number; active: boolean }>({ x: 140, y: 56, active: false });
 
   useEffect(() => {
@@ -570,7 +600,12 @@ const WarpedGridDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
           if (c + 1 < cols) {
             const nxt = pts[r][c + 1];
             const hAvg = (cur.heat + nxt.heat) * 0.5;
-            ctx.strokeStyle = hAvg > 0.1 ? `rgba(230, 57, 70,${0.2 + hAvg * 0.6})` : 'rgba(15,23,42,0.16)';
+            ctx.strokeStyle =
+              hAvg > 0.1
+                ? `rgba(230, 57, 70,${0.2 + hAvg * 0.6})`
+                : isDark
+                ? 'rgba(245,244,240,0.18)'
+                : 'rgba(15,23,42,0.16)';
             ctx.beginPath();
             ctx.moveTo(cur.x, cur.y);
             ctx.lineTo(nxt.x, nxt.y);
@@ -579,13 +614,18 @@ const WarpedGridDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
           if (r + 1 < rows) {
             const nxt = pts[r + 1][c];
             const hAvg = (cur.heat + nxt.heat) * 0.5;
-            ctx.strokeStyle = hAvg > 0.1 ? `rgba(230, 57, 70,${0.2 + hAvg * 0.6})` : 'rgba(15,23,42,0.16)';
+            ctx.strokeStyle =
+              hAvg > 0.1
+                ? `rgba(230, 57, 70,${0.2 + hAvg * 0.6})`
+                : isDark
+                ? 'rgba(245,244,240,0.18)'
+                : 'rgba(15,23,42,0.16)';
             ctx.beginPath();
             ctx.moveTo(cur.x, cur.y);
             ctx.lineTo(nxt.x, nxt.y);
             ctx.stroke();
           }
-          ctx.fillStyle = cur.heat > 0.1 ? '#E63946' : '#111111';
+          ctx.fillStyle = cur.heat > 0.1 ? '#E63946' : isDark ? '#F5F4F0' : '#111111';
           ctx.beginPath();
           ctx.arc(cur.x, cur.y, 1.3 + cur.heat * 2.2, 0, Math.PI * 2);
           ctx.fill();
@@ -603,7 +643,7 @@ const WarpedGridDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
     };
     rafId = window.requestAnimationFrame(loop);
     return () => window.cancelAnimationFrame(rafId);
-  }, [prefersReducedMotion, visible]);
+  }, [prefersReducedMotion, visible, isDark]);
 
   return (
     <canvas
@@ -619,7 +659,7 @@ const WarpedGridDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
       onPointerLeave={() => {
         ptrRef.current.active = false;
       }}
-      className="h-[112px] w-full block border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] cursor-crosshair"
+      className="h-[112px] w-full block border border-[var(--border)] bg-[var(--surface-subtle)] cursor-crosshair"
     />
   );
 };
@@ -634,7 +674,7 @@ const BookFlipDemo: React.FC = () => {
   return (
     <div
       style={{ perspective: '1000px' }}
-      className="flex h-[112px] items-center justify-center border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] p-2"
+      className="flex h-[112px] items-center justify-center border border-[var(--border)] bg-[var(--surface-subtle)] p-2"
     >
       <button
         type="button"
@@ -648,10 +688,10 @@ const BookFlipDemo: React.FC = () => {
       >
         <div
           style={{ backfaceVisibility: 'hidden' }}
-          className="absolute inset-0 flex flex-col justify-between border border-[rgba(15,23,42,0.16)] bg-[#FFFFFF] p-2.5 text-left"
+          className="absolute inset-0 flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-card)] p-2.5 text-left"
         >
           <span className="font-mono-tech text-[9px] font-semibold text-[#E63946]">FRONT PAGE</span>
-          <span className="font-mono-tech text-[10px] font-bold text-[#111111]">FOLIO // 01</span>
+          <span className="font-mono-tech text-[10px] font-bold text-[var(--ink)]">FOLIO // 01</span>
         </div>
 
         <div
@@ -673,8 +713,8 @@ const WalkthroughZoomDemo: React.FC<{ zoomLabel: string }> = ({ zoomLabel }) => 
   const [zoom, setZoom] = useState(1.0);
 
   return (
-    <div className="flex h-[112px] flex-col justify-between border border-[rgba(15,23,42,0.08)] bg-[#F8F7F4] p-2">
-      <div className="relative flex-1 overflow-hidden bg-[#FFFFFF] border border-[rgba(15,23,42,0.08)] flex items-center justify-center">
+    <div className="flex h-[112px] flex-col justify-between border border-[var(--border)] bg-[var(--surface-subtle)] p-2">
+      <div className="relative flex-1 overflow-hidden bg-[var(--surface-card)] border border-[var(--border)] flex items-center justify-center">
         {[0.82, 1, 1.2].map((mult, idx) => {
           const s = zoom * mult;
           return (
@@ -686,10 +726,10 @@ const WalkthroughZoomDemo: React.FC<{ zoomLabel: string }> = ({ zoomLabel }) => 
               }}
               className={`absolute flex items-center justify-center border font-mono-tech text-[9px] transition-transform duration-75 ${
                 idx === 0
-                  ? 'h-14 w-32 border-[rgba(15,23,42,0.16)] bg-[#F8F7F4]'
+                  ? 'h-14 w-32 border-[var(--border)] bg-[var(--surface-subtle)]'
                   : idx === 1
-                  ? 'h-11 w-24 border-[#E63946] bg-[#FFFFFF] font-semibold text-[#E63946]'
-                  : 'h-7 w-14 border-[#111111] bg-[#111111] text-[#FFFFFF]'
+                  ? 'h-11 w-24 border-[#E63946] bg-[var(--surface-card)] font-semibold text-[#E63946]'
+                  : 'h-7 w-14 border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]'
               }`}
             >
               {idx === 1 ? `Z ${zoom.toFixed(2)}x` : ''}
@@ -698,7 +738,7 @@ const WalkthroughZoomDemo: React.FC<{ zoomLabel: string }> = ({ zoomLabel }) => 
         })}
       </div>
 
-      <label className="mt-1.5 flex items-center gap-2 font-mono-tech text-[9px] text-[#5C5C5C]">
+      <label className="mt-1.5 flex items-center gap-2 font-mono-tech text-[9px] text-[var(--mute)]">
         <span>{zoomLabel}</span>
         <input
           type="range"
@@ -709,7 +749,7 @@ const WalkthroughZoomDemo: React.FC<{ zoomLabel: string }> = ({ zoomLabel }) => 
           onChange={(e) => setZoom(Number.parseFloat(e.target.value))}
           className="h-1 flex-1 accent-[#E63946] cursor-pointer"
         />
-        <span className="w-8 text-right font-semibold text-[#111111]">{zoom.toFixed(2)}</span>
+        <span className="w-8 text-right font-semibold text-[var(--ink)]">{zoom.toFixed(2)}</span>
       </label>
     </div>
   );

@@ -64,7 +64,7 @@ export const PullCordSwitch: React.FC<PullCordSwitchProps> = ({
   };
 
   return (
-    <div className="no-print fixed top-0 right-2 sm:right-5 z-[45] pointer-events-none select-none">
+    <div className="no-print fixed right-4 md:right-8 top-14 z-[45] max-h-[38vh] pointer-events-none select-none">
       <motion.button
         type="button"
         role="switch"
@@ -92,23 +92,23 @@ export const PullCordSwitch: React.FC<PullCordSwitchProps> = ({
             : { type: 'spring', stiffness: 320, damping: 16 }
         }
         style={{ transformOrigin: 'top center' }}
-        className="pointer-events-auto group flex flex-col items-center cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E63946] rounded-b-full px-1.5 pb-1"
+        className="pointer-events-auto group flex max-h-[36vh] flex-col items-center cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E63946] rounded-b-full px-1.5 pb-1"
       >
-        {/* Top Ceiling Eyelet */}
+        {/* Top Bracket Eyelet */}
         <span
           aria-hidden="true"
-          className="h-1.5 w-3 rounded-b-sm border border-black/20 bg-[#CFC8BA] shadow-xs"
+          className="h-1.5 w-3.5 shrink-0 rounded-sm border border-black/25 bg-[#CFC8BA] shadow-xs"
         />
 
-        {/* Braided Twine Cord (stretches gracefully when pulled) */}
+        {/* Braided Twine Cord (stretches gracefully within viewport max-h-[38vh]) */}
         <div
           aria-hidden="true"
           style={{
-            height: `${94 + pullY * 0.45}px`,
+            height: `min(${Math.round(64 + pullY * 0.45)}px, 22vh)`,
             backgroundImage:
               'repeating-linear-gradient(45deg, #D5CBB8 0px, #D5CBB8 2px, #8E7E63 2px, #8E7E63 4px)',
           }}
-          className="w-[3.5px] shadow-[1px_2px_4px_rgba(0,0,0,0.22)] transition-[height] duration-75"
+          className="w-[3.5px] shrink-0 shadow-[1px_2px_4px_rgba(0,0,0,0.22)] transition-[height] duration-75"
         />
 
         {/* Brass Collar Ferrules */}

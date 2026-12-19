@@ -66,7 +66,7 @@ export function App() {
   const [doorCommand, setDoorCommand] = useState<DoorNavigationCommand | null>(null);
   const [fullscreenMenuOpen, setFullscreenMenuOpen] = useState<boolean>(false);
   const [abilityCardOpen, setAbilityCardOpen] = useState<boolean>(false);
-  const [studioDark, setStudioDark] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   const [openApps, setOpenApps] = useState<WindowId[]>([]);
   const [minimizedApps, setMinimizedApps] = useState<WindowId[]>([]);
@@ -116,17 +116,16 @@ export function App() {
     }
   }, [lang]);
 
-  // Reflect pull-cord studio lamp polarity cleanly without disturbing default warm stone palette
-  useEffect(() => {
-    if (studioDark) {
-      document.documentElement.setAttribute('data-studio-theme', 'dark');
-    } else {
-      document.documentElement.removeAttribute('data-studio-theme');
-    }
+  // Single source of truth: sync `theme` ("light" | "dark") to `<html data-theme>` and refresh ScrollTrigger cleanly
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    const raf = window.requestAnimationFrame(() => {
+      scrollTriggerRefreshRef.current?.();
+    });
     return () => {
-      document.documentElement.removeAttribute('data-studio-theme');
+      window.cancelAnimationFrame(raf);
     };
-  }, [studioDark]);
+  }, [theme]);
 
   // Dynamically load & sync Lenis + ScrollTrigger only after IntroGate closes (zero blocking boot cost)
   useEffect(() => {
@@ -451,7 +450,7 @@ export function App() {
 
   return (
     <div
-      className={`studio-canvas relative min-h-screen w-full bg-[#E8E4E0] text-[#1A1818] selection:bg-[#E63946] selection:text-[#FFFFFF] ${
+      className={`studio-canvas relative min-h-screen w-full bg-[var(--bg)] text-[var(--ink)] selection:bg-[#E63946] selection:text-[#FFFFFF] ${
         lang === 'ja' ? 'font-jp' : ''
       }`}
     >
@@ -467,9 +466,9 @@ export function App() {
         <Suspense fallback={null}>
           <MotionShell>
             <PullCordSwitch
-              isDark={studioDark}
+              isDark={theme === 'dark'}
               ariaLabel={translations[lang].headerExt.pullCordAria}
-              onToggle={() => setStudioDark((prev) => !prev)}
+              onToggle={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
             />
           </MotionShell>
         </Suspense>
@@ -492,9 +491,10 @@ export function App() {
       <main ref={setStudioHostEl} className="relative w-full">
         <div className={doorWorkspaceOpen ? 'hidden' : 'block'}>
           {heroMounted ? (
-            <Suspense fallback={<div className="min-h-[100dvh] w-full bg-[#E8E4E0]" />}>
+            <Suspense fallback={<div className="min-h-[100dvh] w-full bg-[var(--bg)]" />}>
               <HeroSection
                 lang={lang}
+                theme={theme}
                 introDismissed={introDismissed}
                 revealKey={revealKey}
                 paused={doorWorkspaceOpen || anyModalOrTransitionLock || introOpen}
@@ -503,7 +503,7 @@ export function App() {
               />
             </Suspense>
           ) : (
-            <div className="min-h-[100dvh] w-full bg-[#E8E4E0]" aria-hidden="true" />
+            <div className="min-h-[100dvh] w-full bg-[var(--bg)]" aria-hidden="true" />
           )}
 
           {introDismissed && (
@@ -536,7 +536,7 @@ export function App() {
           onClick={() => executeDirectScroll('top')}
           aria-label={translations[lang].headerExt.backToTop}
           title={translations[lang].headerExt.backToTop}
-          className="no-print fixed bottom-6 right-6 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#1A1818] text-[#FBFAF8] shadow-[0_12px_28px_rgba(26,24,24,0.3)] transition hover:bg-[#E63946] hover:scale-105 cursor-pointer"
+          className="no-print fixed bottom-6 right-6 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] shadow-[0_12px_28px_rgba(17,17,17,0.28)] transition hover:bg-[#E63946] hover:text-white hover:scale-105 cursor-pointer"
         >
           <ArrowUp className="h-4 w-4" />
         </button>

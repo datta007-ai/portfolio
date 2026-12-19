@@ -5,24 +5,28 @@ interface HeroDotMatrixProps {
   revealKey?: number;
   stagedDim?: boolean;
   paused?: boolean;
+  theme?: 'light' | 'dark';
 }
 
 /**
- * Hero Architectural Backdrop on #F8F7F4: Dot Matrix Reveal (#04) + Warped Grid (#08)
- * Harmonized strictly to #111111 ink and #E63946 vermilion glow.
+ * Hero Architectural Backdrop: Dot Matrix Reveal (#04) + Warped Grid (#08)
+ * Harmonized dynamically to light (#111111) / dark (#F5F4F0) theme ink + #E63946 vermilion glow.
  */
 export const HeroDotMatrix: React.FC<HeroDotMatrixProps> = ({
   revealKey = 0,
   stagedDim = false,
   paused = false,
+  theme = 'light',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const revealAgeRef = useRef<number>(0);
   const pausedRef = useRef<boolean>(paused);
+  const themeRef = useRef<'light' | 'dark'>(theme);
   const inViewRef = useRef<boolean>(true);
   const wakeRef = useRef<() => void>(() => {});
   pausedRef.current = paused;
+  themeRef.current = theme;
 
   useEffect(() => {
     revealAgeRef.current = 0;
@@ -33,7 +37,7 @@ export const HeroDotMatrix: React.FC<HeroDotMatrixProps> = ({
     if (!paused) {
       wakeRef.current();
     }
-  }, [paused]);
+  }, [paused, theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -175,14 +179,25 @@ export const HeroDotMatrix: React.FC<HeroDotMatrixProps> = ({
             excitedGrid.push({ row: r, col: c, x: dx, y: dy, heat });
           }
 
+          const isDark = themeRef.current === 'dark';
+          const baseR = isDark ? 245 : 17;
+          const baseG = isDark ? 244 : 17;
+          const baseB = isDark ? 240 : 17;
+
           if (heat > 0.02) {
-            const red = Math.round(17 + (230 - 17) * heat);
-            const green = Math.round(17 + (57 - 17) * heat);
-            const blue = Math.round(17 + (70 - 17) * heat);
-            const alpha = Math.min(0.88, 0.09 + heat * 0.72);
+            const red = Math.round(baseR + (230 - baseR) * heat);
+            const green = Math.round(baseG + (57 - baseG) * heat);
+            const blue = Math.round(baseB + (70 - baseB) * heat);
+            const alpha = Math.min(0.88, (isDark ? 0.14 : 0.09) + heat * 0.72);
             ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha.toFixed(3)})`;
           } else {
-            ctx.fillStyle = revealScale < 0.5 ? 'rgba(17, 17, 17, 0.03)' : 'rgba(17, 17, 17, 0.08)';
+            ctx.fillStyle = isDark
+              ? revealScale < 0.5
+                ? 'rgba(245, 244, 240, 0.05)'
+                : 'rgba(245, 244, 240, 0.14)'
+              : revealScale < 0.5
+              ? 'rgba(17, 17, 17, 0.03)'
+              : 'rgba(17, 17, 17, 0.08)';
           }
 
           ctx.beginPath();

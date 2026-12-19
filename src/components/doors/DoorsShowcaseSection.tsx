@@ -366,7 +366,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
         >
           <h2
             ref={headingRef}
-            className="font-display text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] text-[#1A1818] leading-[1.08]"
+            className="font-display text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] text-[var(--ink)] leading-[1.08]"
           >
             {doorsT.heading}
           </h2>
@@ -384,21 +384,21 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 4 }}
                   transition={{ duration: 0.2 }}
-                  className={`pointer-events-none hidden md:flex flex-col justify-center absolute top-[18%] z-30 w-[44%] max-w-[440px] rounded-2xl border border-[#1A1818]/12 bg-[#FBFAF8]/95 p-6 backdrop-blur-md shadow-[0_22px_48px_-16px_rgba(26,24,24,0.22)] ${
+                  className={`pointer-events-none hidden md:flex flex-col justify-center absolute top-[18%] z-30 w-[44%] max-w-[440px] rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/95 p-6 backdrop-blur-md shadow-[0_22px_48px_-16px_rgba(17,17,17,0.22)] ${
                     hoveredDoorIdx <= 1 ? 'right-4' : 'left-4'
                   }`}
                 >
                   <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E63946]">
                     {doorsT.disciplines[hoveredDoor.id].nameplate}
                   </span>
-                  <h3 className="mt-1.5 font-display text-2xl font-bold text-[#1A1818] leading-snug">
+                  <h3 className="mt-1.5 font-display text-2xl font-bold text-[var(--ink)] leading-snug">
                     {doorsT.disciplines[hoveredDoor.id].subtitle}
                   </h3>
-                  <ul className="mt-4 space-y-2 border-t border-[#1A1818]/10 pt-3.5">
+                  <ul className="mt-4 space-y-2 border-t border-[var(--border)] pt-3.5">
                     {doorsT.disciplines[hoveredDoor.id].bullets.slice(0, 5).map((b) => (
                       <li
                         key={b}
-                        className="flex items-start gap-2 text-xs leading-snug text-[#475569]"
+                        className="flex items-start gap-2 text-xs leading-snug text-[var(--mute)]"
                       >
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E63946]" />
                         <span>{b}</span>
@@ -540,7 +540,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
                             ease: [0.16, 1, 0.3, 1],
                           }
                     }
-                    className="mb-8 flex-1 rounded-2xl border border-[#1A1818]/12 bg-[#FBFAF8]/95 p-6 sm:p-7 shadow-[0_24px_48px_-24px_rgba(26,24,24,0.24)]"
+                    className="mb-8 flex-1 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/95 p-6 sm:p-7 shadow-[0_24px_48px_-24px_rgba(17,17,17,0.24)]"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#E63946]">
@@ -550,20 +550,20 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
                         />
                         {doorsT.disciplines[activeDoor.id].nameplate}
                       </span>
-                      <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#857878]">
+                      <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[var(--mute)]">
                         {doorsT.enteringHint}
                       </span>
                     </div>
 
-                    <h3 className="mt-2.5 font-display text-2xl sm:text-3xl font-bold text-[#1A1818]">
+                    <h3 className="mt-2.5 font-display text-2xl sm:text-3xl font-bold text-[var(--ink)]">
                       {doorsT.disciplines[activeDoor.id].subtitle}
                     </h3>
 
-                    <ul className="mt-4 space-y-2 border-t border-[#1A1818]/10 pt-4">
+                    <ul className="mt-4 space-y-2 border-t border-[var(--border)] pt-4">
                       {doorsT.disciplines[activeDoor.id].bullets.slice(0, 5).map((bullet) => (
                         <li
                           key={bullet}
-                          className="flex items-start gap-2 text-sm leading-snug text-[#475569]"
+                          className="flex items-start gap-2 text-sm leading-snug text-[var(--mute)]"
                         >
                           <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E63946]" />
                           <span>{bullet}</span>
@@ -580,10 +580,10 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
 
       {/* Crisp Skirting Baseboard Seam Meeting Story Paper Directly Below */}
       <div aria-hidden="true" className="relative z-10 w-full">
-        <div className="h-[14px] w-full border-t border-black/8 bg-gradient-to-b from-[#F4F1ED] to-[#EAE6E0] shadow-[0_2px_6px_rgba(26,24,24,0.08)]" />
+        <div className="h-[14px] w-full border-t border-[var(--border)] bg-[var(--surface-subtle)] shadow-[0_2px_6px_rgba(17,17,17,0.08)]" />
       </div>
 
-      {/* Beat 2 / Reverse Close: #FBFAF8 Rift Passage Veil */}
+      {/* Beat 2 / Reverse Close: Theme Surface Rift Passage Veil */}
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -606,7 +606,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
                   delay: phase === 'swing_zoom' ? 0.26 : 0,
                   ease: [0.6, 0, 0.35, 1],
                 }}
-                className="pointer-events-none fixed inset-0 z-[32] bg-[#FBFAF8]"
+                className="pointer-events-none fixed inset-0 z-[32] bg-[var(--surface)]"
               />
             )}
           </AnimatePresence>,

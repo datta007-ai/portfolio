@@ -26,11 +26,11 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
   const educationRows = timeline.slice(0, 2);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[0.95fr_1.35fr] gap-5 text-[#111111]">
-      <aside className="flex flex-col justify-between border border-black/10 bg-[#F8F7F4] p-5">
+    <div className="grid grid-cols-1 md:grid-cols-[0.95fr_1.35fr] gap-5 text-[var(--ink)]">
+      <aside className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
         <div>
           <div className="flex items-start justify-between gap-3">
-            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#FFFFFF] bg-[#FFFFFF] shadow-sm">
+            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[var(--border)] bg-[var(--surface-card)] shadow-sm">
               <img
                 src={avatarSrc}
                 width={64}
@@ -43,7 +43,7 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
               />
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#E63946]/30 bg-[#FFFFFF] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#E63946]">
+            <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#E63946]/30 bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#E63946]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#E63946]" />
               LIVE
             </span>
@@ -51,42 +51,42 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
 
           <div className="mt-3.5">
             <div className="flex items-baseline gap-2 flex-wrap">
-              <h3 className="text-lg font-bold tracking-tight text-[#111111]">
+              <h3 className="text-lg font-bold tracking-tight text-[var(--ink)]">
                 {profile.name}
               </h3>
-              <span className="font-mono-tech text-[11px] text-[#5C5C5C]">
+              <span className="font-mono-tech text-[11px] text-[var(--mute)]">
                 ({isJa ? profile.pronounsJa : profile.pronounsEn})
               </span>
             </div>
             <p className="mt-1 font-mono-tech text-[11px] font-medium text-[#E63946]">
               {isJa ? profile.roleTagJa : profile.roleTagEn}
             </p>
-            <p className="mt-1.5 inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#5C5C5C]">
+            <p className="mt-1.5 inline-flex items-center gap-1 font-mono-tech text-[11px] text-[var(--mute)]">
               <MapPin className="h-3.5 w-3.5 text-[#E63946] shrink-0" />
               <span>{isJa ? profile.locationJa : profile.locationEn}</span>
             </p>
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <div className="border border-black/10 bg-[#FFFFFF] p-2.5">
-              <span className="block text-base font-bold text-[#111111]">
+            <div className="border border-[var(--border)] bg-[var(--surface-card)] p-2.5">
+              <span className="block text-base font-bold text-[var(--ink)]">
                 {profile.followersCount}
               </span>
-              <span className="font-mono-tech text-[10px] text-[#5C5C5C]">
+              <span className="font-mono-tech text-[10px] text-[var(--mute)]">
                 {t.followersPill}
               </span>
             </div>
-            <div className="border border-black/10 bg-[#FFFFFF] p-2.5">
-              <span className="block text-base font-bold text-[#111111]">
+            <div className="border border-[var(--border)] bg-[var(--surface-card)] p-2.5">
+              <span className="block text-base font-bold text-[var(--ink)]">
                 {profile.connectionsCount}
               </span>
-              <span className="font-mono-tech text-[10px] text-[#5C5C5C]">
+              <span className="font-mono-tech text-[10px] text-[var(--mute)]">
                 {t.connectionsPill}
               </span>
             </div>
           </div>
 
-          <div className="mt-3 rounded-[2px] border border-[#E63946]/25 bg-[#FFFFFF] px-3 py-2 font-mono-tech text-[10px] font-medium text-[#111111]">
+          <div className="mt-3 rounded-[2px] border border-[#E63946]/25 bg-[var(--surface-card)] px-3 py-2 font-mono-tech text-[10px] font-medium text-[var(--ink)]">
             {t.openToWorkPill}
           </div>
         </div>
@@ -95,7 +95,7 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
           href={safeLinkedinHref}
           rel="noopener noreferrer"
           role="button"
-          className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#111111] px-4 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#E63946]"
+          className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF]"
         >
           <span>{t.openBtn}</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -103,22 +103,22 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
       </aside>
 
       <div className="space-y-4">
-        <div className="border border-black/10 bg-[#FFFFFF] p-4">
-          <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C] mb-2.5">
+        <div className="border border-[var(--border)] bg-[var(--surface-card)] p-4">
+          <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)] mb-2.5">
             {t.educationHeading}
           </p>
           <div className="space-y-2.5">
             {educationRows.map((edu) => (
               <div
                 key={edu.id}
-                className="flex items-start gap-2.5 border-b last:border-b-0 border-black/8 pb-2.5 last:pb-0"
+                className="flex items-start gap-2.5 border-b last:border-b-0 border-[var(--border)] pb-2.5 last:pb-0"
               >
                 <GraduationCap className="h-4 w-4 text-[#E63946] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#111111]">
+                  <p className="text-xs font-bold text-[var(--ink)]">
                     {isJa ? edu.titleJa : edu.titleEn}
                   </p>
-                  <p className="text-[11px] text-[#5C5C5C]">
+                  <p className="text-[11px] text-[var(--mute)]">
                     {isJa ? edu.subtitleJa : edu.subtitleEn}
                   </p>
                   <span className="font-mono-tech text-[10px] text-[#E63946]">
@@ -130,8 +130,8 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
           </div>
         </div>
 
-        <div className="border border-black/10 bg-[#FFFFFF] p-4">
-          <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C] mb-2.5">
+        <div className="border border-[var(--border)] bg-[var(--surface-card)] p-4">
+          <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)] mb-2.5">
             {t.certsHeading} ({certifications.length})
           </p>
           <div className="space-y-1.5">
@@ -140,15 +140,15 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
                 key={cert.titleEn}
                 href={safeLinkedinHref}
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-2 border border-black/8 bg-[#F8F7F4] px-3 py-2 hover:border-[#E63946]"
+                className="group flex items-center justify-between gap-2 border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 hover:border-[#E63946]"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <Award className="h-3.5 w-3.5 text-[#E63946] shrink-0" />
-                  <span className="truncate text-xs font-medium text-[#111111]">
+                  <span className="truncate text-xs font-medium text-[var(--ink)]">
                     {isJa ? cert.titleJa : cert.titleEn}
                   </span>
                 </div>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#5C5C5C] group-hover:text-[#E63946] shrink-0" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--mute)] group-hover:text-[#E63946] shrink-0" />
               </a>
             ))}
           </div>
@@ -160,15 +160,15 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
               key={hl.id}
               href={safeLinkedinHref}
               rel="noopener noreferrer"
-              className="group border border-black/10 bg-[#FFFFFF] p-3.5 hover:border-[#E63946] flex flex-col justify-between gap-2"
+              className="group border border-[var(--border)] bg-[var(--surface-card)] p-3.5 hover:border-[#E63946] flex flex-col justify-between gap-2"
             >
               <div className="flex items-center justify-between">
-                <span className="rounded-[2px] border border-[#E63946]/30 bg-[#F8F7F4] px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[#E63946]">
+                <span className="rounded-[2px] border border-[#E63946]/30 bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[#E63946]">
                   {isJa ? hl.tagJa : hl.tagEn}
                 </span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#5C5C5C] group-hover:text-[#E63946]" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--mute)] group-hover:text-[#E63946]" />
               </div>
-              <p className="text-xs font-bold text-[#111111] leading-snug">
+              <p className="text-xs font-bold text-[var(--ink)] leading-snug">
                 {isJa ? hl.titleJa : hl.titleEn}
               </p>
             </a>
@@ -189,19 +189,19 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
   const shippedBuilds = selectedWork.slice(0, 2);
 
   return (
-    <div className="space-y-4 text-[#111111]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-black/10 bg-[#F8F7F4] p-4">
+    <div className="space-y-4 text-[var(--ink)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-black/12 bg-[#FFFFFF]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-card)]">
             <GitBranch className="h-4 w-4 text-[#E63946]" />
           </div>
           <div>
-            <p className="font-mono-tech text-sm font-bold text-[#111111]">@{github.username}</p>
+            <p className="font-mono-tech text-sm font-bold text-[var(--ink)]">@{github.username}</p>
             <div className="mt-1 flex flex-wrap gap-2">
               {github.languages.map((l) => (
                 <span
                   key={l.name}
-                  className="inline-flex items-center gap-1 rounded-[2px] border border-black/10 bg-[#FFFFFF] px-2 py-0.5 font-mono-tech text-[10px] text-[#5C5C5C]"
+                  className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--mute)]"
                 >
                   <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: l.dotColor }} />
                   {l.name}
@@ -215,7 +215,7 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
           href={safeGithubHref}
           rel="noopener noreferrer"
           role="button"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#E63946]"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF]"
         >
           <span>{t.openBtn}</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -223,7 +223,7 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
       </div>
 
       <div>
-        <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[#5C5C5C] mb-2.5">
+        <p className="font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)] mb-2.5">
           {t.reposHeading} ({shippedBuilds.length})
         </p>
 
@@ -233,30 +233,30 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
             return (
               <div
                 key={proj.id}
-                className="flex flex-col justify-between border border-black/10 bg-[#FFFFFF] p-4"
+                className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-card)] p-4"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold text-[#111111]">
+                    <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold text-[var(--ink)]">
                       <FileCode2 className="h-4 w-4 text-[#E63946] shrink-0" />
                       {isJa ? proj.titleJa : proj.titleEn}
                     </span>
-                    <span className="rounded-[2px] border border-black/10 bg-[#F8F7F4] px-2 py-0.5 font-mono-tech text-[9px] font-medium text-[#E63946]">
+                    <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[9px] font-medium text-[#E63946]">
                       {proj.number}
                     </span>
                   </div>
 
-                  <p className="mt-2 text-xs text-[#5C5C5C] leading-relaxed">
+                  <p className="mt-2 text-xs text-[var(--mute)] leading-relaxed">
                     {isJa ? proj.problemOneLineJa : proj.problemOneLineEn}
                   </p>
                 </div>
 
-                <div className="mt-4 space-y-3 border-t border-black/8 pt-3">
+                <div className="mt-4 space-y-3 border-t border-[var(--border)] pt-3">
                   <div className="flex flex-wrap gap-1.5">
                     {proj.tags.slice(0, 4).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-[2px] border border-black/12 bg-[#F8F7F4] px-2 py-0.5 font-mono-tech text-[10px] text-[#111111]"
+                        className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--ink)]"
                       >
                         {tag}
                       </span>
@@ -267,7 +267,7 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
                     href={safeLiveHref}
                     rel="noopener noreferrer"
                     role="button"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-black/15 bg-[#F8F7F4] px-3.5 py-2 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#111111] hover:border-[#E63946] hover:bg-[#E63946] hover:text-[#FFFFFF]"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3.5 py-2 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:border-[#E63946] hover:bg-[#E63946] hover:text-[#FFFFFF]"
                   >
                     <span>{t.launchBuildBtn}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
