@@ -12,8 +12,10 @@ export const portfolioProfile = {
   roleTagJa: 'UI/UX & プロダクトビルダー',
   locationEn: 'Andhra Pradesh, India',
   locationJa: 'インド・アーンドラ・プラデーシュ州',
-  portraitUrl: '/images/datta-cutout.png',
-  fallbackPortraitUrl: '/images/datta-cutout.png',
+  portraitUrl: '/images/datta-cutout-transparent.png',
+  headLayerUrl: '/images/datta-head-layer.png',
+  torsoLayerUrl: '/images/datta-torso-layer.png',
+  fallbackPortraitUrl: '/images/datta-cutout-transparent.png',
   followersCount: '1,469',
   connectionsCount: '500+',
 } as const;
