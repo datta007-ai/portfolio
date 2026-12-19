@@ -44,7 +44,7 @@ export const VideoBackground: React.FC<VideoBackgroundProps> = ({
     <div
       aria-hidden="true"
       data-video-background={mode}
-      className={`${positionClass} z-0 overflow-hidden bg-[var(--bg)] pointer-events-none select-none`}
+      className={`${positionClass} z-0 overflow-hidden bg-transparent motion-reduce:bg-[var(--bg)] pointer-events-none select-none`}
     >
       <video
         ref={videoRef}

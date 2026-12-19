@@ -27,16 +27,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigateSection,
 }) => {
   const heroRef = useRef<HTMLElement | null>(null);
+  const headlineRef = useRef<HTMLDivElement | null>(null);
   const portraitWrapRef = useRef<HTMLDivElement | null>(null);
   const portraitRevealRef = useRef<HTMLDivElement | null>(null);
   const portraitBoxRef = useRef<HTMLDivElement | null>(null);
-  const colorImgRef = useRef<HTMLImageElement | null>(null);
 
   const prefersReducedMotion = usePrefersReducedMotion();
   const profile = portfolioProfile;
   const heroExtT = translations[lang].heroExt;
 
-  const [useFallbackImg, setUseFallbackImg] = useState(false);
   const [isTouchOnly] = useState<boolean>(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
     return window.matchMedia('(pointer: coarse) and (not (pointer: fine))').matches;
@@ -46,22 +45,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const pausedRef = useRef<boolean>(paused);
   pausedRef.current = paused;
 
-  // Damped spring state for 60fps zero-re-render radial cursor color spotlight on B&W portrait
-  const cursorStateRef = useRef({
-    active: false,
-    tx: 240,
-    ty: 240,
-    cx: 240,
-    cy: 240,
-    radius: 0,
-    targetRadius: 0,
-  });
-
-  // Subtle 3deg pointer depth tilt on portrait (disabled on touch & reduced motion)
+  // Subtle pointer parallax (max +/-14px X, +/-10px Y) disabled on touch & reduced motion
   const motionDisabled = prefersReducedMotion || isTouchOnly;
-
-  const maskKickRef = useRef<() => void>(() => {});
-  const applyMaskImmediateRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const el = heroRef.current;
@@ -71,9 +56,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         const visible = Boolean(entry?.isIntersecting);
         heroInViewRef.current = visible;
         setHeroInView(visible);
-        if (visible && !pausedRef.current) {
-          maskKickRef.current();
-        }
       },
       { threshold: 0.01 }
     );
@@ -81,6 +63,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => io.disconnect();
   }, []);
 
+  // Cursor-reactive parallax offset (max +-14px X / +-10px Y), easing smoothly back on leave
   useEffect(() => {
     const box = portraitBoxRef.current;
     if (!box) return;
@@ -89,47 +72,45 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       return;
     }
 
-    let targetRx = 0;
-    let targetRy = 0;
-    let curRx = 0;
-    let curRy = 0;
-    let tiltRaf = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let rafId = 0;
 
-    const tickTilt = () => {
-      tiltRaf = 0;
-      curRx += (targetRx - curRx) * 0.14;
-      curRy += (targetRy - curRy) * 0.14;
-      const done = Math.abs(targetRx - curRx) < 0.02 && Math.abs(targetRy - curRy) < 0.02;
-      if (done) {
-        curRx = targetRx;
-        curRy = targetRy;
+    const tick = () => {
+      rafId = 0;
+      curX += (targetX - curX) * 0.12;
+      curY += (targetY - curY) * 0.12;
+      const settled = Math.abs(targetX - curX) < 0.05 && Math.abs(targetY - curY) < 0.05;
+      if (settled) {
+        curX = targetX;
+        curY = targetY;
         box.style.transform =
-          curRx === 0 && curRy === 0
-            ? ''
-            : `rotateY(${curRy.toFixed(2)}deg) rotateX(${curRx.toFixed(2)}deg)`;
+          curX === 0 && curY === 0 ? '' : `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
         return;
       }
-      box.style.transform = `rotateY(${curRy.toFixed(2)}deg) rotateX(${curRx.toFixed(2)}deg)`;
-      tiltRaf = window.requestAnimationFrame(tickTilt);
+      box.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+      rafId = window.requestAnimationFrame(tick);
     };
 
-    const scheduleTilt = () => {
-      if (tiltRaf === 0) tiltRaf = window.requestAnimationFrame(tickTilt);
+    const kick = () => {
+      if (rafId === 0) rafId = window.requestAnimationFrame(tick);
     };
 
     const handlePointerMove = (e: PointerEvent) => {
       if (document.hidden || pausedRef.current || !heroInViewRef.current) return;
       const nx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.5) * 2));
       const ny = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight - 0.5) * 2));
-      targetRy = nx * 3;
-      targetRx = -ny * 3;
-      scheduleTilt();
+      targetX = nx * 14;
+      targetY = ny * 10;
+      kick();
     };
 
     const handleReset = () => {
-      targetRy = 0;
-      targetRx = 0;
-      scheduleTilt();
+      targetX = 0;
+      targetY = 0;
+      kick();
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
@@ -137,158 +118,66 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     window.addEventListener('blur', handleReset);
 
     return () => {
-      if (tiltRaf !== 0) window.cancelAnimationFrame(tiltRaf);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', handlePointerMove);
       document.removeEventListener('mouseleave', handleReset);
       window.removeEventListener('blur', handleReset);
     };
   }, [motionDisabled, paused, heroInView]);
 
-  // On-demand Cursor Color-Wash Radial Paint loop onto B&W Portrait Overlay (settles & stops when idle/offscreen)
+  // Hero portrait & headline entrance reveal after intro dismissal (0.95s, cubic-bezier(0.22, 1, 0.36, 1))
   useEffect(() => {
-    let rafId = 0;
-
-    const applyMaskStyle = (x: number, y: number, r: number) => {
-      const el = colorImgRef.current;
-      if (!el) return;
-      if (r <= 1) {
-        if (el.style.opacity !== '0') {
-          el.style.opacity = '0';
-        }
-        return;
+    const pEl = portraitRevealRef.current;
+    const hEl = headlineRef.current;
+    if (prefersReducedMotion) {
+      if (pEl) {
+        pEl.style.transition = '';
+        pEl.style.opacity = '1';
+        pEl.style.transform = '';
       }
-      if (el.style.opacity !== '1') {
-        el.style.opacity = '1';
+      if (hEl) {
+        hEl.style.transition = '';
+        hEl.style.opacity = '1';
+        hEl.style.transform = '';
       }
-      const grad = `radial-gradient(circle ${r.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 46%, rgba(0,0,0,0.38) 76%, transparent 100%)`;
-      el.style.maskImage = grad;
-      el.style.webkitMaskImage = grad;
-    };
-
-    applyMaskImmediateRef.current = () => {
-      const st = cursorStateRef.current;
-      st.cx = st.tx;
-      st.cy = st.ty;
-      st.radius = st.targetRadius;
-      applyMaskStyle(st.cx, st.cy, st.radius);
-    };
-
-    const stopLoop = () => {
-      if (rafId !== 0) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    };
-
-    const tick = () => {
-      rafId = 0;
-      if (prefersReducedMotion || pausedRef.current || !heroInViewRef.current || document.hidden) {
-        return;
-      }
-
-      const st = cursorStateRef.current;
-      st.cx += (st.tx - st.cx) * 0.18;
-      st.cy += (st.ty - st.cy) * 0.18;
-      st.radius += (st.targetRadius - st.radius) * 0.14;
-
-      const settled =
-        Math.abs(st.tx - st.cx) < 0.25 &&
-        Math.abs(st.ty - st.cy) < 0.25 &&
-        Math.abs(st.targetRadius - st.radius) < 0.35;
-
-      if (settled) {
-        st.cx = st.tx;
-        st.cy = st.ty;
-        st.radius = st.targetRadius;
-        applyMaskStyle(st.cx, st.cy, st.radius);
-        return;
-      }
-
-      applyMaskStyle(st.cx, st.cy, st.radius);
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    const kick = () => {
-      if (prefersReducedMotion) {
-        applyMaskImmediateRef.current();
-        return;
-      }
-      if (rafId !== 0 || pausedRef.current || !heroInViewRef.current || document.hidden) return;
-      const st = cursorStateRef.current;
-      if (
-        st.radius <= 1 &&
-        st.targetRadius <= 1 &&
-        Math.abs(st.tx - st.cx) < 0.25 &&
-        Math.abs(st.ty - st.cy) < 0.25
-      ) {
-        return;
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    maskKickRef.current = kick;
-
-    const handleVisibility = () => {
-      if (document.hidden) {
-        stopLoop();
-      } else {
-        kick();
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => {
-      maskKickRef.current = () => {};
-      applyMaskImmediateRef.current = () => {};
-      stopLoop();
-      document.removeEventListener('visibilitychange', handleVisibility);
-    };
-  }, [prefersReducedMotion]);
-
-  const handlePortraitPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const box = portraitBoxRef.current;
-    if (!box) return;
-    const rect = box.getBoundingClientRect();
-    const st = cursorStateRef.current;
-    st.tx = e.clientX - rect.left;
-    st.ty = e.clientY - rect.top;
-    if (!st.active) {
-      st.active = true;
-      st.cx = st.tx;
-      st.cy = st.ty;
+      return;
     }
-    st.targetRadius = 155;
-    maskKickRef.current();
-  };
+    if (!introDismissed) return;
 
-  const handlePortraitPointerLeave = () => {
-    const st = cursorStateRef.current;
-    st.active = false;
-    st.targetRadius = 0;
-    maskKickRef.current();
-  };
+    if (pEl) {
+      pEl.style.transition = 'none';
+      pEl.style.opacity = '0';
+      pEl.style.transform = 'translate3d(0, 28px, 0) scale(0.97)';
+    }
+    if (hEl) {
+      hEl.style.transition = 'none';
+      hEl.style.opacity = '0';
+      hEl.style.transform = 'translate3d(0, 20px, 0)';
+    }
 
-  // Portrait reveal entrance after IntroGate dismissal (compositor CSS transition, zero boot GSAP cost)
-  useEffect(() => {
-    if (prefersReducedMotion || !introDismissed || !portraitRevealRef.current) return;
-    const el = portraitRevealRef.current;
-    el.style.transition = 'none';
-    el.style.opacity = '0';
-    el.style.transform = 'translate3d(0, 24px, 0)';
     let raf2 = 0;
     const raf1 = window.requestAnimationFrame(() => {
       raf2 = window.requestAnimationFrame(() => {
-        el.style.transition =
-          'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
-        el.style.opacity = '1';
-        el.style.transform = 'translate3d(0, 0, 0)';
+        if (pEl) {
+          pEl.style.transition =
+            'transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1)';
+          pEl.style.opacity = '1';
+          pEl.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        }
+        if (hEl) {
+          hEl.style.transition =
+            'transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1)';
+          hEl.style.opacity = '1';
+          hEl.style.transform = 'translate3d(0, 0, 0)';
+        }
       });
     });
+
     return () => {
       window.cancelAnimationFrame(raf1);
       window.cancelAnimationFrame(raf2);
     };
-  }, [introDismissed, prefersReducedMotion]);
+  }, [introDismissed, revealKey, prefersReducedMotion]);
 
   // Dynamically load GSAP ScrollTrigger parallax strictly after IntroGate dismisses
   useEffect(() => {
@@ -369,7 +258,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Main Content Container */}
       <div className="relative mx-auto flex min-h-[100dvh] lg:h-full max-w-[88rem] flex-col justify-between lg:justify-center px-5 sm:px-14 lg:px-[5.5rem] pt-24 pb-[3.5rem]">
         {/* Left Column */}
-        <div className="relative z-20 max-w-[44rem] pt-2 lg:pt-0">
+        <div ref={headlineRef} className="relative z-20 max-w-[44rem] pt-2 lg:pt-0">
           <p className="inline-flex items-center gap-2 font-mono-tech text-[11px] sm:text-xs tracking-[0.06em] text-[var(--mute)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--mute)]" aria-hidden="true" />
             <span>{heroExtT.kicker}</span>
@@ -414,16 +303,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Right-Anchored Portrait Cutout with Radial Cursor Color-Wash Reveal */}
+        {/* Right-Anchored Monochrome Cutout Portrait with Reveal & Cursor Parallax */}
         <div
           ref={portraitWrapRef}
-          onPointerMove={handlePortraitPointerMove}
-          onPointerLeave={handlePortraitPointerLeave}
-          className="relative lg:absolute lg:right-[max(24px,calc((100%-88rem)/2+3.5rem))] lg:bottom-[3.5rem] z-10 mx-auto mt-6 lg:mt-0 h-[360px] sm:h-[450px] lg:h-[min(78vh,695px)] w-[285px] sm:w-[365px] lg:w-[min(42vw,540px)] flex items-end justify-center cursor-crosshair"
+          className="relative lg:absolute lg:right-[max(24px,calc((100%-88rem)/2+3.5rem))] lg:bottom-[3.5rem] z-10 mx-auto mt-6 lg:mt-0 h-[360px] sm:h-[450px] lg:h-[min(78vh,695px)] w-[285px] sm:w-[365px] lg:w-[min(42vw,540px)] flex items-end justify-center"
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none select-none absolute bottom-2 inset-x-[12%] h-[62%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.14)_0%,transparent_72%)]"
+            className="pointer-events-none select-none absolute bottom-2 inset-x-[12%] h-[62%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.16)_0%,transparent_72%)]"
           />
           <span
             aria-hidden="true"
@@ -435,111 +322,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           <div
             ref={portraitRevealRef}
-            style={{ perspective: '1000px' }}
             className="relative h-full w-full flex items-end justify-center pointer-events-none"
           >
             <div
               ref={portraitBoxRef}
-              style={motionDisabled ? undefined : { transformStyle: 'preserve-3d' }}
               className="relative h-full w-full flex items-end justify-center"
             >
-              {/* Base Grayscale Portrait Cutout */}
-              {useFallbackImg ? (
-                <img
-                  src={profile.fallbackPortraitUrl}
-                  width={896}
-                  height={1101}
-                  alt={`${profile.name} — ${profile.roleFinalEn}`}
-                  draggable={false}
-                  decoding="async"
-                  style={{
-                    filter: 'grayscale(1) contrast(1.08)',
-                  }}
-                  className="pointer-events-none select-none h-full w-full object-contain object-bottom"
-                />
-              ) : (
-                <picture className="pointer-events-none select-none h-full w-full flex items-end justify-center">
-                  <source
-                    type="image/avif"
-                    srcSet="/portrait-640.avif 520w, /portrait.avif 896w"
-                    sizes="(max-width: 639px) 285px, (max-width: 1023px) 365px, 540px"
-                  />
-                  <source
-                    type="image/webp"
-                    srcSet="/portrait-640.webp 520w, /portrait.webp 896w"
-                    sizes="(max-width: 639px) 285px, (max-width: 1023px) 365px, 540px"
-                  />
-                  <img
-                    src={profile.portraitUrl}
-                    width={896}
-                    height={1101}
-                    alt={`${profile.name} — ${profile.roleFinalEn}`}
-                    onError={() => setUseFallbackImg(true)}
-                    draggable={false}
-                    fetchPriority="high"
-                    decoding="async"
-                    style={{
-                      filter: 'grayscale(1) contrast(1.08)',
-                    }}
-                    className="pointer-events-none select-none h-full w-full object-contain object-bottom"
-                  />
-                </picture>
-              )}
-
-              {/* Full-Color Overlay Masked to Cursor Spotlight Radius (deferred until intro dismissed) */}
-              {introDismissed && (
-                useFallbackImg ? (
-                  <img
-                    ref={colorImgRef}
-                    src={profile.fallbackPortraitUrl}
-                    width={896}
-                    height={1101}
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    decoding="async"
-                    style={{
-                      opacity: 0,
-                      filter: 'contrast(1.04) saturate(1.18)',
-                      transition: 'opacity 220ms ease',
-                    }}
-                    className="pointer-events-none select-none absolute inset-0 h-full w-full object-contain object-bottom"
-                  />
-                ) : (
-                  <picture className="pointer-events-none select-none absolute inset-0 h-full w-full flex items-end justify-center">
-                    <source
-                      type="image/avif"
-                      srcSet="/portrait-640.avif 520w, /portrait.avif 896w"
-                      sizes="(max-width: 639px) 285px, (max-width: 1023px) 365px, 540px"
-                    />
-                    <source
-                      type="image/webp"
-                      srcSet="/portrait-640.webp 520w, /portrait.webp 896w"
-                      sizes="(max-width: 639px) 285px, (max-width: 1023px) 365px, 540px"
-                    />
-                    <img
-                      ref={colorImgRef}
-                      src={profile.portraitUrl}
-                      width={896}
-                      height={1101}
-                      alt=""
-                      aria-hidden="true"
-                      draggable={false}
-                      decoding="async"
-                      style={{
-                        opacity: 0,
-                        filter: 'contrast(1.04) saturate(1.18)',
-                        transition: 'opacity 220ms ease',
-                      }}
-                      className="pointer-events-none select-none h-full w-full object-contain object-bottom"
-                    />
-                  </picture>
-                )
-              )}
+              <img
+                src={profile.portraitUrl}
+                width={765}
+                height={1026}
+                alt={`${profile.name} — ${profile.roleFinalEn}`}
+                draggable={false}
+                fetchPriority="high"
+                decoding="async"
+                className="pointer-events-none select-none h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
+              />
             </div>
           </div>
 
-          {/* Exact "My ability card" high-contrast pill anchored over lower-left jacket */}
+          {/* Exact "My ability card" high-contrast pill anchored over lower-left shoulder */}
           <button
             type="button"
             onClick={onOpenAbilityCard}

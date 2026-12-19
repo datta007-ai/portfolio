@@ -8,6 +8,7 @@ import type { LaunchOriginOffset } from './lib/motionPrinciples';
 import { useAnyExternalScrollLock } from './lib/scrollLock';
 import { IntroGate } from './components/intro/IntroGate';
 import { Navbar } from './components/Navbar';
+import { ScrollNameBackdrop } from './components/ScrollNameBackdrop';
 import type { DoorNavigationCommand, ScrollTargetId } from './components/doors/DoorsShowcaseSection';
 
 const HeroSection = lazy(() =>
@@ -461,6 +462,9 @@ export function App() {
         onDismiss={handleDismissIntro}
       />
 
+      {/* Low-Opacity Dual-Track Scrolling Name & Role Background */}
+      <ScrollNameBackdrop paused={doorWorkspaceOpen || !introDismissed} />
+
       {/* Hanging Wooden Pull-Cord Switch (Hides gracefully inside doors & modals) */}
       {introDismissed && !doorWorkspaceOpen && !anyModalOrTransitionLock && (
         <Suspense fallback={null}>
@@ -488,7 +492,7 @@ export function App() {
         onScrollToSection={handleScrollToSection}
       />
 
-      <main ref={setStudioHostEl} className="relative w-full">
+      <main ref={setStudioHostEl} className="relative z-10 w-full">
         <div className={doorWorkspaceOpen ? 'hidden' : 'block'}>
           {heroMounted ? (
             <Suspense fallback={<div className="min-h-[100dvh] w-full bg-[var(--bg)]" />}>

@@ -396,7 +396,7 @@ a[role="button"]:not([data-no-tactile]):active {
 
 /* Architectural Reference Surfaces synchronized seamlessly with Light/Dark CSS Variables */
 .hero-ref-surface {
-  background-color: var(--bg);
+  background-color: transparent;
   background-image:
     linear-gradient(to bottom, rgba(255, 255, 255, 0.14), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.05)),
     radial-gradient(120% 90% at 62% 30%, rgba(255, 255, 255, 0.16) 0%, transparent 64%);
@@ -404,15 +404,41 @@ a[role="button"]:not([data-no-tactile]):active {
 }
 
 .doors-ref-wall {
-  background-color: var(--surface);
+  background-color: color-mix(in srgb, var(--surface) 84%, transparent);
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 22%, transparent 82%, rgba(0, 0, 0, 0.05) 100%);
 }
 
 .story-ref-paper {
-  background-color: var(--surface);
+  background-color: color-mix(in srgb, var(--surface) 82%, transparent);
   background-image:
     repeating-linear-gradient(42deg, rgba(128, 128, 128, 0.035) 0 1px, transparent 1px 12px);
+}
+
+@keyframes intro-pendulum-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -140px, 0) rotate(-4.5deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0) rotate(2.6deg);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0) rotate(-1.2deg);
+  }
+  88% {
+    transform: translate3d(0, 2px, 0) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.intro-pendulum-rig {
+  transform-origin: top center;
+  animation: intro-pendulum-drop 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes ambDrift {
@@ -472,6 +498,10 @@ html[data-theme="dark"] .section-num-outline {
 
   .bg-video-layer__media {
     display: none !important;
+  }
+
+  .intro-pendulum-rig {
+    animation: none !important;
   }
 }
 

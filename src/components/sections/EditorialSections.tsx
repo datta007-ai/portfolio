@@ -412,26 +412,10 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
       <footer
         id="contact"
         ref={footerContainerRef}
-        className={`relative z-20 -mt-8 overflow-hidden rounded-t-[2rem] border-t border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] pt-16 sm:pt-24 pb-16 shadow-[0_-12px_32px_-16px_rgba(17,17,17,0.12)] ${
+        className={`relative z-20 -mt-8 overflow-hidden rounded-t-[2rem] border-t border-[var(--border)] bg-[var(--surface)]/86 text-[var(--ink)] pt-16 sm:pt-24 pb-16 shadow-[0_-12px_32px_-16px_rgba(17,17,17,0.12)] ${
           isDoorStudioOpen ? 'hidden' : ''
         }`}
       >
-        {/* Background Scrolling Name Marquee */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-12 overflow-hidden opacity-[0.04] select-none"
-        >
-          <div
-            style={{
-              animationPlayState:
-                !footerInView || isDoorStudioOpen || prefersReducedMotion ? 'paused' : 'running',
-            }}
-            className="flex w-max animate-marquee font-black text-7xl sm:text-9xl tracking-tight uppercase whitespace-nowrap text-[var(--ink)]"
-          >
-            <span>{footerT.marqueeText.repeat(4)}</span>
-            <span>{footerT.marqueeText.repeat(4)}</span>
-          </div>
-        </div>
 
         <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
           <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--mute)]">

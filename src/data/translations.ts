@@ -46,7 +46,10 @@ const enTranslations = {
       pullUnlock: 'Pull down to enter',
       idleHint: 'Drag, click back for QR, or skip',
       bottomPill: 'Pull down or click to enter',
-      skipBtn: 'Skip Intro',
+      skipBtn: 'Enter Portfolio',
+      enterPortfolio: 'Enter Portfolio',
+      badgeSubtitle: 'UI/UX · DATA · AI ENGINEER',
+      pullThresholdHint: 'PULL BADGE DOWN OR PRESS ENTER',
     },
     nav: {
       name: 'Datta Ayyagari',

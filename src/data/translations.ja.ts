@@ -18,7 +18,10 @@ export const jaTranslations = {
       pullUnlock: '下に引いて入る',
       idleHint: 'ドラッグ・裏面QR表示・スキップ可',
       bottomPill: '下に引くかクリックして開始',
-      skipBtn: 'スキップ',
+      skipBtn: 'ポートフォリオへ進む',
+      enterPortfolio: 'ポートフォリオへ進む',
+      badgeSubtitle: 'UI/UX · DATA · AI エンジニア',
+      pullThresholdHint: 'バッジを下に引くか Enter キーで開始',
     },
     nav: {
       name: 'Datta Ayyagari',
