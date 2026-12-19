@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type Lenis from 'lenis';
 import { ArrowUp } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import type { DisciplineDoorId, SelectedWorkItem, WindowId } from './data/portfolioData';
 import { ensureJaTranslations, LanguageMode, translations } from './data/translations';
 import { getValidatedLanguage, saveValidatedLanguage } from './lib/security';
@@ -586,6 +587,7 @@ export function App() {
           )}
         </MotionShell>
       </Suspense>
+      <Analytics />
     </div>
   );
 }
