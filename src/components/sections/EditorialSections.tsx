@@ -73,6 +73,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   const workSectionRef = useRef<HTMLElement | null>(null);
   const storyContainerRef = useRef<HTMLDivElement | null>(null);
   const footerContainerRef = useRef<HTMLElement | null>(null);
+  const wordmarkRef = useRef<HTMLDivElement | null>(null);
   const contactFlipInnerRef = useRef<HTMLDivElement | null>(null);
   const contactTriggerRef = useRef<HTMLButtonElement | null>(null);
   const contactBackBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -222,6 +223,40 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
     };
   }, [prefersReducedMotion, isDoorStudioOpen]);
 
+  // Scroll-scrubbed giant footer wordmark reveal (yPercent: 28 -> 0)
+  useEffect(() => {
+    const wm = wordmarkRef.current;
+    const footerEl = footerContainerRef.current;
+    if (!wm || !footerEl || prefersReducedMotion || isDoorStudioOpen) return;
+
+    let revertFn: (() => void) | null = null;
+    void import('gsap/ScrollTrigger').then(({ ScrollTrigger: ST }) => {
+      gsap.registerPlugin(ST);
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          wm,
+          { yPercent: 28 },
+          {
+            yPercent: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: wm,
+              start: 'top 98%',
+              end: 'bottom 95%',
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      });
+      revertFn = () => ctx.revert();
+    });
+
+    return () => {
+      revertFn?.();
+    };
+  }, [prefersReducedMotion, isDoorStudioOpen]);
+
   // GSAP 3D Book Flip for the #0D0D0D Contact card (with zero dead height when settled)
   useEffect(() => {
     const inner = contactFlipInnerRef.current;
@@ -281,49 +316,6 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
 
   return (
     <div className="studio-canvas relative z-10 text-[var(--ink)]">
-      {/* ================= SLIM HAIRLINE PROOF STRIP (Between Hero & Doors) ================= */}
-      <section
-        aria-label={isJa ? '実績概要' : 'Proof highlights'}
-        className={`relative z-20 border-y border-[#E5E5E0] bg-[#F6F7F4] ${
-          isDoorStudioOpen ? 'hidden' : ''
-        }`}
-      >
-        <div className="polish-container grid grid-cols-1 divide-y divide-[#E5E5E0] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div className="flex items-baseline gap-3 py-4 sm:pr-6">
-            <span className="font-display text-[22px] font-bold tracking-[-0.03em] text-[#0D0D0D] tabular-nums">
-              04
-            </span>
-            <span className="font-mono-tech text-[12px] uppercase tracking-[0.08em] text-[#6E6E6A]">
-              {isJa ? '公開システム' : 'Shipped Systems'}
-            </span>
-          </div>
-
-          <div className="flex items-baseline gap-3 py-4 sm:px-6">
-            <span className="font-display text-[20px] font-bold tracking-[-0.03em] text-[#0D0D0D] whitespace-nowrap">
-              SRM AP × IITJ
-            </span>
-            <span className="font-mono-tech text-[12px] uppercase tracking-[0.08em] text-[#6E6E6A]">
-              {isJa ? 'CS & 経営データ専攻' : 'CS & Management Track'}
-            </span>
-          </div>
-
-          <div className="flex items-baseline gap-3 py-4 sm:pl-6">
-            <span className="font-display text-[22px] font-bold tracking-[-0.03em] text-[#0D0D0D] tabular-nums">
-              01
-            </span>
-            <a
-              href="https://haridatta.substack.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono-tech text-[12px] uppercase tracking-[0.08em] text-[#6E6E6A] transition hover:text-[#0D0D0D]"
-            >
-              <span>{isJa ? 'Substack 公開エッセイ' : 'Published Essay on Substack'}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* ================= FOUR ARCHED DOORS INTERACTIVE STAGE ================= */}
       <DoorsShowcaseSection
         lang={lang}
@@ -725,7 +717,26 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                       {footerBandT.subcopy}
                     </p>
 
-                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                    {/* Beth Ellen Placement 02 — Quiet Handwritten Sign-Off */}
+                    <p
+                      aria-hidden="true"
+                      className="font-hand mt-4 inline-block text-[18px] sm:text-[20px] text-[rgba(244,244,242,0.78)] select-none"
+                      style={{
+                        transform: 'rotate(-2deg)',
+                        clipPath:
+                          prefersReducedMotion || footerInView
+                            ? 'inset(0 0% 0 0)'
+                            : 'inset(0 100% 0 0)',
+                        opacity: prefersReducedMotion || footerInView ? 1 : 0,
+                        transition: prefersReducedMotion
+                          ? 'opacity 0.12s ease'
+                          : 'clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, opacity 0.5s ease 0.1s',
+                      }}
+                    >
+                      — datta.
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
                       <button
                         ref={contactTriggerRef}
                         type="button"
@@ -907,9 +918,11 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                   !contactFlipped ? 'pointer-events-none' : ''
                 } ${!contactFlipped && !contactAnimating ? 'hidden' : ''}`}
               >
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#9A9A95]">
-                    04 // {translations[lang].apps.contact.reachOut.heading}
+                <div className="mb-3.5 flex items-center justify-between gap-3">
+                  <span className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#9A9A95]">
+                    {isJa
+                      ? '04 // お問い合わせ — ダイレクト送信'
+                      : '04 // CONTACT — DIRECT DISPATCH'}
                   </span>
                   <button
                     ref={contactBackBtnRef}
@@ -918,10 +931,16 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                     tabIndex={contactFlipped ? 0 : -1}
                     onClick={() => setContactFlipped(false)}
                     data-contact-flip-back=""
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#1A1A19] px-3.5 py-1.5 font-mono-tech text-[11px] font-medium text-[#F4F4F2] transition hover:border-white/50 cursor-pointer"
+                    className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono-tech text-[11px] font-medium text-[#F4F4F2] backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.08] cursor-pointer"
                   >
-                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
                     <span>{isJa ? '戻る' : 'Back'}</span>
+                    <span
+                      aria-hidden="true"
+                      className="hidden sm:inline-flex items-center rounded-[4px] border border-white/14 bg-white/[0.04] px-1.5 py-0.5 text-[9.5px] tracking-[0.08em] text-[#9A9A95]"
+                    >
+                      ESC
+                    </span>
                   </button>
                 </div>
                 <section id="reach-out" aria-label={translations[lang].apps.contact.reachOut.heading}>
@@ -1068,6 +1087,28 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                 <ArrowUp className="h-3.5 w-3.5" />
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* Giant Edge-to-Edge Architectural Footer Wordmark */}
+        <div
+          aria-hidden="true"
+          className="relative z-0 mt-10 w-full overflow-hidden pb-0 pt-2 select-none"
+          style={{
+            maskImage: 'linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%)',
+          }}
+        >
+          <div
+            ref={wordmarkRef}
+            className="text-center font-display font-bold uppercase whitespace-nowrap text-[rgba(244,244,242,0.09)] transition-colors duration-300 hover:text-[rgba(244,244,242,0.16)] will-change-transform"
+            style={{
+              fontSize: 'clamp(2.5rem, 11.4vw, 13rem)',
+              letterSpacing: '-0.045em',
+              lineHeight: 0.82,
+            }}
+          >
+            DATTA AYYAGARI
           </div>
         </div>
       </footer>

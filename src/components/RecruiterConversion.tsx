@@ -123,6 +123,7 @@ function LensProjectPreview({ projectId }: { projectId: string }) {
           decoding="async"
           onLoad={() => setImgLoaded(true)}
           onError={() => setImgFailed(true)}
+          style={{ objectPosition: meta?.lensObjectPosition ?? '50% 50%' }}
           className={`h-full w-full object-cover transition-opacity duration-250 ${
             imgLoaded ? 'opacity-100' : 'opacity-0'
           }`}
@@ -697,6 +698,21 @@ export function RoleFilteredWorkGrid({
                       </button>
                     </div>
                   </div>
+
+                  {WORK_CARD_META[activeSpecProject.id]?.hasLensPreview && (
+                    <div className="mt-4 overflow-hidden rounded-xl border border-[#262626] bg-[#141413]">
+                      <img
+                        src={`/previews/${activeSpecProject.id}.webp`}
+                        alt={`${activeSpecProject.title} preview`}
+                        loading="lazy"
+                        style={{
+                          objectPosition:
+                            WORK_CARD_META[activeSpecProject.id]?.lensObjectPosition ?? '50% 50%',
+                        }}
+                        className="aspect-[16/10] w-full object-cover"
+                      />
+                    </div>
+                  )}
 
                   <p className="mt-4 text-[14.5px] leading-[1.6] text-[#D8D8D2]">
                     {activeSpecProject.summary}

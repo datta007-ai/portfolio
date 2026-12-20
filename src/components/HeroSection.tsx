@@ -3,8 +3,9 @@ import { ArrowRight } from 'lucide-react';
 import { portfolioProfile } from '../data/portfolioProfile';
 import { translations, LanguageMode } from '../data/translations';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { HeroDotMatrix } from './HeroDotMatrix';
+import { HeroWaveMatrix } from './hero/HeroWaveMatrix';
 import { RoleFlipbook } from './hero/RoleFlipbook';
+import { PortraitMatrix } from './hero/PortraitMatrix';
 import { VideoBackground } from './VideoBackground';
 import { PortraitReactionRig } from './PortfolioMotionPolish';
 import { SplitCoordinateHeadline, useMagneticDraft } from './motion/BlueprintMotionPrimitives';
@@ -48,6 +49,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [isTouchOnly] = useState<boolean>(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
     return window.matchMedia('(pointer: coarse) and (not (pointer: fine))').matches;
+  });
+  const [portraitMode, setPortraitMode] = useState<'matrix' | 'photo'>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 'photo';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    return !reduced && fine ? 'matrix' : 'photo';
   });
   const [heroInView, setHeroInView] = useState(true);
   const heroInViewRef = useRef<boolean>(true);
@@ -310,16 +317,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }
       />
 
-      {/* Subtle 04 Dot Matrix Reveal + 08 Warped Grid Interactive Texture */}
+      {/* Full-Hero Cursor-Reactive Monochrome Wave Matrix Background */}
       <div className="arch-grid-overlay" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 z-[1] opacity-35" aria-hidden="true">
-        <HeroDotMatrix
-          revealKey={revealKey}
-          stagedDim={false}
-          paused={paused || !heroInView}
-          theme={theme}
-        />
-      </div>
+      <HeroWaveMatrix paused={paused || !heroInView} isDark={theme === 'dark'} />
 
       {/* Vertical soft top/bottom paper glow vignette */}
       <div
@@ -354,6 +354,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             paused={paused || !heroInView}
             className="mt-3 sm:mt-4 w-[285px] sm:w-[365px] lg:w-[390px]"
           />
+
+          {/* Beth Ellen Placement 01 — Architect's Margin Note (hidden on narrow mobile) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden sm:inline-flex items-center gap-2 mt-4 ml-1 text-[rgba(13,13,13,0.72)] select-none"
+            style={{
+              transform: 'rotate(-3deg)',
+              clipPath: introDismissed ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
+              opacity: introDismissed ? 1 : 0,
+              transition: prefersReducedMotion
+                ? 'none'
+                : 'clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.6s ease 0.25s',
+            }}
+          >
+            <svg
+              viewBox="0 0 36 18"
+              className="h-4 w-8 shrink-0 opacity-45"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeLinecap="round"
+            >
+              <path d="M2 15 C 12 4, 24 4, 33 7" />
+              <path d="M28 3 L34 7 L28 11" />
+            </svg>
+            <span className="font-hand text-[14px] lg:text-[15px]">built from scratch.</span>
+          </div>
 
           {/* Tactile Magnetic Drafting CTAs ("Hire me ->", "See my work", "Résumé ↓") */}
           <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
@@ -453,7 +480,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   decoding="async"
                   style={{ transformOrigin: '50% 100%' }}
                   data-portrait-img=""
-                  className="portrait-edge-mask pointer-events-none select-none h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
+                  className={`portrait-edge-mask pointer-events-none select-none h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)] transition-opacity duration-300 ${
+                    portraitMode === 'matrix' && !prefersReducedMotion && !isTouchOnly
+                      ? 'opacity-0'
+                      : 'opacity-100'
+                  }`}
+                />
+                <PortraitMatrix
+                  src="/images/datta-cutout.png"
+                  active={portraitMode === 'matrix' && !prefersReducedMotion && !isTouchOnly}
+                  isDark={theme === 'dark'}
+                  paused={paused || !heroInView}
                 />
               </div>
             </PortraitReactionRig>
@@ -470,6 +507,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           >
             {heroExtT.abilityCardPill}
           </button>
+
+          {/* Compact frosted-glass Matrix / Photo toggle pill opposite My ability card (desktop fine pointer) */}
+          {!isTouchOnly && !prefersReducedMotion && (
+            <div
+              role="group"
+              aria-label="Portrait display mode"
+              onClick={(e) => e.stopPropagation()}
+              className="glass-light absolute right-[4%] bottom-[8%] z-30 hidden sm:inline-flex items-center rounded-full p-0.5 font-mono-tech text-[10px] uppercase tracking-[0.1em]"
+            >
+              {(['matrix', 'photo'] as const).map((m) => {
+                const active = portraitMode === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setPortraitMode(m)}
+                    className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
+                      active
+                        ? 'bg-[#0D0D0D] text-[#F6F7F4]'
+                        : 'text-[#6E6E6A] hover:text-[#0D0D0D]'
+                    }`}
+                  >
+                    {m}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
