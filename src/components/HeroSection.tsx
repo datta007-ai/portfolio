@@ -311,6 +311,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       />
 
       {/* Subtle 04 Dot Matrix Reveal + 08 Warped Grid Interactive Texture */}
+      <div className="arch-grid-overlay" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 z-[1] opacity-35" aria-hidden="true">
         <HeroDotMatrix
           revealKey={revealKey}

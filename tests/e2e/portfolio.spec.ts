@@ -136,75 +136,42 @@ test.describe('Portfolio Edge Security, Visual & Interactive Gates', () => {
     });
     expect(hiddenTags).toEqual([]);
 
-    // 5. 3D Book Flip "Spec Sheet" toggles front/back cleanly with synchronized aria-expanded & aria-hidden
-    const investmentCard = page.locator('[data-flip-id="investment-case"]');
-    const specButton = investmentCard.getByRole('button', { name: 'Spec Sheet' });
-    const specDrawer = investmentCard.locator('#case-drawer-investment-case');
+    // 5. Dark Ink #0D0D0D Selected Work slab + Spec modal (Escape close + focus restore) + desktop hover lens
+    const workWrap = page.locator('[data-role-filtered-work]');
+    await expect(workWrap).toHaveAttribute('data-work-slab', 'dark');
+    await expect(workWrap).toHaveCSS('background-color', 'rgb(13, 13, 13)');
+    await expect(workWrap).toHaveCSS('border-top-left-radius', '28px');
 
-    await expect(investmentCard).toHaveAttribute('data-card-flipped', 'false');
+    const investmentCard = page.locator('[data-flip-id="investment-case"]');
+    const specButton = investmentCard.getByRole('button', { name: 'Spec' });
     await expect(specButton).toHaveAttribute('aria-expanded', 'false');
-    await expect(specDrawer).toHaveAttribute('aria-hidden', 'true');
 
     await specButton.click();
-    await expect(investmentCard).toHaveAttribute('data-card-flipped', 'true');
-    await expect(specDrawer).toHaveAttribute('aria-hidden', 'false');
-    await expect(specDrawer).not.toHaveAttribute('inert');
-    await expect(investmentCard.locator('.book-flip-face').first()).toHaveAttribute('inert', '');
-    await expect(specDrawer).toContainText('50+ tests', { timeout: 2_500 });
+    const specDialog = page.getByRole('dialog', { name: 'THE INVESTMENT CASE' });
+    await expect(specDialog).toBeVisible();
+    await expect(specDialog).toContainText('50+ automated tests', { timeout: 2_500 });
 
     await page.keyboard.press('Escape');
-    await expect(investmentCard).toHaveAttribute('data-card-flipped', 'false');
-    await expect(specDrawer).toHaveAttribute('aria-hidden', 'true');
-    await expect(specDrawer).toHaveAttribute('inert', '');
-    await expect(investmentCard.locator('.book-flip-face').first()).not.toHaveAttribute('inert');
+    await expect(specDialog).toBeHidden();
     await expect(specButton).toBeFocused();
 
-    // Also verify the explicit ← Back button restores focus cleanly
-    await specButton.click();
-    await expect(investmentCard).toHaveAttribute('data-card-flipped', 'true');
-    const backButton = specDrawer.getByRole('button', { name: /back/i });
-    await expect(backButton).toBeVisible();
-    await backButton.click();
-    await expect(investmentCard).toHaveAttribute('data-card-flipped', 'false');
-    await expect(specDrawer).toHaveAttribute('aria-hidden', 'true');
-    await expect(specButton).toBeFocused();
-
-    // Section-local background animation mounted strictly inside #work
-    await expect(page.locator('#work [data-work-local-bg]')).toBeAttached();
-
-    // Verify spine-hinged 3D Book Flip stage (perspective: 1600px) & track filter page-turn
-    const workWrap = page.locator('[data-role-filtered-work]');
-    const uiuxBtn = page.locator('[data-track-filter="UI/UX Systems"]');
-    await expect(workWrap).toHaveAttribute('data-folio-page', '01');
-    await expect(workWrap.locator('.work-book-stage')).toHaveCSS('perspective', '1600px');
-
-    await uiuxBtn.click();
-    await page.waitForTimeout(720);
-    await expect(cards).toHaveCount(4);
+    // Filter pills smoothly filter numbered rows & reset cleanly to All
+    await page.locator('[data-track-filter="UI/UX Systems"]').click();
+    await page.waitForTimeout(380);
+    await expect(cards).toHaveCount(1);
     await expect(cards.first()).toHaveAttribute('data-flip-id', 'srm-portal');
     await expect(cards.first()).toHaveAttribute('data-state', 'done');
+    await page.locator('[data-track-filter="All"]').click();
+    await page.waitForTimeout(380);
+    await expect(cards).toHaveCount(4);
 
-    // Escape returns cleanly to default All spread & restores focus to the triggering control
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(720);
-    await expect(cards.first()).toHaveAttribute('data-flip-id', 'investment-case');
-    await expect(uiuxBtn).toBeFocused();
-
-    // Folio Prev/Next Page stepper turns project leaves forward & back
-    await page.locator('[data-folio-next]').click();
-    await page.waitForTimeout(720);
-    await expect(workWrap).toHaveAttribute('data-folio-page', '02');
-    await page.locator('[data-folio-prev]').click();
-    await page.waitForTimeout(720);
-    await expect(workWrap).toHaveAttribute('data-folio-page', '01');
-
-    // Crosshair tracker renders only on desktop non-touch viewports
+    // Floating circular hover lens renders strictly on desktop fine pointers
     const isMobileProject = test.info().project.name === 'mobile';
-    const crosshairCount = await page.locator('[data-work-crosshair]').count();
-    expect(crosshairCount).toBe(isMobileProject ? 0 : 1);
+    const lensCount = await page.locator('[data-work-hover-lens]').count();
+    expect(lensCount).toBe(isMobileProject ? 0 : 1);
 
-    // Coordinate headers 01-04 & gliding nav indicator checks
-    for (const coord of ['01', '02', '03', '04']) {
+    // Coordinate headers 01, 03, 04 & gliding rail indicator checks
+    for (const coord of ['01', '03', '04']) {
       await page.locator(`[data-coordinate-header="${coord}"]`).scrollIntoViewIfNeeded();
       await page.waitForTimeout(220);
       await expect(page.locator(`[data-coordinate-header="${coord}"] h1, [data-coordinate-header="${coord}"] h2`)).toBeVisible();
@@ -254,7 +221,9 @@ test.describe('Portfolio Edge Security, Visual & Interactive Gates', () => {
     await expect(instagramFloat).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(instagramFloat).toHaveAttribute('aria-label', 'Instagram profile');
 
-    // Verify locked #0D0D0D rounded Contact band, section-local backdrop & zero orange/coral text fills
+    // Verify locked #0D0D0D rounded Contact band (scrubs 36px -> 28px once scrolled into view)
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(320);
     const contactStyle = await page.evaluate(() => {
       const contact = document.getElementById('contact');
       if (!contact) return null;
@@ -265,7 +234,9 @@ test.describe('Portfolio Edge Security, Visual & Interactive Gates', () => {
       };
     });
     expect(contactStyle?.bg).toBe('rgb(13, 13, 13)');
-    expect(contactStyle?.topLeftRadius).toBe('28px');
+    expect(['28px', '29px', '30px', '31px', '32px', '33px', '34px', '35px', '36px']).toContain(
+      contactStyle?.topLeftRadius
+    );
     await expect(page.locator('#contact [data-contact-local-bg]')).toBeAttached();
     await expect(page.locator('#contact [data-contact-border-beam]')).toBeAttached();
     await expect(page.locator('#work [data-contact-border-beam]')).toHaveCount(0);

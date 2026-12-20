@@ -118,6 +118,39 @@ const RULER_STOPS = [
   { id: 'contact', label: '04 / CONTACT' },
 ] as const;
 
+export function ScrollProgressHairline() {
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el || prefersReducedMotion) return;
+
+    const st = ScrollTrigger.create({
+      trigger: document.documentElement,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: true,
+      onUpdate: (self) => {
+        el.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+      },
+    });
+    return () => {
+      st.kill();
+    };
+  }, [prefersReducedMotion]);
+
+  return (
+    <div
+      ref={barRef}
+      aria-hidden="true"
+      data-scroll-progress-hairline=""
+      style={{ transform: 'scaleX(0)' }}
+      className="no-print pointer-events-none fixed left-0 right-0 top-0 z-50 h-[1.5px] origin-left bg-[#0D0D0D] will-change-transform"
+    />
+  );
+}
+
 export function BlueprintRuler() {
   const [activeId, setActiveId] = useState<string>('hero');
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -201,7 +234,7 @@ export function BlueprintRuler() {
     <aside
       className="blueprint-ruler no-print"
       data-blueprint-ruler=""
-      data-over-dark={activeId === 'contact' ? 'true' : 'false'}
+      data-over-dark={activeId === 'contact' || activeId === 'work' ? 'true' : 'false'}
       aria-hidden="true"
     >
       <div className="relative flex flex-col gap-[14px]">

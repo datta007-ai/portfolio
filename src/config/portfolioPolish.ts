@@ -43,6 +43,8 @@ export interface WorkCardMeta {
   slug: string;
   /** Set true once public/projects/<slug>.webp exists (avoids 404 console errors) */
   hasCover?: boolean;
+  /** Set true once public/previews/<id>.webp exists for the 250px hover lens */
+  hasLensPreview?: boolean;
   /** Up to 3 tech chips strictly derived from text already in the site's project descriptions */
   chips: readonly string[];
   /** Result line strictly using facts already present on the site (omit if none) */
@@ -56,6 +58,7 @@ export const WORK_CARD_META: Record<string, WorkCardMeta> = {
   'investment-case': {
     slug: 'the-investment-case',
     hasCover: false, // TODO(datta): add public/projects/the-investment-case.webp and set true
+    hasLensPreview: false, // TODO(datta): add public/previews/investment-case.webp and set true
     chips: ['FastAPI', 'React/TS', 'SEC EDGAR XBRL'],
     resultEn: '50+ automated tests · $0.00 balance check',
     resultJa: '50件以上の自動テスト · $0.00貸借一致', // TODO review JA
@@ -63,6 +66,7 @@ export const WORK_CARD_META: Record<string, WorkCardMeta> = {
   'krishna-corridor': {
     slug: 'krishna-corridor',
     hasCover: false, // TODO(datta): add public/projects/krishna-corridor.webp and set true
+    hasLensPreview: false, // TODO(datta): add public/previews/krishna-corridor.webp and set true
     chips: ['React/TS', '3D Graph UI', 'DAA Engines'],
     resultEn: '7 graph search engines across 18 hubs · -34% search states',
     resultJa: '18拠点で7つのグラフ探索エンジン · 探索状態-34%', // TODO review JA
@@ -70,11 +74,13 @@ export const WORK_CARD_META: Record<string, WorkCardMeta> = {
   'hack-ranker': {
     slug: 'hackranker',
     hasCover: false, // TODO(datta): add public/projects/hackranker.webp and set true
+    hasLensPreview: false, // TODO(datta): add public/previews/hackranker.webp and set true
     chips: ['Python', 'SQL', 'PostgreSQL'],
   },
   'srm-portal': {
     slug: 'srm-portal-redesign',
     hasCover: false, // TODO(datta): add public/projects/srm-portal-redesign.webp and set true
+    hasLensPreview: false, // TODO(datta): add public/previews/srm-portal.webp and set true
     chips: ['Figma', 'Design Systems', 'Prototyping'],
     // Note: live URL already equals https://www.figma.com/@ayyagari_f2977c; omit duplicate figmaUrl
   },

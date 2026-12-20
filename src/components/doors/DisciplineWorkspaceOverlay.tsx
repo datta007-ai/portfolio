@@ -29,6 +29,7 @@ import {
 } from '../../lib/security';
 import { GraphicClotheslineGallery } from './GraphicClotheslineGallery';
 import { DisciplineBackgroundVideo } from './DisciplineBackgroundVideo';
+import { DisciplineInteractiveCanvas } from './DisciplineInteractiveCanvas';
 import { LiquidScrollTopButton } from '../controls/LiquidScrollTopButton';
 
 const MotionPrinciplesLab = lazy(() =>
@@ -258,6 +259,7 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
       className="theme-surface relative z-10 min-h-[100dvh] w-full bg-transparent text-[var(--ink)] pt-24 pb-28 px-5 sm:px-10 focus:outline-none"
     >
       <DisciplineBackgroundVideo doorId={door.id} theme={theme} />
+      <DisciplineInteractiveCanvas doorId={door.id} isDark={theme === 'dark'} />
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Top-Left "← Back to the doors" Pill matching inside-door layout cleanly */}
         <div className="mb-6 flex items-center justify-between gap-4">

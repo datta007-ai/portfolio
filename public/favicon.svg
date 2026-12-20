@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#1A1818" />
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" />
-  <path d="M13 20H21.5C27.85 20 32 24.4 32 32C32 39.6 27.85 44 21.5 44H13V20Z" stroke="#F8F7F4" stroke-width="4.5" stroke-linejoin="round" />
-  <path d="M35 44L43 20L51 44" stroke="#F8F7F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M38 36.5H48" stroke="#F8F7F4" stroke-width="4" stroke-linecap="round" />
-  <circle cx="51" cy="14" r="4.5" fill="#E63946" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="DA">
+  <rect x="0" y="0" width="64" height="64" rx="14" ry="14" fill="#0D0D0D"/>
+  <text
+    x="50%"
+    y="54%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    font-family="Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+    font-size="28"
+    font-weight="700"
+    letter-spacing="-1.2"
+    fill="#F6F7F4"
+  >DA</text>
 </svg>

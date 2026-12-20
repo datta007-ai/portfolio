@@ -9,6 +9,7 @@ import { useAnyExternalScrollLock } from './lib/scrollLock';
 import { IntroGate } from './components/intro/IntroGate';
 import { Navbar } from './components/Navbar';
 import { ScrollNameBackdrop } from './components/ScrollNameBackdrop';
+import { BlueprintFieldCanvas } from './components/BlueprintFieldCanvas';
 import { LiquidScrollTopButton } from './components/controls/LiquidScrollTopButton';
 import type { DoorNavigationCommand, ScrollTargetId } from './components/doors/DoorsShowcaseSection';
 
@@ -24,6 +25,9 @@ const PullCordSwitch = lazy(() =>
 );
 const BlueprintRuler = lazy(() =>
   import('./components/PortfolioMotionPolish').then((m) => ({ default: m.BlueprintRuler }))
+);
+const ScrollProgressHairline = lazy(() =>
+  import('./components/PortfolioMotionPolish').then((m) => ({ default: m.ScrollProgressHairline }))
 );
 
 const EditorialSections = lazy(() =>
@@ -457,12 +461,42 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [introOpen, activeCaseStudy, doorWorkspaceOpen, anyModalOrTransitionLock, handleOpenWindow]);
 
+  const isUnknownRoute =
+    typeof window !== 'undefined' &&
+    window.location.pathname !== '/' &&
+    window.location.pathname !== '/index.html';
+
+  if (isUnknownRoute) {
+    return (
+      <main className="flex min-h-[100dvh] w-full flex-col items-center justify-center bg-[#F6F7F4] px-6 text-center text-[#0D0D0D]">
+        <p className="font-mono-tech text-[12px] font-medium uppercase tracking-[0.2em] text-[#6E6E6A]">
+          404 // OFF THE GRID
+        </p>
+        <h1 className="mt-3 font-display text-[clamp(2.2rem,5vw,3.8rem)] font-bold tracking-[-0.035em] leading-[1.02]">
+          Page not found.
+        </h1>
+        <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-[#6E6E6A]">
+          The route you opened doesn&apos;t exist on this studio canvas.
+        </p>
+        <a
+          href="/"
+          className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#0D0D0D] px-6 py-3 font-mono-tech text-[12px] font-medium text-[#F6F7F4] transition hover:opacity-90"
+        >
+          Return to 01 / HERO →
+        </a>
+      </main>
+    );
+  }
+
   return (
     <div
       className={`studio-canvas relative min-h-screen w-full overflow-x-clip bg-[var(--bg)] text-[var(--ink)] selection:bg-[var(--ink)] selection:text-[#FFFFFF] ${
         lang === 'ja' ? 'font-jp' : ''
       }`}
     >
+      <Suspense fallback={null}>
+        <ScrollProgressHairline />
+      </Suspense>
       <IntroGate
         isOpen={introOpen}
         lang={lang}
@@ -470,7 +504,11 @@ export function App() {
         onDismiss={handleDismissIntro}
       />
 
-      {/* Low-Opacity Dual-Track Scrolling Name & Role Background */}
+      {/* Low-Opacity Dual-Track Scrolling Name & Role Background + Cursor-Reactive Blueprint Field */}
+      <BlueprintFieldCanvas
+        paused={doorWorkspaceOpen || !introDismissed || anyModalOrTransitionLock}
+        isDark={theme === 'dark'}
+      />
       <ScrollNameBackdrop paused={doorWorkspaceOpen || !introDismissed} />
 
       {/* Hanging Wooden Pull-Cord Switch & Scroll-Linked Blueprint Ruler (Hide cleanly inside doors & modals) */}

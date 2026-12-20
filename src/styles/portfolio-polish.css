@@ -155,6 +155,35 @@ html[data-theme="dark"] {
   padding-inline: clamp(20px, 4vw, 64px);
 }
 
+/* Pure CSS Fading 6-Column Architectural Grid Overlay (Zero JS) */
+.arch-grid-overlay {
+  position: absolute;
+  inset: 90px 96px 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: linear-gradient(90deg, rgba(13, 13, 13, 0.08) 1px, transparent 1px);
+  background-size: 16.6667% 100%;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+}
+
+.arch-grid-overlay--dark {
+  background-image: linear-gradient(90deg, rgba(246, 247, 244, 0.1) 1px, transparent 1px);
+}
+
+@media (max-width: 767px) {
+  .arch-grid-overlay {
+    inset: 72px 20px 0;
+  }
+}
+
+/* Editorial Italic Serif Accent Pairing */
+.font-editorial-serif {
+  font-family: 'Instrument Serif', Georgia, Cambria, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
 /* Soft horizontal fade along the portrait's hard left/right vertical edges */
 .portrait-edge-mask {
   mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
@@ -197,11 +226,18 @@ textarea:focus-visible {
 @media (max-width: 1599px) {
   .blueprint-ruler {
     pointer-events: auto;
-    right: 12px;
+    right: 10px;
+    padding: 10px 7px;
+  }
+  .blueprint-ruler__item {
+    position: relative;
   }
   .blueprint-ruler__label {
+    position: absolute;
+    right: 20px;
+    top: 50%;
     opacity: 0;
-    transform: translateX(6px);
+    transform: translateY(-50%) translateX(6px);
     transition: opacity 180ms ease, transform 180ms ease;
     pointer-events: none;
     background: var(--surface-card, #ffffff);
@@ -219,7 +255,7 @@ textarea:focus-visible {
   .blueprint-ruler:hover .blueprint-ruler__label,
   .blueprint-ruler__item:hover .blueprint-ruler__label {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(-50%) translateX(0);
   }
   .blueprint-ruler__tick {
     width: 8px;
@@ -361,6 +397,55 @@ textarea:focus-visible {
 
 .contact-mono-beam[data-active="false"] {
   animation-play-state: paused;
+}
+
+/* Restrained Architectural Frosted Studio Glassmorphism */
+.glass-light {
+  background: rgba(246, 247, 244, 0.68);
+  backdrop-filter: blur(14px) saturate(110%);
+  -webkit-backdrop-filter: blur(14px) saturate(110%);
+  border: 1px solid rgba(13, 13, 13, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 10px 30px -12px rgba(13, 13, 13, 0.08);
+}
+
+.glass-dark {
+  background: rgba(18, 18, 18, 0.62);
+  backdrop-filter: blur(16px) saturate(110%);
+  -webkit-backdrop-filter: blur(16px) saturate(110%);
+  border: 1px solid rgba(244, 244, 242, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-light {
+    background: #F6F7F4;
+  }
+  .glass-dark {
+    background: #121212;
+  }
+}
+
+.glass-rim-sheen {
+  position: relative;
+}
+
+.glass-rim-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.085),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.glass-rim-sheen:hover::before {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

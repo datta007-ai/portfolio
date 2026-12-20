@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { ReachOutBlueprintForm } from '../contact/ReachOutBlueprintForm';
 import { RoleFilteredWorkGrid, WorkTrack } from '../RecruiterConversion';
-import { SplitCoordinateHeadline } from '../motion/BlueprintMotionPrimitives';
 import { DOOR_TO_WORK_FILTER, RESUME_URL } from '../../config/portfolioPolish';
 import {
   DisciplineDoorId,
@@ -81,7 +80,6 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
 
   const [expandedTimelineIds, setExpandedTimelineIds] = useState<string[]>(['srm-ap']);
   const [activeTimelineIdx, setActiveTimelineIdx] = useState<number>(0);
-  const [workInView, setWorkInView] = useState<boolean>(false);
   const [storyInView, setStoryInView] = useState<boolean>(false);
   const [footerInView, setFooterInView] = useState<boolean>(false);
   const [contactFlipped, setContactFlipped] = useState<boolean>(false);
@@ -118,7 +116,6 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   const footerT = translations[lang].footerSection;
   const footerBandT = translations[lang].footerBand;
   const headerExtT = translations[lang].headerExt;
-  const convT = translations[lang].conversionPack;
 
   useEffect(() => {
     setRuntimeEmail(getContactEmail());
@@ -176,9 +173,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.target === workSectionRef.current) {
-            setWorkInView(entry.isIntersecting);
-          } else if (entry.target === storyContainerRef.current) {
+          if (entry.target === storyContainerRef.current) {
             setStoryInView(entry.isIntersecting);
           } else if (entry.target === footerContainerRef.current) {
             setFooterInView(entry.isIntersecting);
@@ -187,11 +182,45 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
       },
       { threshold: 0.01 }
     );
-    if (workSectionRef.current) obs.observe(workSectionRef.current);
     if (storyContainerRef.current) obs.observe(storyContainerRef.current);
     if (footerContainerRef.current) obs.observe(footerContainerRef.current);
     return () => obs.disconnect();
   }, []);
+
+  // Scroll-scrubbed #0D0D0D Contact curtain (scale 0.975 / radius 36px -> scale 1 / radius 28px)
+  useEffect(() => {
+    const el = footerContainerRef.current;
+    if (!el || prefersReducedMotion || isDoorStudioOpen) return;
+
+    let revertFn: (() => void) | null = null;
+    void import('gsap/ScrollTrigger').then(({ ScrollTrigger: ST }) => {
+      gsap.registerPlugin(ST);
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          el,
+          { scale: 0.975, borderTopLeftRadius: 36, borderTopRightRadius: 36 },
+          {
+            scale: 1,
+            borderTopLeftRadius: 28,
+            borderTopRightRadius: 28,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 95%',
+              end: 'top 42%',
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      });
+      revertFn = () => ctx.revert();
+    });
+
+    return () => {
+      revertFn?.();
+    };
+  }, [prefersReducedMotion, isDoorStudioOpen]);
 
   // GSAP 3D Book Flip for the #0D0D0D Contact card (with zero dead height when settled)
   useEffect(() => {
@@ -252,6 +281,49 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
 
   return (
     <div className="studio-canvas relative z-10 text-[var(--ink)]">
+      {/* ================= SLIM HAIRLINE PROOF STRIP (Between Hero & Doors) ================= */}
+      <section
+        aria-label={isJa ? '実績概要' : 'Proof highlights'}
+        className={`relative z-20 border-y border-[#E5E5E0] bg-[#F6F7F4] ${
+          isDoorStudioOpen ? 'hidden' : ''
+        }`}
+      >
+        <div className="polish-container grid grid-cols-1 divide-y divide-[#E5E5E0] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="flex items-baseline gap-3 py-4 sm:pr-6">
+            <span className="font-display text-[22px] font-bold tracking-[-0.03em] text-[#0D0D0D] tabular-nums">
+              04
+            </span>
+            <span className="font-mono-tech text-[12px] uppercase tracking-[0.08em] text-[#6E6E6A]">
+              {isJa ? '公開システム' : 'Shipped Systems'}
+            </span>
+          </div>
+
+          <div className="flex items-baseline gap-3 py-4 sm:px-6">
+            <span className="font-display text-[20px] font-bold tracking-[-0.03em] text-[#0D0D0D] whitespace-nowrap">
+              SRM AP × IITJ
+            </span>
+            <span className="font-mono-tech text-[12px] uppercase tracking-[0.08em] text-[#6E6E6A]">
+              {isJa ? 'CS & 経営データ専攻' : 'CS & Management Track'}
+            </span>
+          </div>
+
+          <div className="flex items-baseline gap-3 py-4 sm:pl-6">
+            <span className="font-display text-[22px] font-bold tracking-[-0.03em] text-[#0D0D0D] tabular-nums">
+              01
+            </span>
+            <a
+              href="https://haridatta.substack.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono-tech text-[12px] uppercase tracking-[0.08em] text-[#6E6E6A] transition hover:text-[#0D0D0D]"
+            >
+              <span>{isJa ? 'Substack 公開エッセイ' : 'Published Essay on Substack'}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ================= FOUR ARCHED DOORS INTERACTIVE STAGE ================= */}
       <DoorsShowcaseSection
         lang={lang}
@@ -267,49 +339,15 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
         onViewProjectsForDoor={handleViewProjectsForDoor}
       />
 
-      {/* ================= ROLE-FILTERED SELECTED WORK MATRIX (GSAP Flip + 3D Book Flip) ================= */}
+      {/* ================= 02 / WORK — DARK INK EDITORIAL LIST + CIRCULAR HOVER LENS ================= */}
       <section
         id="work"
         ref={workSectionRef}
-        className={`relative z-10 overflow-hidden border-t border-[var(--border)] bg-[var(--bp-bg)] py-16 sm:py-20 ${
+        className={`relative z-10 bg-[var(--bg)] py-16 sm:py-20 ${
           isDoorStudioOpen ? 'hidden' : ''
         }`}
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, var(--bp-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--bp-grid) 1px, transparent 1px)',
-          backgroundSize: '36px 36px',
-        }}
       >
-        {/* Section-Local Background Animation strictly inside 02 / WORK (paused off-screen) */}
-        <div
-          aria-hidden="true"
-          data-work-local-bg=""
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
-          <div
-            className="section-drift-sweep absolute -inset-y-12 left-0 w-[60%]"
-            style={{
-              animationPlayState:
-                !workInView || isDoorStudioOpen || prefersReducedMotion ? 'paused' : 'running',
-            }}
-          />
-        </div>
-
         <div className="polish-container relative z-10">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--bp-line)] pb-5">
-            <SplitCoordinateHeadline
-              coordinate="02"
-              eyebrow={convT.workEyebrow}
-              lines={[convT.workHeading]}
-              as="h2"
-              eyebrowClassName="text-[var(--bp-muted)]"
-              headingClassName="mt-1.5 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.03em] text-[var(--bp-ink)]"
-            />
-            <p className="max-w-md text-[16px] leading-[1.55] text-[var(--bp-muted)]">
-              {convT.workSubheading}
-            </p>
-          </div>
-
           <RoleFilteredWorkGrid lang={lang} forcedFilter={forcedWorkFilter} />
         </div>
       </section>
@@ -385,14 +423,23 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                   </svg>
 
                   <div className="relative z-10">
-                    <SplitCoordinateHeadline
-                      coordinate="03"
-                      eyebrow={storyT.eyebrow}
-                      lines={[storyT.heading]}
-                      as="h2"
-                      eyebrowClassName="tracking-[0.16em] text-[var(--mute)]"
-                      headingClassName="mt-2 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.03em] text-[var(--ink)]"
-                    />
+                    <div data-coordinate-header="03">
+                      <p className="inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--mute)]">
+                        <span aria-hidden="true" className="inline-block h-[2px] w-3 bg-[var(--ink)]" />
+                        <span className="text-[var(--ink)]">03 //</span>
+                        <span>{storyT.eyebrow}</span>
+                      </p>
+                      <h2 className="mt-2 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.03em] text-[var(--ink)]">
+                        {isJa ? (
+                          storyT.heading
+                        ) : (
+                          <>
+                            Let&apos;s go back in{' '}
+                            <span className="font-editorial-serif text-[1.12em]">time.</span>
+                          </>
+                        )}
+                      </h2>
+                    </div>
 
                     {/* Massive 4-Digit Vertical Odometer Reel Year */}
                     <div className="mt-4 flex items-center gap-0.5 font-display text-[72px] sm:text-[96px] font-bold tracking-[-0.04em] text-[var(--ink)] leading-none">
@@ -602,7 +649,8 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
           isDoorStudioOpen ? 'hidden' : ''
         }`}
       >
-        {/* Section-Local Dark Architectural Backdrop strictly inside 04 / CONTACT (paused off-screen) */}
+        {/* Section-Local Dark Architectural Backdrop + Inverted 6-Col Grid strictly inside 04 / CONTACT */}
+        <div className="arch-grid-overlay arch-grid-overlay--dark" aria-hidden="true" />
         <div
           aria-hidden="true"
           data-contact-local-bg=""
@@ -650,16 +698,28 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                       <span>{isJa ? footerBandT.badge : 'AVAILABLE FOR NEW WORK'}</span>
                     </div>
 
-                    <SplitCoordinateHeadline
-                      coordinate="04"
-                      eyebrow={headerExtT.navContact}
-                      lines={[footerBandT.headlinePrimary, footerBandT.headlineSecondary]}
-                      as="h2"
-                      className="mt-5"
-                      eyebrowClassName="tracking-[0.18em] text-[#9A9A95]"
-                      headingClassName="mt-2 font-display text-[clamp(2.1rem,4vw,3.6rem)] font-black tracking-[-0.035em] leading-[1.0]"
-                      lineClassNames={['text-[#F4F4F2]', 'text-[#787874]']}
-                    />
+                    <div className="mt-5" data-coordinate-header="04">
+                      <p className="inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A9A95]">
+                        <span aria-hidden="true" className="inline-block h-[2px] w-3 bg-[#F4F4F2]" />
+                        <span className="text-[#F4F4F2]">04 //</span>
+                        <span>{headerExtT.navContact}</span>
+                      </p>
+                      <h2 className="mt-2 font-display text-[clamp(2.1rem,4vw,3.6rem)] font-black tracking-[-0.035em] leading-[1.0]">
+                        <span className="block text-[#F4F4F2]">
+                          {isJa ? (
+                            footerBandT.headlinePrimary
+                          ) : (
+                            <>
+                              Need something{' '}
+                              <span className="font-editorial-serif text-[1.08em] font-normal">
+                                built?
+                              </span>
+                            </>
+                          )}
+                        </span>
+                        <span className="block text-[#787874]">{footerBandT.headlineSecondary}</span>
+                      </h2>
+                    </div>
 
                     <p className="mt-4 max-w-xl text-[16px] leading-[1.55] text-[#9A9A95]">
                       {footerBandT.subcopy}
