@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { HeroWaveMatrix } from './hero/HeroWaveMatrix';
 import { RoleFlipbook } from './hero/RoleFlipbook';
 import { PortraitMatrix } from './hero/PortraitMatrix';
+import { HeroDotCursor } from './hero/HeroDotCursor';
 import { VideoBackground } from './VideoBackground';
 import { PortraitReactionRig } from './PortfolioMotionPolish';
 import { SplitCoordinateHeadline, useMagneticDraft } from './motion/BlueprintMotionPrimitives';
@@ -57,6 +58,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return !reduced && fine ? 'matrix' : 'photo';
   });
   const [heroInView, setHeroInView] = useState(true);
+  const heroTagWords = ['datta', 'systems', 'interfaces'] as const;
+  const [heroTagIdx, setHeroTagIdx] = useState(0);
   const heroInViewRef = useRef<boolean>(true);
   const hoveredRef = useRef<boolean>(false);
   const nodOffsetRef = useRef<number>(0);
@@ -64,6 +67,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const nodTimerRef = useRef<number>(0);
   const pausedRef = useRef<boolean>(paused);
   pausedRef.current = paused;
+
+  // Subtle typewriter tag cycle ({{ datta | }} -> {{ systems | }} -> {{ interfaces | }})
+  useEffect(() => {
+    if (prefersReducedMotion || paused || !heroInView) return;
+    const id = window.setInterval(() => {
+      setHeroTagIdx((prev) => (prev + 1) % 3);
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, [prefersReducedMotion, paused, heroInView]);
 
   // Cursor-reactive layered 3D head/shoulder tracking disabled cleanly on touch & reduced motion
   const motionDisabled = prefersReducedMotion || isTouchOnly;
@@ -299,8 +311,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <section
         id="home"
         ref={heroRef}
-        className="hero-ref-surface relative z-20 min-h-[100dvh] lg:h-[100dvh] w-full overflow-clip rounded-b-[2rem] text-[var(--ink)]"
+        className="hero-ref-surface hero-dot-cursor-zone relative z-20 min-h-[100dvh] lg:h-[100dvh] w-full overflow-clip rounded-b-[2rem] text-[var(--ink)]"
       >
+      <HeroDotCursor targetRef={heroRef} />
       {/* Ambient Full-Bleed Looping Video Background (scoped inside relative Hero behind UI) */}
       <VideoBackground
         mode="hero"
@@ -325,6 +338,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="polish-container relative flex min-h-[100dvh] lg:h-full flex-col justify-between lg:justify-center pt-24 pb-[3.5rem]">
         {/* Left Column */}
         <div ref={headlineRef} className="relative z-20 max-w-[40rem] pt-2 lg:pt-0">
+          <div
+            data-hero-template-tag=""
+            className="font-typewriter-mono mb-3 inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] tracking-[0.04em] text-[#6E6E6A] select-none"
+          >
+            <span>{'{{'}</span>
+            <span className="text-[#0D0D0D]">{prefersReducedMotion ? 'datta' : heroTagWords[heroTagIdx]}</span>
+            <span
+              aria-hidden="true"
+              className="hero-caret-blink inline-block h-[13px] w-[1.5px] bg-[#0D0D0D]"
+            />
+            <span>{'}}'}</span>
+          </div>
           <SplitCoordinateHeadline
             coordinate="01"
             eyebrow=""

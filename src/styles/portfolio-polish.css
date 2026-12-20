@@ -196,6 +196,42 @@ html[data-theme="dark"] {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Typewriter Template Mono Accent (Space Mono — Hero eyebrow only) */
+.font-typewriter-mono {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes heroCaretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero-caret-blink {
+  animation: heroCaretBlink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-caret-blink {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Scoped solid dot cursor zone — strictly inside 01 / HERO on fine pointers */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-dot-cursor-zone,
+  .hero-dot-cursor-zone * {
+    cursor: none !important;
+  }
+}
+
 /* Soft horizontal fade along the portrait's hard left/right vertical edges */
 .portrait-edge-mask {
   mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
