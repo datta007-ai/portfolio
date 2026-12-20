@@ -9,6 +9,7 @@ import { LanguageMode, translations } from '../../data/translations';
 import { useScrollLock } from '../../lib/scrollLock';
 import { ArchedDoor } from './ArchedDoor';
 import { DisciplineWorkspaceOverlay } from './DisciplineWorkspaceOverlay';
+import { KineticQuoteBackdrop } from './KineticQuoteBackdrop';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -354,6 +355,9 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
           backgroundPosition: '0 0, 14px 14px',
         }}
       />
+
+      {/* Rotated Kinetic Beth Ellen Quote Marquee Behind the 4 Doors */}
+      <KineticQuoteBackdrop containerRef={sectionRef} hidden={phase === 'swing_zoom'} />
 
       <div className="polish-container relative z-10">
         {/* Centered Header */}

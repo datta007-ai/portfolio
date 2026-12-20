@@ -77,8 +77,6 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   const storyContainerRef = useRef<HTMLDivElement | null>(null);
   const footerContainerRef = useRef<HTMLElement | null>(null);
   const wordmarkRef = useRef<HTMLDivElement | null>(null);
-  const quoteRef = useRef<HTMLElement | null>(null);
-  const [quoteInView, setQuoteInView] = useState(false);
   const contactFlipInnerRef = useRef<HTMLDivElement | null>(null);
   const contactTriggerRef = useRef<HTMLButtonElement | null>(null);
   const contactBackBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -95,25 +93,6 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
     seq: number;
   } | null>(null);
   const forcedFilterSeqRef = useRef<number>(0);
-
-  useEffect(() => {
-    const el = quoteRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setQuoteInView(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setQuoteInView(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   const handleViewProjectsForDoor = (doorId: DisciplineDoorId) => {
     const track = DOOR_TO_WORK_FILTER[doorId] ?? 'All';
@@ -354,39 +333,6 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
         onSelectCaseStudy={onSelectCaseStudy}
         onViewProjectsForDoor={handleViewProjectsForDoor}
       />
-
-      {/* ================= RESTRAINED HANDWRITTEN QUOTE MOMENT (Beth Ellen #1) ================= */}
-      {!isDoorStudioOpen && (
-        <section
-          ref={quoteRef}
-          aria-label="Design note"
-          className="relative z-10 bg-[#F6F7F4] py-16 sm:py-24"
-        >
-          <div className="polish-container flex justify-center">
-            <figure
-              className="max-w-3xl text-center"
-              style={{
-                clipPath:
-                  prefersReducedMotion || quoteInView
-                    ? 'inset(0 0% 0 0)'
-                    : 'inset(0 100% 0 0)',
-                opacity: prefersReducedMotion || quoteInView ? 1 : 0,
-                transition: prefersReducedMotion
-                  ? 'opacity 0.12s ease'
-                  : 'clip-path 0.75s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease',
-              }}
-            >
-              <blockquote className="font-hand text-[20px] sm:text-[26px] lg:text-[32px] leading-[1.6] text-[rgba(13,13,13,0.86)]">
-                <span className="block">Complexity is easy.</span>
-                <span className="block">Making it feel obvious is the craft.</span>
-              </blockquote>
-              <figcaption className="font-hand mt-3 text-right text-[15px] sm:text-[18px] text-[rgba(13,13,13,0.62)]">
-                — datta.
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-      )}
 
       {/* ================= 02 / WORK — DARK INK EDITORIAL LIST + CIRCULAR HOVER LENS ================= */}
       <section
