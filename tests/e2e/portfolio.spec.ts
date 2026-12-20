@@ -400,4 +400,32 @@ test.describe('Portfolio Edge Security, Visual & Interactive Gates', () => {
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
   });
+
+  test('serves /llms.txt and toggles Blueprint Inspector cleanly via Shift+D', async ({
+    page,
+    request,
+  }) => {
+    const llmsRes = await request.get('/llms.txt');
+    expect(llmsRes.status()).toBe(200);
+    expect(llmsRes.headers()['content-type'] || '').toContain('text/plain');
+    const llmsBody = await llmsRes.text();
+    expect(llmsBody).toContain('Datta Ayyagari');
+    expect(llmsBody).toContain('THE INVESTMENT CASE');
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const inspector = page.locator('[data-blueprint-inspector]');
+    await expect(inspector).toHaveCount(0);
+
+    await page.keyboard.press('Shift+D');
+    await expect(inspector).toBeVisible();
+    await expect(inspector).toContainText('FPS');
+
+    await page.keyboard.press('Escape');
+    await expect(inspector).toHaveCount(0);
+
+    await page.keyboard.press('Shift+D');
+    await expect(inspector).toBeVisible();
+    await page.keyboard.press('Shift+D');
+    await expect(inspector).toHaveCount(0);
+  });
 });

@@ -438,7 +438,7 @@ const enTranslations = {
       ctaHire: 'Hire me',
       ctaWork: 'See my work',
       ctaResume: 'Résumé ↓',
-      abilityCardPill: 'My ability card',
+      abilityCardPill: 'My identity card',
       barLeft: 'AVAILABLE FOR WORK',
       barCenter: 'AI · DATA · UI/UX — INDIA',
       barRight: 'SCROLL TO EXPLORE ↓',

@@ -8,6 +8,7 @@ import { getAllowlistedLink } from '../data/links';
 import { copyTextSafely, getContactEmail } from '../lib/security';
 import { LanguageMode, translations } from '../data/translations';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { useTelemetry } from '../hooks/useTelemetry';
 import { WORK_CARD_META } from '../config/portfolioPolish';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -232,6 +233,7 @@ export function RoleFilteredWorkGrid({
   forcedFilter?: { track: WorkTrack; seq: number } | null;
 }) {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const telemetry = useTelemetry();
   const [isFinePointer, setIsFinePointer] = useState<boolean>(false);
 
   useEffect(() => {
@@ -666,6 +668,25 @@ export function RoleFilteredWorkGrid({
                       <h3 id="spec-modal-title" className="mt-1 font-display text-2xl font-bold text-[#F4F4F2]">
                         {activeSpecProject.title}
                       </h3>
+                      {telemetry?.deployments?.[activeSpecProject.id] && (
+                        <span
+                          data-spec-telemetry=""
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#262626] bg-[#141413] px-2.5 py-0.5 font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#EAEAE6] tabular-nums"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              telemetry.deployments[activeSpecProject.id].status === 'online'
+                                ? 'bg-[#F4F4F2]'
+                                : 'bg-[#6E6E6A]'
+                            }`}
+                          />
+                          <span>
+                            {telemetry.deployments[activeSpecProject.id].status.toUpperCase()} ·{' '}
+                            {telemetry.deployments[activeSpecProject.id].latencyMs}ms
+                          </span>
+                        </span>
+                      )}
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <button

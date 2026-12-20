@@ -321,16 +321,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="arch-grid-overlay" aria-hidden="true" />
       <HeroWaveMatrix paused={paused || !heroInView} isDark={theme === 'dark'} />
 
-      {/* Vertical soft top/bottom paper glow vignette */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-[2] transition-opacity duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          theme === 'dark'
-            ? 'opacity-0'
-            : 'bg-gradient-to-b from-[#F0ECE8]/35 via-transparent to-[#F0ECE8]/35 opacity-100'
-        }`}
-      />
-
       {/* Main Content Container (unified 1420px container alignment) */}
       <div className="polish-container relative flex min-h-[100dvh] lg:h-full flex-col justify-between lg:justify-center pt-24 pb-[3.5rem]">
         {/* Left Column */}
@@ -438,18 +428,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           onClick={triggerNodReaction}
           className="relative lg:absolute lg:right-[max(24px,calc((100%-88rem)/2+3.5rem))] lg:bottom-[3.5rem] z-10 mx-auto mt-6 lg:mt-0 h-[360px] sm:h-[450px] lg:h-[min(78vh,695px)] w-[285px] sm:w-[365px] lg:w-[min(42vw,540px)] flex items-end justify-center cursor-pointer"
         >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute bottom-2 inset-x-[12%] h-[62%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.16)_0%,transparent_72%)]"
-          />
-          <span
-            aria-hidden="true"
-            style={{ color: 'var(--hero-watermark)' }}
-            className="pointer-events-none select-none absolute bottom-[22%] left-1/2 -translate-x-1/2 font-display text-[92px] sm:text-[138px] font-black tracking-[-0.06em] leading-none"
-          >
-            DATTA
-          </span>
-
           <div
             ref={portraitRevealRef}
             style={{ perspective: '900px' }}
@@ -508,13 +486,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {heroExtT.abilityCardPill}
           </button>
 
-          {/* Compact frosted-glass Matrix / Photo toggle pill opposite My ability card (desktop fine pointer) */}
+          {/* Compact high-contrast frosted Chalk Matrix / Photo toggle pill opposite My identity card (desktop fine pointer) */}
           {!isTouchOnly && !prefersReducedMotion && (
             <div
               role="group"
               aria-label="Portrait display mode"
               onClick={(e) => e.stopPropagation()}
-              className="glass-light absolute right-[4%] bottom-[8%] z-30 hidden sm:inline-flex items-center rounded-full p-0.5 font-mono-tech text-[10px] uppercase tracking-[0.1em]"
+              style={{
+                background: 'rgba(246, 247, 244, 0.90)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                border: '1px solid rgba(13, 13, 13, 0.14)',
+              }}
+              className="absolute right-[4%] bottom-[8%] z-30 hidden sm:inline-flex items-center rounded-full p-0.5 font-mono-tech text-[10px] uppercase tracking-[0.1em] shadow-[0_10px_24px_-12px_rgba(13,13,13,0.28)]"
             >
               {(['matrix', 'photo'] as const).map((m) => {
                 const active = portraitMode === m;
@@ -524,10 +508,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setPortraitMode(m)}
-                    className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
+                    className={`rounded-full px-2.5 py-1 font-medium transition cursor-pointer ${
                       active
                         ? 'bg-[#0D0D0D] text-[#F6F7F4]'
-                        : 'text-[#6E6E6A] hover:text-[#0D0D0D]'
+                        : 'text-[#0D0D0D] hover:bg-black/[0.06]'
                     }`}
                   >
                     {m}

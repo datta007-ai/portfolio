@@ -1,0 +1,42 @@
+# Datta Ayyagari
+
+> UI/UX Designer, Data Analyst, and AI Product Builder studying B.Tech in Computer Science & Engineering (AI & ML) at SRM University AP and BS in Applied AI & Data Science at IIT Jodhpur.
+
+- **Portfolio:** https://datta-ayyagari.vercel.app/
+- **Focus Areas:** AI & Full-Stack, Data & Quant, UI/UX Systems
+- **Location:** Vijayawada, India (IST)
+- **Availability:** Open to product engineering, data/quant, and UI/UX roles and collaborations
+
+## Selected Projects
+
+### THE INVESTMENT CASE
+- **URL:** https://dcf-valuation-woad.vercel.app/
+- **Track:** Data & Quant
+- **Stack:** FastAPI, React, TypeScript, SEC EDGAR XBRL
+- **Summary:** Institutional-grade 3-statement financial modeling and DCF valuation engine powered by live SEC EDGAR filings with automated balance-sheet verification and 50+ automated tests.
+
+### Krishna Corridor // DAA Routing Lab
+- **URL:** https://daa-fawn-eight.vercel.app/
+- **Track:** AI & Full-Stack
+- **Stack:** React, TypeScript, 3D Graph UI, DAA Engines
+- **Summary:** Real-time algorithmic dispatch and emergency routing lab across 18 hubs in the Amaravati-Vijayawada corridor featuring 7 graph search engines and bottleneck analysis.
+
+### SRM Portal Redesign (Figma)
+- **URL:** https://www.figma.com/@ayyagari_f2977c
+- **Track:** UI/UX Systems
+- **Stack:** Figma, Design Systems, Prototyping
+- **Summary:** Student information architecture and component system redesign streamlining attendance, timetable, and exam alerts.
+
+### HackRanker
+- **URL:** https://www.hackerrank.com/
+- **Track:** AI & Full-Stack
+- **Stack:** Python, SQL, PostgreSQL
+- **Summary:** Algorithms, relational SQL, and responsive CSS engineering benchmarks.
+
+## Writing & Profiles
+
+- **GitHub:** https://github.com/datta007-ai/profile
+- **LinkedIn:** https://www.linkedin.com/in/datta-ayyagari-6823022b7/
+- **Figma:** https://www.figma.com/@ayyagari_f2977c
+- **Substack:** https://haridatta.substack.com/
+- **Resume:** https://datta-ayyagari.vercel.app/resume.pdf

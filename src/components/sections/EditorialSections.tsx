@@ -27,6 +27,8 @@ import {
 } from '../../data/portfolioData';
 import { getAllowlistedLink } from '../../data/links';
 import { copyTextSafely, getContactEmail, openSafeMailto } from '../../lib/security';
+import { formatRelativeTime, useTelemetry } from '../../hooks/useTelemetry';
+import { BLUEPRINT_INSPECTOR_EVENT } from '../devtools/BlueprintInspector';
 import { EXAGGERATED_POP_SCALE, EXAGGERATED_TRANSITION } from '../../lib/motionPrinciples';
 import { translations, LanguageMode } from '../../data/translations';
 import {
@@ -69,6 +71,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   onContactSubmittingChange,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const telemetry = useTelemetry();
   const timelineCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const workSectionRef = useRef<HTMLElement | null>(null);
   const storyContainerRef = useRef<HTMLDivElement | null>(null);
@@ -1029,6 +1032,14 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                 <li className="pt-0.5 font-mono-tech text-[12px] font-normal tabular-nums text-[#8A8A85]">
                   {headerExtT.localTime}: {footerTimeText}
                 </li>
+                {telemetry?.commit && (
+                  <li
+                    data-telemetry-commit=""
+                    className="pt-0.5 font-mono-tech text-[11px] font-normal uppercase tracking-[0.06em] tabular-nums text-[#7A7A76]"
+                  >
+                    MAIN @ {telemetry.commit.sha} · {formatRelativeTime(telemetry.commit.timestamp)}
+                  </li>
+                )}
               </ul>
 
               <div className="mt-4 flex flex-wrap gap-2">
@@ -1078,6 +1089,15 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
               {footerBandT.privacyLabel}
             </span>
             <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent(BLUEPRINT_INSPECTOR_EVENT))}
+                data-blueprint-sys-toggle=""
+                title="Toggle Blueprint Inspector (Shift + D)"
+                className="inline-flex items-center gap-1 rounded-full border border-[#2A2A2A] px-2.5 py-0.5 font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#8A8A85] transition hover:border-[#F4F4F2]/45 hover:text-[#F4F4F2] cursor-pointer"
+              >
+                SYS
+              </button>
               <button
                 type="button"
                 onClick={() => onNavigateSection?.('top')}

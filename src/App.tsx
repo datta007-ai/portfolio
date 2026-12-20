@@ -11,6 +11,7 @@ import { Navbar } from './components/Navbar';
 import { ScrollNameBackdrop } from './components/ScrollNameBackdrop';
 import { BlueprintFieldCanvas } from './components/BlueprintFieldCanvas';
 import { LiquidScrollTopButton } from './components/controls/LiquidScrollTopButton';
+import { BlueprintInspector } from './components/devtools/BlueprintInspector';
 import type { DoorNavigationCommand, ScrollTargetId } from './components/doors/DoorsShowcaseSection';
 
 const HeroSection = lazy(() =>
@@ -595,6 +596,9 @@ export function App() {
           title={translations[lang].headerExt.backToTop}
         />
       )}
+
+      {/* Zero-idle-cost Shift+D Blueprint Inspector HUD */}
+      <BlueprintInspector />
 
       <Suspense fallback={null}>
         <MotionShell>
