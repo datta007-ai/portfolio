@@ -29,6 +29,7 @@ import { getAllowlistedLink } from '../../data/links';
 import { copyTextSafely, getContactEmail, openSafeMailto } from '../../lib/security';
 import { formatRelativeTime, useTelemetry } from '../../hooks/useTelemetry';
 import { BLUEPRINT_INSPECTOR_EVENT } from '../devtools/BlueprintInspector';
+import { ReactiveWatermarkLayer } from '../motion/ReactiveWatermarkLayer';
 import { EXAGGERATED_POP_SCALE, EXAGGERATED_TRANSITION } from '../../lib/motionPrinciples';
 import { translations, LanguageMode } from '../../data/translations';
 import {
@@ -84,6 +85,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
 
   const [expandedTimelineIds, setExpandedTimelineIds] = useState<string[]>(['srm-ap']);
   const [activeTimelineIdx, setActiveTimelineIdx] = useState<number>(0);
+  const [hoveredTimelineId, setHoveredTimelineId] = useState<string | null>(null);
   const [storyInView, setStoryInView] = useState<boolean>(false);
   const [footerInView, setFooterInView] = useState<boolean>(false);
   const [contactFlipped, setContactFlipped] = useState<boolean>(false);
@@ -351,8 +353,27 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
       <div id="proof" className={isDoorStudioOpen ? 'hidden' : ''}>
         <div
           ref={storyContainerRef}
-          className="story-ref-paper relative border-t border-[var(--border)] shadow-[inset_0_28px_36px_-28px_rgba(17,17,17,0.14)] pb-28"
+          className="story-ref-paper relative overflow-x-clip border-t border-[var(--border)] shadow-[inset_0_28px_36px_-28px_rgba(17,17,17,0.14)] pb-28"
         >
+        {/* Row- & Cursor-Reactive Giant Background Watermark */}
+        {(() => {
+          const STORY_WATERMARKS: Record<string, string> = {
+            'srm-ap': 'SRM AP // AI & ML',
+            'iit-jodhpur': 'IIT JODHPUR // DATA',
+            'independent-projects': 'INDEPENDENT // CRAFT',
+          };
+          const fallbackId = portfolioData.timeline[activeTimelineIdx]?.id ?? 'srm-ap';
+          const activeWmId = hoveredTimelineId ?? fallbackId;
+          const label = STORY_WATERMARKS[activeWmId] ?? 'INDEPENDENT // CRAFT';
+          return (
+            <ReactiveWatermarkLayer
+              label={label}
+              containerRef={storyContainerRef}
+              variant="light"
+              cssPrefix="story"
+            />
+          );
+        })()}
         {/* Sticky Drifting Multi-Chapter Edge Glows */}
         <div
           aria-hidden="true"
@@ -507,6 +528,8 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                           timelineCardRefs.current[idx] = el;
                         }}
                         data-timeline-idx={idx}
+                        onMouseEnter={() => setHoveredTimelineId(entry.id)}
+                        onMouseLeave={() => setHoveredTimelineId(null)}
                         className="relative"
                       >
                         <span

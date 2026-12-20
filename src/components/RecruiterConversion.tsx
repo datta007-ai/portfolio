@@ -10,6 +10,7 @@ import { LanguageMode, translations } from '../data/translations';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { useTelemetry } from '../hooks/useTelemetry';
 import { WORK_CARD_META } from '../config/portfolioPolish';
+import { ReactiveWatermarkLayer } from './motion/ReactiveWatermarkLayer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -402,6 +403,15 @@ export function RoleFilteredWorkGrid({
       ? '厳選プロジェクト。行にホバーするとレンズでプレビューできます。'
       : 'A selection. Hover over a line: the lens previews the project.';
 
+  const WORK_WATERMARKS: Record<string, string> = {
+    'investment-case': 'INVESTMENT CASE // QUANT',
+    'krishna-corridor': 'KRISHNA CORRIDOR // DAA',
+    'hack-ranker': 'HACKRANKER // AI',
+    'srm-portal': 'SRM PORTAL // UI/UX',
+  };
+  const workWatermarkLabel =
+    (hoveredId && WORK_WATERMARKS[hoveredId]) || 'SELECTED WORK // 01–04';
+
   return (
     <div
       ref={slabRef}
@@ -410,6 +420,12 @@ export function RoleFilteredWorkGrid({
       className="relative overflow-hidden rounded-[28px] border border-[#262626] bg-[#0D0D0D] px-6 py-10 sm:px-10 sm:py-14 text-[#F4F4F2]"
     >
       <div className="arch-grid-overlay arch-grid-overlay--dark" aria-hidden="true" />
+      <ReactiveWatermarkLayer
+        label={workWatermarkLabel}
+        containerRef={slabRef}
+        variant="dark"
+        cssPrefix="work"
+      />
       {/* Editorial Header */}
       <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-[#262626] pb-8">
         <div>
