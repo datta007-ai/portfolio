@@ -9,6 +9,11 @@ import { LanguageMode, translations } from '../data/translations';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { subscribeLenisVelocity } from '../lib/lenisBridge';
 import { MonospaceOdometer, useMagneticDraft } from './motion/BlueprintMotionPrimitives';
+import {
+  TRACK_COVER_GRADIENT,
+  TRACK_DOT_COLOR,
+  WORK_CARD_META,
+} from '../config/portfolioPolish';
 
 gsap.registerPlugin(Flip, ScrollTrigger);
 
@@ -168,6 +173,11 @@ function BookFlipProjectCard({
   const specs = localizedSpecs ?? project.specs ?? [];
   const repoHref = project.repoUrl ?? project.href;
   const backLabel = lang === 'ja' ? '戻る' : 'Back';
+  const meta = WORK_CARD_META[project.id];
+  const [coverFailed, setCoverFailed] = useState(false);
+  const coverSrc = meta?.hasCover ? `/projects/${meta.slug}.webp` : null;
+  const resultText = lang === 'ja' ? meta?.resultJa : meta?.resultEn;
+  const hasDistinctFigmaUrl = Boolean(meta?.figmaUrl && meta.figmaUrl !== project.href);
 
   // Keep keyboard focus safely inside the active face after 3D flip toggles
   useEffect(() => {
@@ -229,7 +239,7 @@ function BookFlipProjectCard({
           onToggleFlip(project.id);
         }
       }}
-      className={`book-flip-scene group transition-opacity duration-250 motion-reduce:transition-none hover:opacity-100 will-change-transform ${
+      className={`book-flip-scene h-full group transition-opacity duration-250 motion-reduce:transition-none hover:opacity-100 will-change-transform ${
         isDimmedByStaging ? 'opacity-[0.65]' : 'opacity-100'
       }`}
     >
@@ -238,17 +248,47 @@ function BookFlipProjectCard({
         <div
           aria-hidden={isFlipped}
           inert={isFlipped || undefined}
-          className={`book-flip-face col-start-1 row-start-1 flex flex-col rounded-[22px] border bg-[var(--bp-card)] p-6 text-[var(--bp-ink)] shadow-[0_14px_34px_-24px_rgba(17,17,17,0.18)] transition-[border-color,box-shadow] duration-250 hover:border-[var(--bp-ink)]/45 ${
+          className={`book-flip-face col-start-1 row-start-1 flex h-full flex-col rounded-[22px] border bg-[var(--bp-card)] p-6 text-[var(--bp-ink)] shadow-[0_14px_34px_-24px_rgba(17,17,17,0.18)] transition-[border-color,box-shadow] duration-250 hover:border-[var(--bp-ink)]/45 ${
             highlighted ? 'border-[var(--bp-ink)]/55' : 'border-[var(--bp-line)]'
           } ${isFlipped ? 'pointer-events-none' : ''} ${
             prefersReducedMotion && isFlipped ? 'hidden' : ''
           }`}
         >
+          {/* 16:10 Cover Slot (graceful door-colour gradient fallback when asset is missing) */}
+          <div
+            className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[var(--bp-line)]"
+            style={{ background: TRACK_COVER_GRADIENT[project.track] }}
+          >
+            {coverSrc && !coverFailed && (
+              <img
+                src={coverSrc}
+                alt=""
+                loading="lazy"
+                onError={() => setCoverFailed(true)}
+                className="h-full w-full object-cover"
+              />
+            )}
+            {(!coverSrc || coverFailed) && (
+              <div
+                aria-hidden="true"
+                className="flex h-full w-full items-end justify-between p-3.5"
+              >
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--bp-line)] bg-[var(--bp-card)]/85 px-2.5 py-0.5 font-mono-tech text-[13px] font-medium text-[var(--bp-ink)]">
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: TRACK_DOT_COLOR[project.track] }}
+                  />
+                  {trackLabel}
+                </span>
+              </div>
+            )}
+          </div>
+
           <div className="flex items-start justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <span
                 data-project-tag=""
-                className="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-[var(--bp-muted)]"
+                className="font-mono-tech text-[13px] font-medium uppercase tracking-wider text-[var(--bp-muted)]"
               >
                 {trackLabel}
               </span>
@@ -264,21 +304,55 @@ function BookFlipProjectCard({
                 aria-controls={drawerId}
                 tabIndex={isFlipped ? -1 : 0}
                 onClick={() => onToggleFlip(project.id)}
-                className="shrink-0 rounded-full border border-[var(--bp-line)] bg-[var(--bp-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium tracking-wide text-[var(--bp-ink)] transition hover:border-[var(--bp-ink)] cursor-pointer"
+                className="shrink-0 rounded-full border border-[var(--bp-line)] bg-[var(--bp-bg)] px-3 py-1 font-mono-tech text-[13px] font-medium tracking-wide text-[var(--bp-ink)] transition hover:border-[var(--bp-ink)] cursor-pointer"
               >
                 {convPack.specSheetBtn}
               </button>
             )}
           </div>
 
-          <p className="mt-2.5 text-sm leading-relaxed text-[var(--bp-muted)]">{project.summary}</p>
+          <p className="mt-2.5 text-[16px] leading-[1.55] text-[var(--bp-muted)]">
+            {project.summary}
+          </p>
 
-          <div className="mt-auto flex flex-wrap items-center gap-3 pt-5 text-xs font-medium">
+          {/* Up to 3 tech chips strictly from existing description text */}
+          {meta && meta.chips.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {meta.chips.slice(0, 3).map((chip) => (
+                <span
+                  key={chip}
+                  className="inline-flex items-center rounded-full border border-[var(--bp-line)] bg-[var(--bp-bg)] px-2.5 py-0.5 font-mono-tech text-[13px] text-[var(--bp-ink)]"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Optional factual result line (only where data exists) */}
+          {resultText && (
+            <p className="mt-3 font-mono-tech text-[13px] font-medium text-[var(--bp-ink)]">
+              {resultText}
+            </p>
+          )}
+
+          <div className="mt-auto flex flex-wrap items-center gap-3 pt-5 text-[13px] font-medium">
             <MagneticActionLink
               href={project.href}
               label={convPack.openLiveSite}
               tabIndex={isFlipped ? -1 : 0}
             />
+            {hasDistinctFigmaUrl && meta?.figmaUrl && (
+              <a
+                href={meta.figmaUrl}
+                target="_blank"
+                tabIndex={isFlipped ? -1 : 0}
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--bp-ink)] underline underline-offset-4 transition hover:opacity-75"
+              >
+                {lang === 'ja' ? 'Figmaで見る ↗' : 'View in Figma ↗'}
+              </a>
+            )}
             <a
               href={repoHref}
               target="_blank"
@@ -390,9 +464,11 @@ function computeOrderedProjects(
 export function RoleFilteredWorkGrid({
   lang = 'en',
   projects,
+  forcedFilter = null,
 }: {
   lang?: LanguageMode;
   projects?: ProjectItem[];
+  forcedFilter?: { track: WorkTrack; seq: number } | null;
 }) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isTouchOnly] = useState<boolean>(() => {
@@ -708,7 +784,16 @@ export function RoleFilteredWorkGrid({
     };
   }, [prefersReducedMotion, isTouchOnly, isWorkVisible]);
 
-  // Damped Scroll-Velocity Skew (±0.8deg max) via single Lenis loop, paused offscreen
+  const lastForcedSeqRef = useRef<number>(0);
+
+  // Allow Doors hover card "View projects →" to apply the mapped GSAP Flip filter
+  useEffect(() => {
+    if (!forcedFilter || forcedFilter.seq === lastForcedSeqRef.current) return;
+    lastForcedSeqRef.current = forcedFilter.seq;
+    triggerBookTurn(forcedFilter.track, 0);
+  }, [forcedFilter, triggerBookTurn]);
+
+  // Subtle scroll-velocity skew (<= 0.8deg) reset cleanly to 0 at rest via single Lenis loop
   useEffect(() => {
     const gridEl = gridRef.current;
     if (!gridEl) return;
@@ -720,11 +805,12 @@ export function RoleFilteredWorkGrid({
     }
 
     const setters = cards.map((card) =>
-      gsap.quickTo(card, 'skewY', { duration: 0.28, ease: 'power3.out' })
+      gsap.quickTo(card, 'skewY', { duration: 0.24, ease: 'power3.out' })
     );
 
     const unsubscribe = subscribeLenisVelocity((velocity) => {
-      const clampedSkew = velocity === 0 ? 0 : Math.max(-0.8, Math.min(0.8, velocity * 0.035));
+      const clampedSkew =
+        Math.abs(velocity) < 0.15 ? 0 : Math.max(-0.8, Math.min(0.8, velocity * 0.035));
       for (const setSkew of setters) {
         setSkew(clampedSkew);
       }
@@ -769,12 +855,21 @@ export function RoleFilteredWorkGrid({
                 onClick={(e) => handleSelect(track, e.currentTarget)}
                 aria-pressed={active}
                 data-track-filter={track}
-                className={`rounded-full px-4 py-1.5 font-mono-tech text-xs font-medium transition cursor-pointer ${
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono-tech text-[13px] font-medium transition cursor-pointer ${
                   active
                     ? 'bg-[var(--bp-navy)] text-[var(--bp-navy-ink)]'
                     : 'border border-[var(--bp-line)] bg-[var(--bp-card)] text-[var(--bp-ink)] hover:border-[var(--bp-ink)]'
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full shrink-0"
+                  style={{
+                    backgroundColor: active
+                      ? 'currentColor'
+                      : TRACK_DOT_COLOR[track],
+                  }}
+                />
                 {trackLabels[track]}
               </button>
             );

@@ -174,17 +174,19 @@ export const SplitCoordinateHeadline: React.FC<SplitCoordinateHeadlineProps> = (
 
   return (
     <div ref={rootRef} className={className} data-coordinate-header={coordinate}>
-      <p
-        className={`inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] ${eyebrowClassName}`}
-      >
-        <span
-          ref={tickRef}
-          aria-hidden="true"
-          className="inline-block h-[2px] w-3 origin-left bg-[var(--ink)]"
-        />
-        <span className="text-[var(--ink)]">{coordinate} //</span>
-        <span>{eyebrow}</span>
-      </p>
+      {eyebrow && (
+        <p
+          className={`inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] ${eyebrowClassName}`}
+        >
+          <span
+            ref={tickRef}
+            aria-hidden="true"
+            className="inline-block h-[2px] w-3 origin-left bg-[var(--ink)]"
+          />
+          <span className="text-[var(--ink)]">{coordinate} //</span>
+          <span>{eyebrow}</span>
+        </p>
+      )}
 
       <HeadingTag className={headingClassName}>
         {validLines.map((line, idx) => (

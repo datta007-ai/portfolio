@@ -105,7 +105,10 @@ function PillSelectorGroup<T extends string>({
               )}
               <span className="relative z-10 inline-flex items-center gap-1.5">
                 {active && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" aria-hidden="true" />
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--bp-navy-ink)]"
+                    aria-hidden="true"
+                  />
                 )}
                 {opt.label}
               </span>
@@ -130,15 +133,15 @@ const FieldLabelRow: React.FC<FieldLabelRowProps> = ({
   label,
   requiredTag,
 }) => (
-  <div className="flex items-center justify-between gap-2">
+  <div className="flex w-full items-center justify-between gap-2">
     <label
       htmlFor={htmlFor}
-      className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--bp-steel)]"
+      className="min-w-0 font-mono-tech text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--bp-steel)]"
     >
       {indexTag} // {label}
     </label>
-    <span className="inline-flex items-center gap-1 font-mono-tech text-[9px] font-semibold uppercase tracking-wider text-[var(--bp-steel)]">
-      <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" aria-hidden="true" />
+    <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--bp-steel)]">
+      <span className="h-1.5 w-1.5 rounded-full bg-[var(--bp-ink)]" aria-hidden="true" />
       {requiredTag}
     </span>
   </div>
@@ -476,8 +479,11 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--bp-line)] pt-4">
-          <span className="font-mono-tech text-[10px] tracking-wider uppercase text-[var(--bp-muted)]">
+        <div
+          data-form-actions=""
+          className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--bp-line)] pt-4"
+        >
+          <span className="font-mono-tech text-[13px] tracking-wider uppercase text-[var(--bp-muted)]">
             {source} · {purpose}
           </span>
 
@@ -493,16 +499,16 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
               disabled={isBusy}
               data-no-tactile=""
               whileTap={prefersReducedMotion || isBusy ? undefined : SQUASH_STRETCH_PRESS}
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--bp-navy)] px-6 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--bp-navy-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#0F172A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-full bg-[var(--bp-navy)] px-6 py-2.5 font-mono-tech text-[13px] font-semibold uppercase tracking-wider text-[var(--bp-navy-ink)] hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-opacity cursor-pointer"
             >
               {isBusy ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--ink)] group-hover:text-[#0F172A]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-current" aria-hidden="true" />
                   <span>{copy.sendingBtn}</span>
                 </>
               ) : (
                 <>
-                  <Send className="h-3.5 w-3.5 text-[var(--ink)] group-hover:text-[#0F172A]" />
+                  <Send className="h-3.5 w-3.5 text-current" aria-hidden="true" />
                   <span>{copy.submitBtn}</span>
                 </>
               )}

@@ -16,17 +16,20 @@ export const RoleFlipbook: React.FC<RoleFlipbookProps> = ({
 }) => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
+  const [flipCount, setFlipCount] = useState(0);
 
   useEffect(() => {
     if (prefersReducedMotion || paused || roles.length <= 1) return;
     const timer = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % roles.length);
+      setFlipCount((c) => c + 1);
     }, 2500);
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion, paused, roles.length]);
 
   const handleAdvance = () => {
     setIndex((prev) => (prev + 1) % roles.length);
+    setFlipCount((c) => c + 1);
   };
 
   const currentRole = roles[index] ?? roles[0];
@@ -84,13 +87,13 @@ export const RoleFlipbook: React.FC<RoleFlipbookProps> = ({
 
           {/* Flipping Top Paper Leaf (CSS 3D compositor flip, zero Framer Motion boot cost) */}
           <div
-            key={`${index}-${currentRole}`}
+            key={`${flipCount}-${currentRole}`}
             style={{
               transformOrigin: 'top center',
               backfaceVisibility: 'hidden',
             }}
             className={`relative z-10 flex min-h-[82px] sm:min-h-[104px] flex-col justify-between rounded-2xl border border-black/12 bg-[#FAF8F5] px-5 sm:px-6 pt-5 pb-3 shadow-[0_8px_18px_rgba(26,24,24,0.12)] ${
-              !prefersReducedMotion && index > 0 ? 'role-flipbook-enter' : ''
+              !prefersReducedMotion && flipCount > 0 ? 'role-flipbook-enter' : ''
             }`}
           >
             {/* Binding Hole Dots */}

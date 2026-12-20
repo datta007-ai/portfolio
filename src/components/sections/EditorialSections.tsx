@@ -17,8 +17,9 @@ import {
   Send,
 } from 'lucide-react';
 import { ReachOutBlueprintForm } from '../contact/ReachOutBlueprintForm';
-import { RoleFilteredWorkGrid } from '../RecruiterConversion';
+import { RoleFilteredWorkGrid, WorkTrack } from '../RecruiterConversion';
 import { SplitCoordinateHeadline } from '../motion/BlueprintMotionPrimitives';
+import { DOOR_TO_WORK_FILTER, RESUME_URL } from '../../config/portfolioPolish';
 import {
   DisciplineDoorId,
   portfolioData,
@@ -84,6 +85,19 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   const [storyInView, setStoryInView] = useState<boolean>(false);
   const [footerInView, setFooterInView] = useState<boolean>(false);
   const [contactFlipped, setContactFlipped] = useState<boolean>(false);
+  const [contactAnimating, setContactAnimating] = useState<boolean>(false);
+  const [forcedWorkFilter, setForcedWorkFilter] = useState<{
+    track: WorkTrack;
+    seq: number;
+  } | null>(null);
+  const forcedFilterSeqRef = useRef<number>(0);
+
+  const handleViewProjectsForDoor = (doorId: DisciplineDoorId) => {
+    const track = DOOR_TO_WORK_FILTER[doorId] ?? 'All';
+    forcedFilterSeqRef.current += 1;
+    setForcedWorkFilter({ track, seq: forcedFilterSeqRef.current });
+    onNavigateSection?.('work');
+  };
 
   // Move focus cleanly to the visible face when the Contact 3D card flips
   useEffect(() => {
@@ -179,17 +193,23 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
     return () => obs.disconnect();
   }, []);
 
-  // GSAP 3D Book Flip for the #0D0D0D Contact card
+  // GSAP 3D Book Flip for the #0D0D0D Contact card (with zero dead height when settled)
   useEffect(() => {
     const inner = contactFlipInnerRef.current;
     if (!inner) return;
 
     if (prefersReducedMotion) {
+      setContactAnimating(false);
       gsap.set(inner, { rotateY: 0, y: 0 });
       return;
     }
 
-    const tl = gsap.timeline();
+    setContactAnimating(true);
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setContactAnimating(false);
+      },
+    });
     tl.to(inner, {
       rotateY: contactFlipped ? 180 : 0,
       duration: 0.55,
@@ -222,11 +242,11 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   const safeGithubHref = getAllowlistedLink('githubProfile');
   const safeFigmaHref = getAllowlistedLink('figmaProfile');
 
-  // Dynamic ambient corner glow colors per active timeline chapter
+  // Pure monochrome subtle Chalk paper tone per chapter (no warm peach/orange or blue wash)
   const chapterGlows = [
-    { tl: 'rgba(226, 122, 58, 0.34)', br: 'rgba(92, 132, 202, 0.30)' },
-    { tl: 'rgba(132, 174, 104, 0.32)', br: 'rgba(92, 132, 202, 0.28)' },
-    { tl: 'rgba(226, 178, 70, 0.32)', br: 'rgba(178, 142, 132, 0.28)' },
+    { tl: 'rgba(17, 17, 17, 0.03)', br: 'rgba(17, 17, 17, 0.025)' },
+    { tl: 'rgba(17, 17, 17, 0.025)', br: 'rgba(17, 17, 17, 0.03)' },
+    { tl: 'rgba(17, 17, 17, 0.03)', br: 'rgba(17, 17, 17, 0.02)' },
   ];
   const currentGlow = chapterGlows[activeTimelineIdx] ?? chapterGlows[0];
 
@@ -244,6 +264,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
         onExitNavigationComplete={onExitNavigationComplete}
         onOpenWindow={onOpenWindow}
         onSelectCaseStudy={onSelectCaseStudy}
+        onViewProjectsForDoor={handleViewProjectsForDoor}
       />
 
       {/* ================= ROLE-FILTERED SELECTED WORK MATRIX (GSAP Flip + 3D Book Flip) ================= */}
@@ -274,7 +295,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1320px] px-[clamp(20px,6vw,96px)] md:pr-28">
+        <div className="polish-container relative z-10">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--bp-line)] pb-5">
             <SplitCoordinateHeadline
               coordinate="02"
@@ -284,12 +305,12 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
               eyebrowClassName="text-[var(--bp-muted)]"
               headingClassName="mt-1.5 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.03em] text-[var(--bp-ink)]"
             />
-            <p className="max-w-md text-[14px] leading-[1.55] text-[var(--bp-muted)]">
+            <p className="max-w-md text-[16px] leading-[1.55] text-[var(--bp-muted)]">
               {convT.workSubheading}
             </p>
           </div>
 
-          <RoleFilteredWorkGrid lang={lang} />
+          <RoleFilteredWorkGrid lang={lang} forcedFilter={forcedWorkFilter} />
         </div>
       </section>
 
@@ -326,7 +347,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
         {/* EXPERIENCE & EDUCATION ("Let's go back in time.") */}
         <section
           id="experience"
-          className="relative z-10 mx-auto max-w-[82rem] px-5 sm:px-10 pt-24 pb-20"
+          className="polish-container relative z-10 pt-24 pb-20"
         >
           {(() => {
             const entries = portfolioData.timeline;
@@ -338,8 +359,8 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
 
             return (
               <div className="grid gap-12 lg:grid-cols-12 items-start">
-                {/* Left Borderless Sticky Clock Stage */}
-                <div className="lg:col-span-5 lg:sticky lg:top-28 relative py-4">
+                {/* Left Borderless Sticky Clock Stage (top: 120px) */}
+                <div className="lg:col-span-5 lg:sticky lg:top-[120px] relative py-4">
                   <svg
                     viewBox="0 0 260 260"
                     aria-hidden="true"
@@ -404,7 +425,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                     </p>
 
                     <div className="mt-5 flex items-center gap-3 max-w-[260px]">
-                      <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[var(--ink)]">
+                      <span className="inline-flex items-center gap-1.5 font-mono-tech text-[13px] font-semibold text-[var(--ink)]">
                         <History className="h-3.5 w-3.5 text-[var(--mute)]" />
                         <span>
                           {String(activeTimelineIdx + 1).padStart(2, '0')} /{' '}
@@ -420,6 +441,11 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                         />
                       </div>
                     </div>
+
+                    {/* EDITABLE: Short intro paragraph under progress bar */}
+                    <p className="mt-6 max-w-[30rem] text-[16px] leading-[1.6] text-[var(--mute)]">
+                      {storyT.introParagraph}
+                    </p>
                   </div>
                 </div>
 
@@ -454,7 +480,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
 
                         <div
                           className={`rounded-2xl transition-opacity duration-300 ${
-                            isActiveRow ? 'opacity-100' : 'opacity-60 hover:opacity-90'
+                            expanded || isActiveRow ? 'opacity-100' : 'opacity-90 hover:opacity-100'
                           }`}
                         >
                           <button
@@ -464,42 +490,75 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                               handleToggleTimeline(entry.id);
                             }}
                             aria-expanded={expanded}
-                            className="w-full py-2 text-left flex flex-wrap items-start justify-between gap-4 cursor-pointer"
+                            className="w-full py-2 text-left flex flex-nowrap items-start justify-between gap-4 cursor-pointer"
                           >
-                            <div>
+                            <div className="flex-1 min-w-0">
                               <div className="flex flex-wrap items-center gap-2.5">
-                                <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--mute)]">
+                                <span className="font-mono-tech text-[13px] uppercase tracking-[0.08em] text-[var(--mute)]">
                                   {isJa ? entry.periodJa : entry.periodEn}
                                 </span>
-                                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium uppercase text-[var(--ink)]">
+                                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-card)] px-2.5 py-0.5 font-mono-tech text-[13px] font-medium uppercase text-[var(--ink)]">
                                   {isJa ? entry.kindJa : entry.kindEn}
                                 </span>
                               </div>
                               <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)]">
                                 {isJa ? entry.titleJa : entry.titleEn}
                               </h3>
-                              <p className="text-sm font-medium text-[var(--mute)]">
+                              <p className="text-[16px] font-normal text-[var(--mute)]">
                                 {isJa ? entry.subtitleJa : entry.subtitleEn}
                               </p>
                             </div>
 
                             <ChevronDown
-                              className={`mt-2 h-5 w-5 text-[var(--mute)] transition-transform duration-200 ${
-                                expanded ? 'rotate-180 text-[var(--ink)]' : ''
+                              className={`mt-1.5 h-5 w-5 shrink-0 text-[var(--ink)] transition-transform duration-200 ${
+                                expanded ? 'rotate-180' : ''
                               }`}
                             />
                           </button>
 
-                          {expanded && (
-                            <ul className="mt-3 space-y-2 border-t border-[var(--border)] pt-3 text-sm leading-relaxed text-[var(--mute)]">
-                              {bullets.map((b, i) => (
-                                <li key={i} className="flex items-start gap-2.5">
-                                  <span className="text-[var(--mute)]">—</span>
-                                  <span>{b}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
+                          <AnimatePresence initial={false}>
+                            {expanded && (
+                              <motion.div
+                                initial={
+                                  prefersReducedMotion
+                                    ? { opacity: 0 }
+                                    : { height: 0, opacity: 0 }
+                                }
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={
+                                  prefersReducedMotion
+                                    ? { opacity: 0 }
+                                    : { height: 0, opacity: 0 }
+                                }
+                                transition={{
+                                  duration: prefersReducedMotion ? 0.12 : 0.4,
+                                  ease: [0.22, 1, 0.36, 1],
+                                }}
+                                className="overflow-hidden"
+                              >
+                                <ul className="mt-3 space-y-2 border-t border-[var(--border)] pt-3 text-[16px] leading-relaxed text-[var(--ink)]/90">
+                                  {bullets.map((b, i) => (
+                                    <motion.li
+                                      key={i}
+                                      initial={
+                                        prefersReducedMotion ? undefined : { opacity: 0, y: 8 }
+                                      }
+                                      animate={{ opacity: 1, y: 0 }}
+                                      transition={{
+                                        duration: prefersReducedMotion ? 0 : 0.28,
+                                        delay: prefersReducedMotion ? 0 : i * 0.035,
+                                        ease: [0.22, 1, 0.36, 1],
+                                      }}
+                                      className="flex items-start gap-2.5"
+                                    >
+                                      <span className="text-[var(--mute)]">—</span>
+                                      <span>{b}</span>
+                                    </motion.li>
+                                  ))}
+                                </ul>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
                         </div>
                       </div>
                     );
@@ -558,7 +617,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1320px] px-[clamp(20px,6vw,96px)]">
+        <div className="polish-container relative z-10">
           {/* 3D Book Flip Contact Card wrapped strictly in monochrome rotating BorderBeam */}
           <div
             data-contact-border-beam=""
@@ -576,56 +635,135 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
               }}
             >
             <div ref={contactFlipInnerRef} className="book-flip-card grid">
-              {/* FRONT FACE: Editorial Lockup + Quick Actions */}
+              {/* FRONT FACE: Editorial Lockup + Quick Actions + Right Details Column */}
               <div
                 aria-hidden={contactFlipped}
                 inert={contactFlipped || undefined}
                 className={`book-flip-face col-start-1 row-start-1 rounded-[24px] border border-white/10 bg-[#121211]/85 p-6 sm:p-10 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.65)] ${
                   contactFlipped ? 'pointer-events-none' : ''
-                } ${prefersReducedMotion && contactFlipped ? 'hidden' : ''}`}
+                } ${contactFlipped && !contactAnimating ? 'hidden' : ''}`}
               >
-                <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[#9A9A95]">
-                  <span className="h-2 w-2 rounded-full bg-[#4ADE80]/90" aria-hidden="true" />
-                  <span>{isJa ? footerBandT.badge : 'AVAILABLE FOR NEW WORK'}</span>
-                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                  <div className="lg:col-span-8">
+                    <div className="inline-flex items-center gap-2.5 font-mono-tech text-[13px] font-medium uppercase tracking-[0.14em] text-[#9A9A95]">
+                      <span className="h-2 w-2 rounded-full bg-[#4ADE80]/90" aria-hidden="true" />
+                      <span>{isJa ? footerBandT.badge : 'AVAILABLE FOR NEW WORK'}</span>
+                    </div>
 
-                <SplitCoordinateHeadline
-                  coordinate="04"
-                  eyebrow={headerExtT.navContact}
-                  lines={[footerBandT.headlinePrimary, footerBandT.headlineSecondary]}
-                  as="h2"
-                  className="mt-5"
-                  eyebrowClassName="tracking-[0.18em] text-[#9A9A95]"
-                  headingClassName="mt-2 font-display text-[clamp(2.1rem,4vw,3.6rem)] font-black tracking-[-0.035em] leading-[1.0]"
-                  lineClassNames={['text-[#F4F4F2]', 'text-[#787874]']}
-                />
+                    <SplitCoordinateHeadline
+                      coordinate="04"
+                      eyebrow={headerExtT.navContact}
+                      lines={[footerBandT.headlinePrimary, footerBandT.headlineSecondary]}
+                      as="h2"
+                      className="mt-5"
+                      eyebrowClassName="tracking-[0.18em] text-[#9A9A95]"
+                      headingClassName="mt-2 font-display text-[clamp(2.1rem,4vw,3.6rem)] font-black tracking-[-0.035em] leading-[1.0]"
+                      lineClassNames={['text-[#F4F4F2]', 'text-[#787874]']}
+                    />
 
-                <p className="mt-4 max-w-xl text-[14px] sm:text-[15px] leading-[1.55] text-[#9A9A95]">
-                  {footerBandT.subcopy}
-                </p>
+                    <p className="mt-4 max-w-xl text-[16px] leading-[1.55] text-[#9A9A95]">
+                      {footerBandT.subcopy}
+                    </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <button
-                    ref={contactTriggerRef}
-                    type="button"
-                    aria-expanded={contactFlipped}
-                    tabIndex={contactFlipped ? -1 : 0}
-                    onClick={() => setContactFlipped(true)}
-                    data-contact-flip-trigger=""
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F4F4F2] px-6 py-3 font-mono-tech text-xs font-semibold text-[#0D0D0D] transition hover:opacity-90 cursor-pointer"
-                  >
-                    <span>{isJa ? '問い合わせを開く' : 'Hire me'}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                      <button
+                        ref={contactTriggerRef}
+                        type="button"
+                        aria-expanded={contactFlipped}
+                        tabIndex={contactFlipped ? -1 : 0}
+                        onClick={() => setContactFlipped(true)}
+                        data-contact-flip-trigger=""
+                        className="inline-flex items-center gap-2 rounded-full bg-[#F4F4F2] px-6 py-3 font-mono-tech text-[13px] font-semibold text-[#0D0D0D] transition hover:opacity-90 cursor-pointer"
+                      >
+                        <span>{isJa ? '問い合わせを開く' : 'Hire me'}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
 
-                  <button
-                    type="button"
-                    tabIndex={contactFlipped ? -1 : 0}
-                    onClick={() => onNavigateSection?.('work')}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-5 py-3 font-mono-tech text-xs font-medium text-[#F4F4F2] transition hover:border-white/50 cursor-pointer"
-                  >
-                    <span>{isJa ? '制作実績を見る' : 'See my work'}</span>
-                  </button>
+                      <button
+                        type="button"
+                        tabIndex={contactFlipped ? -1 : 0}
+                        onClick={() => onNavigateSection?.('work')}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-5 py-3 font-mono-tech text-[13px] font-medium text-[#F4F4F2] transition hover:border-white/50 cursor-pointer"
+                      >
+                        <span>{isJa ? '制作実績を見る' : 'See my work'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Right-Hand Info Column (existing facts only) */}
+                  <aside className="lg:col-span-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-4 text-[#EAEAE6]">
+                    <div className="space-y-2">
+                      <p className="font-mono-tech text-[13px] uppercase tracking-[0.1em] text-[#9A9A95]">
+                        {footerBandT.colStatus}
+                      </p>
+                      <p className="text-[16px] font-medium text-[#F4F4F2]">
+                        {footerBandT.statusLines[0]}
+                      </p>
+                      <p className="text-[14px] text-[#B5B5B0]">
+                        {footerBandT.statusLines[1]}
+                      </p>
+                    </div>
+
+                    <div className="border-t border-white/10 pt-4 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="min-w-0 truncate font-mono-tech text-[13px] text-[#F4F4F2]">
+                          {runtimeEmail || getContactEmail()}
+                        </span>
+                        <button
+                          type="button"
+                          tabIndex={contactFlipped ? -1 : 0}
+                          onClick={handleCopyEmail}
+                          aria-label={footerBandT.copyEmailBtn}
+                          className="shrink-0 inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#1A1A19] px-3 py-1 font-mono-tech text-[13px] text-[#F4F4F2] transition hover:border-white/50 cursor-pointer"
+                        >
+                          {emailCopied ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
+                              <span>{footerBandT.copyEmailToast}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>{footerBandT.copyEmailBtn}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+                      <a
+                        href={safeLinkedinHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={contactFlipped ? -1 : 0}
+                        aria-label="LinkedIn"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/18 px-3 py-1.5 text-[13px] font-medium text-[#F4F4F2] transition hover:border-white/50"
+                      >
+                        LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={safeGithubHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={contactFlipped ? -1 : 0}
+                        aria-label="GitHub"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/18 px-3 py-1.5 text-[13px] font-medium text-[#F4F4F2] transition hover:border-white/50"
+                      >
+                        GitHub <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={safeFigmaHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={contactFlipped ? -1 : 0}
+                        aria-label="Figma"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/18 px-3 py-1.5 text-[13px] font-medium text-[#F4F4F2] transition hover:border-white/50"
+                      >
+                        Figma <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </aside>
                 </div>
 
                 <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-6">
@@ -707,7 +845,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                   prefersReducedMotion ? '' : 'book-flip-face--back'
                 } col-start-1 row-start-1 rounded-[24px] border border-white/15 bg-[#121211] p-4 sm:p-6 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.65)] ${
                   !contactFlipped ? 'pointer-events-none' : ''
-                } ${prefersReducedMotion && !contactFlipped ? 'hidden' : ''}`}
+                } ${!contactFlipped && !contactAnimating ? 'hidden' : ''}`}
               >
                 <div className="mb-3 flex items-center justify-between">
                   <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#9A9A95]">
@@ -783,6 +921,21 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                     {navItem.label}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection?.('work')}
+                  className="text-left text-[13.5px] font-normal tracking-[-0.01em] text-[#EAEAE6] transition hover:text-white hover:opacity-80 cursor-pointer"
+                >
+                  {headerExtT.navWork}
+                </button>
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-left text-[13.5px] font-normal tracking-[-0.01em] text-[#EAEAE6] transition hover:text-white hover:opacity-80"
+                >
+                  {headerExtT.resumeBtn} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
 
@@ -837,9 +990,14 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             </div>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 font-mono-tech text-[11px] text-[var(--mute)]">
+          <div
+            data-footer-bottom-bar=""
+            className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 font-mono-tech text-[13px] text-[var(--mute)]"
+          >
             <span>{footerT.copyright}</span>
-            <span>{footerBandT.privacyLabel}</span>
+            <span title={footerBandT.privacyTooltip} className="cursor-help underline decoration-dotted underline-offset-4">
+              {footerBandT.privacyLabel}
+            </span>
             <div className="flex flex-wrap items-center gap-4">
               <button
                 type="button"

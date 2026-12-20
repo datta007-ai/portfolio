@@ -395,24 +395,24 @@ export const portfolioData = {
       ],
     },
     {
-      id: 'work-experience',
-      kindEn: 'EXPERIENCE',
-      kindJa: '職歴テンプレート',
-      titleEn: '[WORK_EXPERIENCE] — Add Internship / Role Here',
-      titleJa: '[WORK_EXPERIENCE] — インターン・職歴編集枠',
+      id: 'independent-projects',
+      kindEn: 'PROJECTS',
+      kindJa: 'プロジェクト', // TODO review JA
+      titleEn: 'Independent projects',
+      titleJa: '個人開発プロジェクト', // TODO review JA
       subtitleEn: 'Open to UI/UX Design, Data Analyst & AI Engineering Roles',
-      subtitleJa: 'UI/UX・データ分析・AIエンジニア インターン募集対応',
-      periodEn: 'Editable Entry',
-      periodJa: '編集可能枠',
+      subtitleJa: 'UI/UX・データ分析・AIエンジニア 募集対応', // TODO review JA
+      periodEn: '2025 – Present', // TODO(datta): confirm
+      periodJa: '2025年 – 現在', // TODO review JA
       bulletsEn: [
-        'Replace this entry in src/data/portfolioData.ts with your internship title & organization.',
-        'Add concise outcome-driven bullet highlighting product UI or data pipeline ownership.',
-        'Current builds: The Investment Case (FinTech) and Krishna Corridor (3D Graph Dispatch).',
+        'The Investment Case — US equity research & DCF valuation platform built on SEC EDGAR XBRL data with FastAPI, React/TS, and 50+ automated tests.',
+        'Krishna Corridor // DAA Routing Lab — 3D emergency dispatch UI with 7 graph search engines across 18 hubs and -34% explored search states.',
+        'SRM Portal Redesign — Student portal UX redesign in Figma streamlining attendance, timetable, and exam alerts.',
       ],
       bulletsJa: [
-        'src/data/portfolioData.ts 内の本項目を実際のインターン役職・企業名へ更新できます。',
-        'プロダクトUI改善やデータ基盤構築の成果を簡潔に記載する枠です。',
-        '現在はThe Investment CaseおよびKrishna Corridorを公開中。',
+        'The Investment Case — SEC EDGAR XBRLデータを用いたDCF評価プラットフォーム（FastAPI・React/TS・50件以上の自動テスト）。', // TODO review JA
+        'Krishna Corridor // DAA Routing Lab — 18拠点で7つのグラフ探索エンジンを搭載した3D緊急配車UI（探索状態-34%）。', // TODO review JA
+        'SRM Portal Redesign — 出席・時間割・試験通知を整理したFigma学生ポータルUX再設計。', // TODO review JA
       ],
     },
   ] as TimelineEntry[],

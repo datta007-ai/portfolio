@@ -64,7 +64,7 @@ export const ScrollNameBackdrop: React.FC<ScrollNameBackdropProps> = ({ paused =
     <div
       aria-hidden="true"
       data-scroll-name-backdrop=""
-      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden select-none flex flex-col justify-between py-[12vh] opacity-[0.07]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none flex flex-col justify-between py-[12vh] opacity-[0.06]"
     >
       {/* Upper Track — Slides Left + Slow Vertical Depth on Scroll */}
       <div className="w-full overflow-hidden">

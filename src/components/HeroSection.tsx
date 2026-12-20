@@ -8,6 +8,7 @@ import { RoleFlipbook } from './hero/RoleFlipbook';
 import { VideoBackground } from './VideoBackground';
 import { PortraitReactionRig } from './PortfolioMotionPolish';
 import { SplitCoordinateHeadline, useMagneticDraft } from './motion/BlueprintMotionPrimitives';
+import { RESUME_URL } from '../config/portfolioPolish';
 
 interface HeroSectionProps {
   lang: LanguageMode;
@@ -291,7 +292,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <section
         id="home"
         ref={heroRef}
-        className="hero-ref-surface relative z-20 min-h-[100dvh] lg:h-[100dvh] w-full overflow-hidden rounded-b-[2rem] text-[var(--ink)]"
+        className="hero-ref-surface relative z-20 min-h-[100dvh] lg:h-[100dvh] w-full overflow-clip rounded-b-[2rem] text-[var(--ink)]"
       >
       {/* Ambient Full-Bleed Looping Video Background (scoped inside relative Hero behind UI) */}
       <VideoBackground
@@ -329,18 +330,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }`}
       />
 
-      {/* Main Content Container (balanced inset canvas margins) */}
-      <div className="relative mx-auto flex min-h-[100dvh] lg:h-full max-w-[1320px] flex-col justify-between lg:justify-center px-[clamp(20px,6vw,96px)] pt-24 pb-[3.5rem]">
+      {/* Main Content Container (unified 1420px container alignment) */}
+      <div className="polish-container relative flex min-h-[100dvh] lg:h-full flex-col justify-between lg:justify-center pt-24 pb-[3.5rem]">
         {/* Left Column */}
         <div ref={headlineRef} className="relative z-20 max-w-[40rem] pt-2 lg:pt-0">
           <SplitCoordinateHeadline
             coordinate="01"
-            eyebrow={heroExtT.kicker}
+            eyebrow=""
             lines={[heroExtT.hiLine, heroExtT.iAmALine]}
             immediateReady={introDismissed}
             as="h1"
-            eyebrowClassName="tracking-[0.16em] text-[var(--mute)]"
-            headingClassName="mt-3 sm:mt-4 font-display tracking-[-0.04em] leading-[1.0]"
+            headingClassName="font-display tracking-[-0.04em] leading-[1.0]"
             lineClassNames={[
               'hero-title-ink text-[clamp(2.35rem,4.6vw,4.25rem)] font-bold text-[var(--ink)]',
               'text-[clamp(2.1rem,4vw,3.6rem)] font-bold text-[var(--mute)]',
@@ -354,7 +354,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="mt-3 sm:mt-4 w-[285px] sm:w-[365px] lg:w-[390px]"
           />
 
-          {/* Tactile Magnetic Drafting CTAs ("Hire me ->" & "See my work") */}
+          {/* Tactile Magnetic Drafting CTAs ("Hire me ->", "See my work", "Résumé ↓") */}
           <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
             <button
               ref={hireBtnRef}
@@ -382,6 +382,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             >
               {heroExtT.ctaWork}
             </button>
+
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-hero-resume=""
+              className="inline-flex h-12 items-center justify-center px-2 text-sm font-medium text-[var(--ink)] underline underline-offset-[5px] decoration-[1px] decoration-[var(--border)] transition hover:decoration-[var(--ink)]"
+            >
+              {heroExtT.ctaResume}
+            </a>
           </div>
         </div>
 
@@ -442,20 +452,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   decoding="async"
                   style={{ transformOrigin: '50% 100%' }}
                   data-portrait-img=""
-                  className="pointer-events-none select-none h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
+                  className="portrait-edge-mask pointer-events-none select-none h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(7,22,43,0.18)]"
                 />
               </div>
             </PortraitReactionRig>
           </div>
 
-          {/* Exact "My ability card" high-contrast pill anchored over lower-left shoulder */}
+          {/* Solid white "My ability card" pill anchored over lower-left shoulder (never covers face) */}
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               onOpenAbilityCard();
             }}
-            className="absolute left-[8%] bottom-[16%] z-30 inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--clock-bg)] px-4 sm:px-5 py-2.5 text-xs font-medium text-[var(--clock-ink)] shadow-[0_12px_28px_rgba(17,17,17,0.3)] transition hover:scale-105 cursor-pointer"
+            className="absolute left-[4%] bottom-[8%] z-30 inline-flex items-center justify-center rounded-full border border-black/15 bg-[#FFFFFF] px-4 sm:px-5 py-2.5 text-[13px] font-medium text-[#111111] shadow-[0_12px_28px_rgba(17,17,17,0.22)] transition hover:scale-105 cursor-pointer"
           >
             {heroExtT.abilityCardPill}
           </button>
@@ -464,7 +474,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Full-Width Bottom Hero Status Bar */}
       <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-30 h-[3.5rem] border-t border-[var(--border)] bg-transparent">
-        <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between px-[clamp(20px,6vw,96px)] font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[var(--mute)]">
+        <div className="polish-container flex h-full items-center justify-between font-mono-tech text-[13px] uppercase tracking-[0.08em] text-[var(--mute)]">
           <span className="truncate">{heroExtT.barLeft}</span>
           <span className="hidden sm:inline-block truncate">{heroExtT.barCenter}</span>
           <button

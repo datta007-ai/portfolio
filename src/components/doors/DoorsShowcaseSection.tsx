@@ -39,6 +39,7 @@ interface DoorsShowcaseSectionProps {
   onExitNavigationComplete?: (target: ScrollTargetId) => void;
   onOpenWindow?: (id: WindowId) => void;
   onSelectCaseStudy?: (item: SelectedWorkItem) => void;
+  onViewProjectsForDoor?: (doorId: DisciplineDoorId) => void;
 }
 
 export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
@@ -52,6 +53,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
   onExitNavigationComplete,
   onOpenWindow,
   onSelectCaseStudy,
+  onViewProjectsForDoor,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -81,9 +83,6 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
     phase === 'closed' && hoveredDoorId
       ? portfolioData.doors.find((d) => d.id === hoveredDoorId) ?? null
       : null;
-  const hoveredDoorIdx = hoveredDoor
-    ? portfolioData.doors.findIndex((d) => d.id === hoveredDoor.id)
-    : -1;
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -356,7 +355,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[76rem] px-5 sm:px-8">
+      <div className="polish-container relative z-10">
         {/* Centered Header */}
         <motion.div
           animate={{
@@ -372,35 +371,64 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
           >
             {doorsT.heading}
           </h2>
+          <p className="mt-3 text-[16px] text-[var(--mute)]">
+            {doorsT.subline}
+          </p>
         </motion.div>
 
-        {/* Tall Slender Doors Composition Row (Zero vertical shift when hovering) */}
+        {/* Tall Slender Doors Composition Row (Zero vertical shift when hovering, 40px ground clearance) */}
         <LayoutGroup id="disciplines-doors-stage">
-          <div className="relative mt-10 sm:mt-14 min-h-[420px] sm:min-h-[530px] flex flex-col justify-end">
-            {/* Floating Hover Summary Card Positioned Over Faded Adjacent Columns */}
+          <div className="relative mt-6 sm:mt-8 pt-2 pb-10 min-h-[460px] sm:min-h-[560px] flex flex-col justify-end">
+            {/* Hover Preview Card positioned cleanly ABOVE the doors — never overlaps neighboring doors or plates */}
             <AnimatePresence>
               {hoveredDoor && phase === 'closed' && (
                 <motion.div
                   key={`hover-side-${hoveredDoor.id}`}
-                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.2 }}
-                  className={`pointer-events-none hidden md:flex flex-col justify-center absolute top-[18%] z-30 w-[44%] max-w-[440px] rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/95 p-6 backdrop-blur-md shadow-[0_22px_48px_-16px_rgba(17,17,17,0.22)] ${
-                    hoveredDoorIdx <= 1 ? 'right-4' : 'left-4'
-                  }`}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18 }}
+                  onMouseEnter={() => setHoveredDoorId(hoveredDoor.id)}
+                  onMouseLeave={() => setHoveredDoorId(null)}
+                  data-door-hover-card={hoveredDoor.id}
+                  className="pointer-events-auto hidden md:flex flex-col gap-3 mx-auto mb-6 z-30 w-full max-w-[780px] rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/96 p-5 sm:p-6 backdrop-blur-md shadow-[0_22px_48px_-18px_rgba(17,17,17,0.2)]"
                 >
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink)]">
-                    {doorsT.disciplines[hoveredDoor.id].nameplate}
-                  </span>
-                  <h3 className="mt-1.5 font-display text-2xl font-bold text-[var(--ink)] leading-snug">
-                    {doorsT.disciplines[hoveredDoor.id].subtitle}
-                  </h3>
-                  <ul className="mt-4 space-y-2 border-t border-[var(--border)] pt-3.5">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0 flex-1">
+                      <span className="inline-flex items-center gap-2 font-mono-tech text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--ink)]">
+                        <span
+                          aria-hidden="true"
+                          className="h-2.5 w-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: hoveredDoor.wallColorHex }}
+                        />
+                        {doorsT.disciplines[hoveredDoor.id].nameplate}
+                      </span>
+                      <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[var(--ink)] leading-snug">
+                        {doorsT.disciplines[hoveredDoor.id].subtitle}
+                      </h3>
+                    </div>
+
+                    {onViewProjectsForDoor && (
+                      <button
+                        type="button"
+                        data-door-view-projects={hoveredDoor.id}
+                        onClick={() => {
+                          const targetDoor = hoveredDoor.id;
+                          setHoveredDoorId(null);
+                          onViewProjectsForDoor(targetDoor);
+                        }}
+                        className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-2 text-[13px] font-medium text-[var(--surface)] transition hover:opacity-88 cursor-pointer"
+                      >
+                        {doorsT.viewProjectsBtn}
+                      </button>
+                    )}
+                  </div>
+
+                  <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-1.5 border-t border-[var(--border)] pt-3">
                     {doorsT.disciplines[hoveredDoor.id].bullets.slice(0, 5).map((b) => (
                       <li
                         key={b}
-                        className="flex items-start gap-2 text-xs leading-snug text-[var(--mute)]"
+                        className="flex items-start gap-2 text-[13px] leading-snug text-[var(--mute)]"
                       >
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink)]" />
                         <span>{b}</span>
@@ -580,8 +608,15 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
         </LayoutGroup>
       </div>
 
-      {/* Crisp Skirting Baseboard Seam Meeting Story Paper Directly Below */}
+      {/* Ground Shadow + Crisp Skirting Baseboard Seam Meeting Story Paper Directly Below */}
       <div aria-hidden="true" className="relative z-10 w-full">
+        <div
+          className="mx-auto h-6 w-full max-w-[1420px]"
+          style={{
+            background:
+              'radial-gradient(60% 100% at 50% 0%, rgba(17,17,17,0.14) 0%, transparent 78%)',
+          }}
+        />
         <div className="h-[14px] w-full border-t border-[var(--border)] bg-[var(--surface-subtle)] shadow-[0_2px_6px_rgba(17,17,17,0.08)]" />
       </div>
 

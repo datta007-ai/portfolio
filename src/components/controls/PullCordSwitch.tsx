@@ -4,6 +4,7 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 interface PullCordSwitchProps {
   isDark: boolean;
+  overDark?: boolean;
   ariaLabel: string;
   onToggle: () => void;
 }
@@ -19,9 +20,11 @@ const TRIGGER_PULL_PX = 18;
  */
 export const PullCordSwitch: React.FC<PullCordSwitchProps> = ({
   isDark,
+  overDark = false,
   ariaLabel,
   onToggle,
 }) => {
+  const lightCord = isDark || overDark;
   const prefersReducedMotion = usePrefersReducedMotion();
   const rigRef = useRef<HTMLButtonElement | null>(null);
   const cordRef = useRef<HTMLDivElement | null>(null);
@@ -183,8 +186,9 @@ export const PullCordSwitch: React.FC<PullCordSwitchProps> = ({
           aria-hidden="true"
           style={{
             height: `${REST_CORD_PX}px`,
-            backgroundImage:
-              'repeating-linear-gradient(45deg, #D5CBB8 0px, #D5CBB8 2px, #8E8473 2px, #8E8473 4px)',
+            backgroundImage: lightCord
+              ? 'repeating-linear-gradient(45deg, #F4F4F2 0px, #F4F4F2 2px, #B8B5AE 2px, #B8B5AE 4px)'
+              : 'repeating-linear-gradient(45deg, #D5CBB8 0px, #D5CBB8 2px, #8E8473 2px, #8E8473 4px)',
           }}
           className="w-[3px] shrink-0 shadow-[1px_2px_4px_rgba(0,0,0,0.2)]"
         />
@@ -198,10 +202,12 @@ export const PullCordSwitch: React.FC<PullCordSwitchProps> = ({
         {/* Sculpted Walnut/Charcoal Teardrop Pull Knob */}
         <span
           aria-hidden="true"
-          className="relative -mt-0.5 block h-7 w-4 rounded-t-[45%] rounded-b-[65%] border border-black/45 shadow-[0_8px_14px_rgba(0,0,0,0.32),inset_-2px_-3px_5px_rgba(0,0,0,0.35),inset_2px_2px_4px_rgba(255,255,255,0.28)] transition-transform duration-150 group-hover:scale-105"
+          className={`relative -mt-0.5 block h-7 w-4 rounded-t-[45%] rounded-b-[65%] border shadow-[0_8px_14px_rgba(0,0,0,0.32),inset_-2px_-3px_5px_rgba(0,0,0,0.35),inset_2px_2px_4px_rgba(255,255,255,0.28)] transition-transform duration-150 group-hover:scale-105 ${
+            lightCord ? 'border-white/50' : 'border-black/45'
+          }`}
           style={{
-            background: isDark
-              ? 'radial-gradient(circle at 35% 30%, #F4F4F2, #7A7A76 58%, #222220 100%)'
+            background: lightCord
+              ? 'radial-gradient(circle at 35% 30%, #FFFFFF, #D4D4CE 58%, #7A7A76 100%)'
               : 'radial-gradient(circle at 35% 30%, #52524E, #222220 62%, #0D0D0D 100%)',
           }}
         />

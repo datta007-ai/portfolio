@@ -47,8 +47,8 @@ export const ArchedDoor: React.FC<ArchedDoorProps> = ({
       disabled={!isClosedInteractive}
       aria-label={`${nameplate} — ${clickToEnterLabel}`}
       animate={{
-        opacity: isDimmed ? 0.08 : 1,
-        filter: isDimmed ? 'saturate(0.15)' : 'saturate(1)',
+        opacity: isDimmed ? 0.55 : 1,
+        filter: isDimmed ? 'saturate(0.65)' : 'saturate(1)',
       }}
       transition={{ duration: reducedMotion ? 0.05 : 0.28, ease: [0.22, 1, 0.36, 1] }}
       className={`group relative block w-full max-w-[260px] mx-auto select-none text-left focus:outline-none ${
@@ -158,8 +158,12 @@ export const ArchedDoor: React.FC<ArchedDoorProps> = ({
               <div className="relative flex items-center justify-end">
                 <span className="block h-4 w-4 rounded-full border border-[#5D4615]/70 bg-gradient-to-br from-[#F4E6BA] to-[#987932] shadow-sm" />
                 <div
-                  className={`absolute right-2 h-[6.5px] w-8 sm:w-9 origin-right rounded-full border border-[#6D541D]/55 bg-gradient-to-b from-[#F7ECC8] via-[#CFAF61] to-[#987932] shadow-[0_3px_6px_rgba(0,0,0,0.38)] transition-transform duration-200 ${
-                    isHoveredCrack ? '-rotate-[8deg]' : 'group-hover:-rotate-[8deg]'
+                  className={`absolute right-2 h-[6.5px] w-8 sm:w-9 origin-right rounded-full border border-[#6D541D]/55 bg-gradient-to-b from-[#F7ECC8] via-[#CFAF61] to-[#987932] shadow-[0_3px_6px_rgba(0,0,0,0.38)] transition-transform duration-[140ms] ease-out ${
+                    isSwingingOpen || isSelected
+                      ? '-rotate-[18deg]'
+                      : isHoveredCrack
+                      ? '-rotate-[14deg]'
+                      : 'group-hover:-rotate-[14deg] group-active:-rotate-[18deg]'
                   }`}
                 />
               </div>

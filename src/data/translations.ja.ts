@@ -89,6 +89,8 @@ export const jaTranslations = {
       clickToEnter: 'クリックして入る',
       backToDoors: '扉の一覧へ戻る',
       enteringHint: 'スタジオを開いています...',
+      subline: '扉にホバーして概要を表示、クリックして入場します。', // TODO review JA
+      viewProjectsBtn: 'プロジェクトを見る →', // TODO review JA
       disciplines: {
         web: {
           nameplate: 'WEB DEVELOPER',
@@ -391,9 +393,10 @@ export const jaTranslations = {
       navGraphic: 'グラフィック',
       navStory: '経歴ストーリー',
       navContact: '連絡先',
+      navWork: '実績', // TODO review JA
+      resumeBtn: '履歴書', // TODO review JA
     },
     heroExt: {
-      kicker: 'プロダクトビルダー · SRM AP & IIT Jodhpur',
       hiLine: "Hi, I'm Datta.",
       iAmALine: '専門領域:',
       flipbookRoles: [
@@ -405,6 +408,7 @@ export const jaTranslations = {
       ],
       ctaHire: '連絡する',
       ctaWork: '実績を見る',
+      ctaResume: '履歴書 ↓', // TODO review JA
       abilityCardPill: 'アビリティカード',
       barLeft: 'インターン・案件対応可',
       barCenter: 'AI · DATA · UI/UX — インド拠点',
@@ -446,6 +450,9 @@ export const jaTranslations = {
     timelineStory: {
       eyebrow: '経歴ストーリー',
       heading: '時をさかのぼる歩み',
+      // EDITABLE:
+      introParagraph:
+        'SRM University APでAI・ML、IIT Jodhpurで応用AI・データサイエンスを学んでいます。DCF評価プラットフォーム、アルゴリズム経路探索ラボ、学内ポータル再設計など、データとUIが交差する領域でものづくりをしています。', // TODO review JA
     },
     footerBand: {
       badge: 'インターン・共同開発のご相談受付中',
@@ -464,6 +471,9 @@ export const jaTranslations = {
         { label: 'お問い合わせ', target: 'contact' },
       ] as const,
       privacyLabel: 'トラッキングなし · 厳格CSP',
+      privacyTooltip: 'アナリティクスやトラッキングスクリプトを使用せず、厳格なContent Security Policyを適用しています。', // TODO review JA
+      copyEmailToast: 'コピーしました', // TODO review JA
+      copyEmailBtn: 'メールをコピー', // TODO review JA
     },
     graphicGallery: {
       scrollHint: 'ライン沿いに作品を閲覧',

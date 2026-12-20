@@ -117,6 +117,8 @@ const enTranslations = {
       clickToEnter: 'Click to enter',
       backToDoors: 'Back to the doors',
       enteringHint: 'Opening studio...',
+      subline: 'Hover a door to preview, click to enter.',
+      viewProjectsBtn: 'View projects →',
       disciplines: {
         web: {
           nameplate: 'WEB DEVELOPER',
@@ -420,9 +422,10 @@ const enTranslations = {
       navGraphic: 'Graphic Design',
       navStory: 'My story',
       navContact: 'Contact',
+      navWork: 'Work',
+      resumeBtn: 'Résumé',
     },
     heroExt: {
-      kicker: 'Product Builder · SRM AP & IIT Jodhpur',
       hiLine: "Hi, I'm Datta.",
       iAmALine: 'I am a',
       flipbookRoles: [
@@ -434,6 +437,7 @@ const enTranslations = {
       ],
       ctaHire: 'Hire me',
       ctaWork: 'See my work',
+      ctaResume: 'Résumé ↓',
       abilityCardPill: 'My ability card',
       barLeft: 'AVAILABLE FOR WORK',
       barCenter: 'AI · DATA · UI/UX — INDIA',
@@ -475,6 +479,9 @@ const enTranslations = {
     timelineStory: {
       eyebrow: 'MY STORY',
       heading: "Let's go back in time.",
+      // EDITABLE:
+      introParagraph:
+        'I study AI & ML at SRM University AP and Applied AI & Data Science at IIT Jodhpur. I like building where data meets interface: a DCF valuation platform, an algorithms routing lab and a redesigned campus portal.',
     },
     footerBand: {
       badge: 'AVAILABLE FOR INTERNSHIPS & BUILDS',
@@ -493,6 +500,9 @@ const enTranslations = {
         { label: 'Contact', target: 'contact' },
       ] as const,
       privacyLabel: 'Zero Trackers · Strict CSP',
+      privacyTooltip: 'No analytics or tracking scripts, and a strict Content Security Policy.',
+      copyEmailToast: 'Copied',
+      copyEmailBtn: 'Copy email',
     },
     graphicGallery: {
       scrollHint: 'SCROLL TO WALK THE LINE',

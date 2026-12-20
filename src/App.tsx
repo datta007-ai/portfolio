@@ -74,6 +74,7 @@ export function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [isHireHovered, setIsHireHovered] = useState<boolean>(false);
   const [isContactSubmitting, setIsContactSubmitting] = useState<boolean>(false);
+  const [navOverDark, setNavOverDark] = useState<boolean>(false);
   const reactionActive = isHireHovered || isContactSubmitting;
 
   const [openApps, setOpenApps] = useState<WindowId[]>([]);
@@ -91,6 +92,7 @@ export function App() {
 
   useEffect(() => {
     if (getValidatedLanguage() === 'ja') {
+      document.documentElement.lang = 'ja';
       void ensureJaTranslations().then(() => setLang('ja'));
     }
   }, []);
@@ -477,6 +479,7 @@ export function App() {
           <MotionShell>
             <PullCordSwitch
               isDark={theme === 'dark'}
+              overDark={navOverDark}
               ariaLabel={translations[lang].headerExt.pullCordAria}
               onToggle={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
             />
@@ -498,6 +501,7 @@ export function App() {
         onOpenFullscreenMenu={() => setFullscreenMenuOpen(true)}
         onOpenDoorDirect={handleOpenDoorDirect}
         onScrollToSection={handleScrollToSection}
+        onOverDarkChange={setNavOverDark}
       />
 
       <main ref={setStudioHostEl} className="relative z-10 w-full">

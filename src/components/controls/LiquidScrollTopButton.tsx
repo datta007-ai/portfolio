@@ -24,11 +24,12 @@ const CIRCLE_CLASS =
  */
 export const LiquidScrollTopButton: React.FC<LiquidScrollTopButtonProps> = ({
   onClick,
-  ariaLabel = 'Scroll to top',
-  title = 'Scroll to top',
+  ariaLabel = 'Back to top',
+  title = 'Back to top',
 }) => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isMounted, setIsMounted] = useState(false);
+  const [isObstructed, setIsObstructed] = useState(false);
 
   const substackMetalRef = useRef<HTMLDivElement | null>(null);
   const linkedInMetalRef = useRef<HTMLDivElement | null>(null);
@@ -39,17 +40,60 @@ export const LiquidScrollTopButton: React.FC<LiquidScrollTopButtonProps> = ({
     setIsMounted(true);
   }, []);
 
+  // Fade out & disable pointer events when footer bottom bar or form action row nears bottom-right
+  useEffect(() => {
+    let rafId = 0;
+    const checkObstruction = () => {
+      rafId = 0;
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      const targets = document.querySelectorAll<HTMLElement>(
+        '[data-footer-bottom-bar], [data-form-actions]'
+      );
+      let blocked = false;
+      targets.forEach((el) => {
+        if (blocked) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const withinVertical = rect.top <= vh && rect.bottom >= vh - 120;
+        const withinHorizontal = rect.right >= vw - 260;
+        if (withinVertical && withinHorizontal) {
+          blocked = true;
+        }
+      });
+      setIsObstructed(blocked);
+    };
+
+    const scheduleCheck = () => {
+      if (rafId === 0) rafId = window.requestAnimationFrame(checkObstruction);
+    };
+
+    checkObstruction();
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
+    };
+  }, []);
+
   useMetalBend(substackMetalRef);
   useMetalBend(linkedInMetalRef);
   useMetalBend(instagramMetalRef);
   useMetalBend(scrollTopMetalRef);
 
-  const paused = !isMounted || prefersReducedMotion;
+  const paused = !isMounted || prefersReducedMotion || isObstructed;
 
   return (
     <div
       data-liquid-scroll-top=""
-      className="no-print fixed bottom-6 right-6 z-40 flex items-center gap-2.5"
+      data-obstructed={isObstructed ? 'true' : 'false'}
+      aria-hidden={isObstructed}
+      inert={isObstructed || undefined}
+      className={`no-print fixed bottom-6 right-6 z-40 flex items-center gap-2.5 transition-opacity duration-200 motion-reduce:transition-none ${
+        isObstructed ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      }`}
     >
       <MetalFx
         ref={substackMetalRef}

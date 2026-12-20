@@ -221,7 +221,7 @@ export function BlueprintRuler() {
             className="blueprint-ruler__item"
             data-active={activeId === stop.id ? 'true' : 'false'}
           >
-            <span>{stop.label}</span>
+            <span className="blueprint-ruler__label">{stop.label}</span>
             <span className="blueprint-ruler__tick" />
           </div>
         ))}
