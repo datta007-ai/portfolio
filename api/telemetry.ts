@@ -73,7 +73,18 @@ async function checkDeployment(url: string): Promise<DeploymentTelemetry> {
   }
 }
 
-export default async function handler(): Promise<Response> {
+export default async function handler(req: Request): Promise<Response> {
+  if (req.method !== 'GET') {
+    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+      status: 405,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'X-Content-Type-Options': 'nosniff',
+        Allow: 'GET',
+      },
+    });
+  }
+
   const [commit, deploymentEntries] = await Promise.all([
     fetchLatestCommit(),
     Promise.all(
@@ -95,6 +106,7 @@ export default async function handler(): Promise<Response> {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        'X-Content-Type-Options': 'nosniff',
       },
     }
   );

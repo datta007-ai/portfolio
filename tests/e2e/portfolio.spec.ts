@@ -62,15 +62,17 @@ test.describe('Portfolio Edge Security, Visual & Interactive Gates', () => {
     expect(headers['x-content-type-options']).toBe('nosniff');
     expect(headers['x-frame-options']).toBe('DENY');
     expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
-    expect(headers['permissions-policy']).toBe('camera=(), microphone=(), geolocation=()');
+    expect(headers['permissions-policy']).toBe(
+      'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()'
+    );
+    expect(headers['cross-origin-opener-policy']).toBe('same-origin');
+    expect(headers['cross-origin-resource-policy']).toBe('same-origin');
     expect(headers['content-security-policy']).toContain("default-src 'self'");
     expect(headers['content-security-policy']).toContain("script-src 'self'");
-    expect(headers['content-security-policy']).toContain("connect-src 'self' https://api.web3forms.com");
+    expect(headers['content-security-policy']).toContain("connect-src 'self'");
     expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
     expect(headers['content-security-policy']).toContain("base-uri 'self'");
-    expect(headers['content-security-policy']).toContain(
-      "form-action 'self' https://api.web3forms.com"
-    );
+    expect(headers['content-security-policy']).toContain("form-action 'self' mailto:");
 
     // 2. Dismiss / skip the pre-hero ID badge intro
     const introDialog = page.getByRole('dialog', { name: 'Interactive Portfolio Gate' });

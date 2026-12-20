@@ -7,7 +7,7 @@ import { copyTextSafely, getContactEmail } from '../../lib/security';
 import { CopyStackEmailButton } from '../RecruiterConversion';
 import { useReferrerSource } from '../../hooks/useReferrerSource';
 
-export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+export const CONTACT_PROXY_ENDPOINT = '/api/contact';
 
 export type ReachOutSource =
   | 'LinkedIn'
@@ -37,19 +37,6 @@ const DEFAULT_SOURCE: ReachOutSource = 'LinkedIn';
 const DEFAULT_PURPOSE: ReachOutPurpose = 'Internship / Role';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_MESSAGE_CHARS = 1000;
-
-/**
- * Resolves the public Web3Forms key cleanly across Next-style env references
- * and Vite's `import.meta.env` without throwing when `process` is absent.
- */
-function resolveWeb3FormsAccessKey(): string {
-  const nextKey =
-    typeof process !== 'undefined' && process && typeof process === 'object' && 'env' in process
-      ? (process as { env?: Record<string, string | undefined> }).env?.NEXT_PUBLIC_WEB3FORMS_KEY
-      : undefined;
-  const viteKey = import.meta.env?.VITE_WEB3FORMS_KEY;
-  return (nextKey || viteKey || '').trim();
-}
 
 interface PillOption<T extends string> {
   readonly value: T;
@@ -195,6 +182,7 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState('');
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [focusedField, setFocusedField] = useState<FieldKey | null>(null);
@@ -228,6 +216,7 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
     setName('');
     setEmail('');
     setMessage('');
+    setBotcheck('');
     setInvalidField(null);
   };
 
@@ -288,30 +277,22 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
       return;
     }
 
-    const accessKey = resolveWeb3FormsAccessKey();
-    if (!accessKey) {
-      setStatus('error');
-      setErrorMessage(copy.errMissingKey);
-      return;
-    }
-
     setStatus('submitting');
 
     try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
+      const response = await fetch(CONTACT_PROXY_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: accessKey,
-          subject: computedSubject,
           name: trimmedName,
           email: trimmedEmail,
           source,
           purpose,
           message: trimmedMessage,
+          botcheck,
         }),
       });
 
@@ -513,6 +494,17 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
               noValidate
               className="mt-6 space-y-6"
             >
+              {/* Hidden honeypot trap for automated spam bots */}
+              <input
+                type="text"
+                name="botcheck"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={botcheck}
+                onChange={(e) => setBotcheck(e.target.value)}
+                className="hidden"
+              />
               {detectedSource && (
                 <div>
                   <span
