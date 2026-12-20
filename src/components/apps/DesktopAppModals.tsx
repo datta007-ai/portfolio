@@ -59,7 +59,7 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
                 ({isJa ? profile.pronounsJa : profile.pronounsEn})
               </span>
             </div>
-            <p className="font-mono-tech text-xs text-[#E63946] font-medium">
+            <p className="font-mono-tech text-xs text-[var(--ink)] font-medium">
               {isJa ? profile.roleTagJa : profile.roleTagEn}
             </p>
           </div>
@@ -67,7 +67,7 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--mute)]">
-            <MapPin className="h-3.5 w-3.5 text-[#E63946]" />
+            <MapPin className="h-3.5 w-3.5 text-[var(--ink)]" />
             {isJa ? profile.locationJa : profile.locationEn}
           </span>
           <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--ink)]">
@@ -83,7 +83,7 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
           </p>
           {educationRows.map((edu) => (
             <div key={edu.id} className="flex items-start gap-2.5 border-t border-[var(--border)] pt-2.5">
-              <GraduationCap className="h-4 w-4 text-[#E63946] shrink-0 mt-0.5" />
+              <GraduationCap className="h-4 w-4 text-[var(--ink)] shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-[var(--ink)]">
                   {isJa ? edu.titleJa : edu.titleEn}
@@ -91,7 +91,7 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
                 <p className="text-[11px] text-[var(--mute)]">
                   {isJa ? edu.subtitleJa : edu.subtitleEn}
                 </p>
-                <span className="font-mono-tech text-[10px] text-[#E63946]">
+                <span className="font-mono-tech text-[10px] text-[var(--ink)]">
                   {isJa ? edu.periodJa : edu.periodEn}
                 </span>
               </div>
@@ -114,8 +114,8 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
                     onClick={() => setSelectedFocus(mode.id)}
                     className={`rounded-[2px] border px-2.5 py-1 font-mono-tech text-[11px] transition cursor-pointer ${
                       active
-                        ? 'border-[#E63946] bg-[#E63946] text-[#FFFFFF]'
-                        : 'border-[var(--border)] bg-[var(--surface-card)] text-[var(--ink)] hover:border-[#E63946]'
+                        ? 'border-[var(--ink)] bg-[var(--ink)] text-[#FFFFFF]'
+                        : 'border-[var(--border)] bg-[var(--surface-card)] text-[var(--ink)] hover:border-[var(--ink)]'
                     }`}
                   >
                     {isJa ? mode.labelJa : mode.labelEn}
@@ -126,7 +126,7 @@ export const AboutMeWindow: React.FC<WindowLangProps> = ({ lang }) => {
           </div>
 
           <div className="border border-[var(--border)] bg-[var(--surface-card)] p-3">
-            <p className="font-mono-tech text-[10px] font-semibold text-[#E63946]">
+            <p className="font-mono-tech text-[10px] font-semibold text-[var(--ink)]">
               {isJa ? activeMode.metricJa : activeMode.metricEn}
             </p>
             <p className="mt-1 text-xs text-[var(--mute)] leading-relaxed">
@@ -194,7 +194,7 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
         <div className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
           <div>
             <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-widest text-[var(--mute)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A36]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" />
               {t.emailLabel}
             </span>
             <p className="mt-1.5 font-mono-tech text-sm sm:text-base font-bold text-[var(--ink)] break-all">
@@ -212,8 +212,8 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
               transition={EXAGGERATED_TRANSITION}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider cursor-pointer ${
                 copied
-                  ? 'bg-[#E63946] text-[#FFFFFF]'
-                  : 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF]'
+                  ? 'bg-[var(--ink)] text-[#FFFFFF]'
+                  : 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]'
               }`}
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -223,7 +223,7 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
             <button
               type="button"
               onClick={handleEmailLaunch}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:border-[var(--ink)] hover:text-[var(--ink)] cursor-pointer"
             >
               <Mail className="h-3.5 w-3.5" />
               <span>{t.mailAppBtn}</span>
@@ -244,13 +244,13 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
                   key={ch.label}
                   href={href}
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 hover:border-[#E63946]"
+                  className="group flex items-center justify-between border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 hover:border-[var(--ink)]"
                 >
                   <div>
                     <span className="block text-sm font-bold text-[var(--ink)]">{ch.label}</span>
                     <span className="font-mono-tech text-[10px] text-[var(--mute)]">{ch.sub}</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink)] group-hover:border-[#E63946] group-hover:text-[#E63946]">
+                  <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink)] group-hover:border-[var(--ink)] group-hover:text-[var(--ink)]">
                     {t.platformOpen} <ArrowUpRight className="h-3 w-3" />
                   </span>
                 </a>
@@ -269,7 +269,7 @@ export const NihongoWindow: React.FC<WindowLangProps> = ({ lang }) => {
   return (
     <div className="space-y-4 text-[var(--ink)]">
       <div className="border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
-        <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#E63946]">
+        <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--ink)]">
           <Languages className="h-3.5 w-3.5" />
           <span>{n.modalEyebrow}</span>
         </div>
@@ -283,7 +283,7 @@ export const NihongoWindow: React.FC<WindowLangProps> = ({ lang }) => {
             key={idx}
             className="flex items-start gap-3 border border-[var(--border)] bg-[var(--surface-card)] p-4 text-xs sm:text-sm text-[var(--ink)]"
           >
-            <span className="mt-0.5 rounded-[2px] border border-[#E63946]/30 bg-[#E63946]/10 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#E63946]">
+            <span className="mt-0.5 rounded-[2px] border border-[var(--ink)]/30 bg-[var(--ink)]/10 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[var(--ink)]">
               0{idx + 1}
             </span>
             <span className="leading-relaxed">{note}</span>

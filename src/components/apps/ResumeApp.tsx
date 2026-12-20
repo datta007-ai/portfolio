@@ -6,7 +6,6 @@ import {
   Check,
   Copy,
   GraduationCap,
-  IdCard,
   Printer,
 } from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
@@ -17,10 +16,9 @@ import { translations, LanguageMode } from '../../data/translations';
 
 interface ResumeAppProps {
   lang: LanguageMode;
-  onReplayIntro: () => void;
 }
 
-export const ResumeApp: React.FC<ResumeAppProps> = ({ lang, onReplayIntro }) => {
+export const ResumeApp: React.FC<ResumeAppProps> = ({ lang }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const { profile, timeline, certifications, selectedWork, coreStack } = portfolioData;
   const t = translations[lang].apps.resume;
@@ -69,7 +67,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ lang, onReplayIntro }) => 
               onClick={handleCopyEmail}
               animate={copied && !prefersReducedMotion ? { scale: EXAGGERATED_POP_SCALE } : { scale: 1 }}
               transition={EXAGGERATED_TRANSITION}
-              className="inline-flex items-center gap-1 text-[#E63946] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-[var(--ink)] hover:underline cursor-pointer"
             >
               <span>{runtimeEmail}</span>
               {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3 opacity-70" />}
@@ -78,20 +76,12 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ lang, onReplayIntro }) => 
         </div>
 
         <div className="no-print flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={onReplayIntro}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E63946]/35 bg-[var(--surface-card)] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase text-[#E63946] hover:bg-[#E63946] hover:text-[#FFFFFF] cursor-pointer"
-          >
-            <IdCard className="h-3.5 w-3.5" />
-            {t.replayIdBtn}
-          </button>
           <a
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             role="button"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase text-[var(--btn-primary-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF] cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" />
             {t.savePdfBtn}
@@ -107,7 +97,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ lang, onReplayIntro }) => 
             </p>
             {educationRows.map((edu) => (
               <div key={edu.id} className="border-t border-[var(--border)] pt-2.5 flex items-start gap-2.5">
-                <GraduationCap className="h-4 w-4 text-[#E63946] shrink-0 mt-0.5" />
+                <GraduationCap className="h-4 w-4 text-[var(--ink)] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-bold text-[var(--ink)]">
                     {isJa ? edu.titleJa : edu.titleEn}
@@ -115,7 +105,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ lang, onReplayIntro }) => 
                   <p className="text-[11px] text-[var(--mute)]">
                     {isJa ? edu.subtitleJa : edu.subtitleEn}
                   </p>
-                  <span className="font-mono-tech text-[10px] font-medium text-[#E63946]">
+                  <span className="font-mono-tech text-[10px] font-medium text-[var(--ink)]">
                     {isJa ? edu.periodJa : edu.periodEn}
                   </span>
                 </div>
@@ -153,15 +143,15 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ lang, onReplayIntro }) => 
                     key={proj.id}
                     href={safeHref}
                     rel="noopener noreferrer"
-                    className="group border border-[var(--border)] bg-[var(--surface-subtle)] p-3 hover:border-[#E63946] flex flex-col justify-between gap-2"
+                    className="group border border-[var(--border)] bg-[var(--surface-subtle)] p-3 hover:border-[var(--ink)] flex flex-col justify-between gap-2"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <p className="text-xs font-bold text-[var(--ink)]">
                         {isJa ? proj.titleJa : proj.titleEn}
                       </p>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--mute)] group-hover:text-[#E63946] shrink-0" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--mute)] group-hover:text-[var(--ink)] shrink-0" />
                     </div>
-                    <p className="font-mono-tech text-[10px] text-[#E63946]">
+                    <p className="font-mono-tech text-[10px] text-[var(--ink)]">
                       {proj.tags.slice(0, 3).join(' · ')}
                     </p>
                   </a>
@@ -183,7 +173,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ lang, onReplayIntro }) => 
                     className="flex items-center justify-between gap-2 border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <Award className="h-3.5 w-3.5 text-[#E63946] shrink-0" />
+                      <Award className="h-3.5 w-3.5 text-[var(--ink)] shrink-0" />
                       <div className="min-w-0">
                         <p className="truncate text-xs font-medium text-[var(--ink)]">
                           {isJa ? cert.titleJa : cert.titleEn}
@@ -197,7 +187,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ lang, onReplayIntro }) => 
                     <a
                       href={verifyHref}
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink)] hover:border-[#E63946] hover:text-[#E63946]"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
                     >
                       {t.verifyBtn} <ArrowUpRight className="h-3 w-3" />
                     </a>

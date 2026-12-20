@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -121,6 +121,7 @@ const RULER_STOPS = [
 export function BlueprintRuler() {
   const [activeId, setActiveId] = useState<string>('hero');
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const gliderRef = useRef<HTMLSpanElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -173,22 +174,58 @@ export function BlueprintRuler() {
     };
   }, [prefersReducedMotion]);
 
+  // Glide single monochrome indicator cleanly along the rail on section boundary changes
+  useLayoutEffect(() => {
+    const glider = gliderRef.current;
+    const idx = RULER_STOPS.findIndex((s) => s.id === activeId);
+    const activeEl = itemRefs.current[idx >= 0 ? idx : 0];
+    if (!glider || !activeEl) return;
+
+    const targetY =
+      activeEl.offsetTop + Math.max(0, (activeEl.offsetHeight - glider.offsetHeight) / 2);
+
+    if (prefersReducedMotion) {
+      gsap.set(glider, { y: targetY });
+      return;
+    }
+
+    gsap.to(glider, {
+      y: targetY,
+      duration: 0.34,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+  }, [activeId, prefersReducedMotion]);
+
   return (
-    <aside className="blueprint-ruler no-print" data-blueprint-ruler="" aria-hidden="true">
-      {RULER_STOPS.map((stop, idx) => (
-        <div
-          key={stop.id}
-          ref={(el) => {
-            itemRefs.current[idx] = el;
-          }}
-          data-ruler-stop={stop.id}
-          className="blueprint-ruler__item"
-          data-active={activeId === stop.id ? 'true' : 'false'}
-        >
-          <span>{stop.label}</span>
-          <span className="blueprint-ruler__tick" />
-        </div>
-      ))}
+    <aside
+      className="blueprint-ruler no-print"
+      data-blueprint-ruler=""
+      data-over-dark={activeId === 'contact' ? 'true' : 'false'}
+      aria-hidden="true"
+    >
+      <div className="relative flex flex-col gap-[14px]">
+        <span
+          ref={gliderRef}
+          data-ruler-glider=""
+          aria-hidden="true"
+          className="blueprint-ruler__glider"
+        />
+        {RULER_STOPS.map((stop, idx) => (
+          <div
+            key={stop.id}
+            ref={(el) => {
+              itemRefs.current[idx] = el;
+            }}
+            data-ruler-stop={stop.id}
+            className="blueprint-ruler__item"
+            data-active={activeId === stop.id ? 'true' : 'false'}
+          >
+            <span>{stop.label}</span>
+            <span className="blueprint-ruler__tick" />
+          </div>
+        ))}
+      </div>
     </aside>
   );
 }
@@ -208,7 +245,7 @@ export function ReplayIntroTrigger({
       onClick={onReplay}
       aria-label={ariaLabel}
       data-replay-intro-trigger=""
-      className="rounded-full border border-[var(--bp-line)] bg-[var(--surface-card)] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[var(--ink)] transition hover:border-[#FF5A36] hover:text-[#FF5A36] cursor-pointer"
+      className="rounded-full border border-[var(--bp-line)] bg-[var(--surface-card)] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[var(--ink)] transition hover:border-[var(--ink)] hover:text-[var(--ink)] cursor-pointer"
     >
       {label}
     </button>

@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, Loader2, RotateCcw, Send } from 'lucide-reac
 import { LanguageMode, translations } from '../../data/translations';
 import { SLOW_IN_OUT_EASE, SNAPPY_TRANSITION, SQUASH_STRETCH_PRESS } from '../../lib/motionPrinciples';
 import { CopyStackEmailButton } from '../RecruiterConversion';
+import { useReferrerSource } from '../../hooks/useReferrerSource';
 
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
@@ -92,7 +93,7 @@ function PillSelectorGroup<T extends string>({
               className={`relative overflow-hidden rounded-full border px-3.5 py-1.5 font-mono-tech text-[11px] font-medium transition-colors cursor-pointer ${
                 active
                   ? 'border-[var(--bp-navy)] bg-transparent text-[var(--bp-navy-ink)]'
-                  : 'border-[var(--bp-line)] bg-[var(--bp-card)] text-[var(--bp-ink)] hover:border-[#FF5A36]'
+                  : 'border-[var(--bp-line)] bg-[var(--bp-card)] text-[var(--bp-ink)] hover:border-[var(--ink)]'
               }`}
             >
               {active && (
@@ -104,7 +105,7 @@ function PillSelectorGroup<T extends string>({
               )}
               <span className="relative z-10 inline-flex items-center gap-1.5">
                 {active && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A36]" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" aria-hidden="true" />
                 )}
                 {opt.label}
               </span>
@@ -137,7 +138,7 @@ const FieldLabelRow: React.FC<FieldLabelRowProps> = ({
       {indexTag} // {label}
     </label>
     <span className="inline-flex items-center gap-1 font-mono-tech text-[9px] font-semibold uppercase tracking-wider text-[var(--bp-steel)]">
-      <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A36]" aria-hidden="true" />
+      <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" aria-hidden="true" />
       {requiredTag}
     </span>
   </div>
@@ -154,7 +155,7 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
   const convT = translations[lang].conversionPack;
   const isModal = variant === 'modal';
 
-  const [source, setSource] = useState<ReachOutSource>(DEFAULT_SOURCE);
+  const { detectedSource, source, setSource } = useReferrerSource();
   const [purpose, setPurpose] = useState<ReachOutPurpose>(DEFAULT_PURPOSE);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -175,7 +176,7 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
   const computedSubject = `New Portfolio Inquiry — ${purpose}`;
 
   const resetFormFields = () => {
-    setSource(DEFAULT_SOURCE);
+    setSource(detectedSource ?? DEFAULT_SOURCE);
     setPurpose(DEFAULT_PURPOSE);
     setName('');
     setEmail('');
@@ -260,7 +261,7 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
 
   const isBusy = status === 'submitting';
   const inputBaseClass =
-    'w-full rounded-[2px] border border-[var(--bp-line)] bg-[var(--bp-card)] px-3.5 py-2.5 text-sm text-[var(--bp-ink)] placeholder:text-[var(--bp-muted)] focus:outline-none focus:border-[#FF5A36] disabled:opacity-60 transition-colors';
+    'w-full rounded-[2px] border border-[var(--bp-line)] bg-[var(--bp-card)] px-3.5 py-2.5 text-sm text-[var(--bp-ink)] placeholder:text-[var(--bp-muted)] focus:outline-none focus:border-[var(--ink)] disabled:opacity-60 transition-colors';
 
   return (
     <div
@@ -278,7 +279,7 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--bp-line)] pb-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--bp-steel)]">
-            <span className="h-2 w-2 rounded-full bg-[#FF5A36] shrink-0" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[var(--ink)] shrink-0" aria-hidden="true" />
             <span>{copy.eyebrow}</span>
           </div>
           <h3 className="font-display text-xl sm:text-2xl font-black tracking-tight text-[var(--bp-ink)]">
@@ -311,10 +312,10 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: SLOW_IN_OUT_EASE }}
-            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[var(--bp-navy)] border-l-4 border-l-[#FF5A36] bg-[var(--bp-card)] p-3.5"
+            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[var(--bp-navy)] border-l-4 border-l-[var(--ink)] bg-[var(--bp-card)] p-3.5"
           >
             <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5A36]" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
               <div>
                 <p className="text-xs sm:text-sm font-bold text-[var(--bp-ink)]">
                   {copy.successTitle}
@@ -327,9 +328,9 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
             <button
               type="button"
               onClick={() => setStatus('idle')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--bp-line)] bg-[var(--bp-bg)] px-3 py-1 font-mono-tech text-[10px] font-medium text-[var(--bp-ink)] hover:border-[#FF5A36] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--bp-line)] bg-[var(--bp-bg)] px-3 py-1 font-mono-tech text-[10px] font-medium text-[var(--bp-ink)] hover:border-[var(--ink)] cursor-pointer"
             >
-              <RotateCcw className="h-3 w-3 text-[#FF5A36]" />
+              <RotateCcw className="h-3 w-3 text-[var(--ink)]" />
               <span>{copy.sendAnotherBtn}</span>
             </button>
           </motion.div>
@@ -344,9 +345,9 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: SLOW_IN_OUT_EASE }}
-            className="mt-4 flex items-center gap-2.5 rounded-[2px] border border-[#FF5A36] border-l-4 bg-[var(--bp-card)] p-3 text-xs sm:text-sm"
+            className="mt-4 flex items-center gap-2.5 rounded-[2px] border border-[var(--ink)] border-l-4 bg-[var(--bp-card)] p-3 text-xs sm:text-sm"
           >
-            <AlertCircle className="h-4 w-4 shrink-0 text-[#FF5A36]" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-[var(--ink)]" />
             <span className="font-medium text-[var(--bp-ink)]">{errorMessage}</span>
           </motion.div>
         )}
@@ -354,6 +355,26 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
 
       {/* Form */}
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-5">
+        {detectedSource && (
+          <div className="mb-1">
+            <span
+              data-referrer-badge={detectedSource}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--steel)]/35 bg-[var(--bp-card)] px-3 py-1 text-[11px] font-medium text-[var(--bp-ink)] shadow-xs"
+            >
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ink)]"
+                aria-hidden="true"
+              />
+              <span>
+                {copy.referrerGreetingPrefix}
+                {(copy.sources as readonly PillOption<ReachOutSource>[]).find(
+                  (opt) => opt.value === detectedSource
+                )?.label ?? detectedSource}
+                {copy.referrerGreetingSuffix}
+              </span>
+            </span>
+          </div>
+        )}
         <PillSelectorGroup
           indexTag="01"
           legend={copy.sourceQuestion}
@@ -472,16 +493,16 @@ export const ReachOutBlueprintForm: React.FC<ReachOutBlueprintFormProps> = ({
               disabled={isBusy}
               data-no-tactile=""
               whileTap={prefersReducedMotion || isBusy ? undefined : SQUASH_STRETCH_PRESS}
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--bp-navy)] px-6 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--bp-navy-ink)] hover:bg-[#FF5A36] hover:text-[#0F172A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-full bg-[var(--bp-navy)] px-6 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--bp-navy-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#0F172A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               {isBusy ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#FF5A36] group-hover:text-[#0F172A]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--ink)] group-hover:text-[#0F172A]" />
                   <span>{copy.sendingBtn}</span>
                 </>
               ) : (
                 <>
-                  <Send className="h-3.5 w-3.5 text-[#FF5A36] group-hover:text-[#0F172A]" />
+                  <Send className="h-3.5 w-3.5 text-[var(--ink)] group-hover:text-[#0F172A]" />
                   <span>{copy.submitBtn}</span>
                 </>
               )}

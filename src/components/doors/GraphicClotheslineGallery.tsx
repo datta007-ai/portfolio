@@ -60,10 +60,10 @@ export const GraphicClotheslineGallery: React.FC<GraphicClotheslineGalleryProps>
       return (
         <div className="flex h-full flex-col justify-between bg-[#F8F7F4] p-4 text-[#111111]">
           <div className="flex items-center justify-between border-b border-black/15 pb-2">
-            <span className="font-mono-tech text-[9px] uppercase tracking-widest text-[#E63946]">
+            <span className="font-mono-tech text-[9px] uppercase tracking-widest text-[var(--ink)]">
               01 // SWISS
             </span>
-            <span className="h-2.5 w-2.5 rounded-full bg-[#E63946]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--ink)]" />
           </div>
           <p className="font-display text-3xl font-black tracking-tighter leading-none">
             Aa Bb
@@ -74,7 +74,7 @@ export const GraphicClotheslineGallery: React.FC<GraphicClotheslineGalleryProps>
           <div className="grid grid-cols-4 gap-1 pt-2 border-t border-black/15">
             <span className="h-3 rounded-xs bg-[#F8F7F4] border border-black/20" />
             <span className="h-3 rounded-xs bg-[#111111]" />
-            <span className="h-3 rounded-xs bg-[#E63946]" />
+            <span className="h-3 rounded-xs bg-[var(--ink)]" />
             <span className="h-3 rounded-xs bg-[#5C5C5C]" />
           </div>
         </div>
@@ -87,7 +87,7 @@ export const GraphicClotheslineGallery: React.FC<GraphicClotheslineGalleryProps>
           <span className="font-mono-tech text-[9px] uppercase tracking-widest text-[#93C5FD]">
             18 HUBS // 7 ENGINES
           </span>
-          <svg viewBox="0 0 120 70" className="w-full h-24 text-[#E63946]" fill="none" aria-hidden="true">
+          <svg viewBox="0 0 120 70" className="w-full h-24 text-[var(--ink)]" fill="none" aria-hidden="true">
             <path d="M12 52 Q 42 14, 68 38 T 108 18" stroke="currentColor" strokeWidth="2.5" />
             <path d="M16 24 L 54 48 L 96 44" stroke="#93C5FD" strokeWidth="1.2" strokeDasharray="3 3" />
             <circle cx="12" cy="52" r="4" fill="#F8F7F4" />
@@ -111,7 +111,7 @@ export const GraphicClotheslineGallery: React.FC<GraphicClotheslineGalleryProps>
             <span className="font-mono-tech text-[9px] text-[#34D399]">+24.8%</span>
           </div>
           <div className="space-y-1.5 my-2">
-            <div className="h-2 w-4/5 rounded-xs bg-[#E63946]" />
+            <div className="h-2 w-4/5 rounded-xs bg-[var(--ink)]" />
             <div className="h-2 w-3/5 rounded-xs bg-white/30" />
             <div className="h-2 w-11/12 rounded-xs bg-[#DFC075]" />
           </div>
@@ -131,7 +131,7 @@ export const GraphicClotheslineGallery: React.FC<GraphicClotheslineGalleryProps>
           <div className="rounded-md bg-[#FFFFFF] p-2 border border-black/10 h-10" />
           <div className="rounded-md bg-[#111111] p-2 h-10" />
           <div className="col-span-2 rounded-md bg-[#FFFFFF] p-2 border border-black/10 h-9 flex items-center justify-between">
-            <span className="h-2 w-12 rounded bg-[#E63946]" />
+            <span className="h-2 w-12 rounded bg-[var(--ink)]" />
             <span className="h-2 w-6 rounded bg-black/20" />
           </div>
         </div>
@@ -207,7 +207,7 @@ export const GraphicClotheslineGallery: React.FC<GraphicClotheslineGalleryProps>
                   <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.14em] text-[#A8A29E]">
                     {poster.num} // {poster.category}
                   </span>
-                  <p className="mt-0.5 font-display text-sm font-bold text-[#F5F4F0] group-hover:text-[#E63946] transition-colors">
+                  <p className="mt-0.5 font-display text-sm font-bold text-[#F5F4F0] group-hover:text-[var(--ink)] transition-colors">
                     {poster.title}
                   </p>
                 </div>
@@ -242,7 +242,7 @@ export const GraphicClotheslineGallery: React.FC<GraphicClotheslineGalleryProps>
             >
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
                 <div>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E63946]">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink)]">
                     {selectedPoster.num} // {selectedPoster.category}
                   </span>
                   <h4 className="font-display text-lg font-bold text-[#FFFFFF]">
@@ -253,7 +253,7 @@ export const GraphicClotheslineGallery: React.FC<GraphicClotheslineGalleryProps>
                   type="button"
                   onClick={() => setSelectedPosterId(null)}
                   aria-label={t.closeLightbox}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#FFFFFF] hover:bg-[#E63946] cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#FFFFFF] hover:bg-[var(--ink)] hover:text-[var(--surface)] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>

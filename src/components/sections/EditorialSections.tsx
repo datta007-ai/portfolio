@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
@@ -15,8 +17,8 @@ import {
   Send,
 } from 'lucide-react';
 import { ReachOutBlueprintForm } from '../contact/ReachOutBlueprintForm';
-import { ReplayIntroTrigger } from '../PortfolioMotionPolish';
 import { RoleFilteredWorkGrid } from '../RecruiterConversion';
+import { SplitCoordinateHeadline } from '../motion/BlueprintMotionPrimitives';
 import {
   DisciplineDoorId,
   portfolioData,
@@ -35,6 +37,7 @@ import {
 
 interface EditorialSectionsProps {
   lang: LanguageMode;
+  theme?: 'light' | 'dark';
   doorCommand?: DoorNavigationCommand | null;
   isDoorStudioOpen?: boolean;
   studioHostEl?: HTMLElement | null;
@@ -46,12 +49,12 @@ interface EditorialSectionsProps {
   onNavigateSection?: (target: ScrollTargetId) => void;
   onSelectCaseStudy: (item: SelectedWorkItem) => void;
   onOpenWindow: (id: WindowId) => void;
-  onReplayIntro?: () => void;
   onContactSubmittingChange?: (submitting: boolean) => void;
 }
 
 export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   lang,
+  theme = 'light',
   doorCommand = null,
   isDoorStudioOpen = false,
   studioHostEl = null,
@@ -63,18 +66,34 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
   onNavigateSection,
   onSelectCaseStudy,
   onOpenWindow,
-  onReplayIntro,
   onContactSubmittingChange,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const timelineCardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const workSectionRef = useRef<HTMLElement | null>(null);
   const storyContainerRef = useRef<HTMLDivElement | null>(null);
   const footerContainerRef = useRef<HTMLElement | null>(null);
+  const contactFlipInnerRef = useRef<HTMLDivElement | null>(null);
+  const contactTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const contactBackBtnRef = useRef<HTMLButtonElement | null>(null);
+  const wasContactFlippedRef = useRef<boolean>(false);
 
   const [expandedTimelineIds, setExpandedTimelineIds] = useState<string[]>(['srm-ap']);
   const [activeTimelineIdx, setActiveTimelineIdx] = useState<number>(0);
+  const [workInView, setWorkInView] = useState<boolean>(false);
   const [storyInView, setStoryInView] = useState<boolean>(false);
   const [footerInView, setFooterInView] = useState<boolean>(false);
+  const [contactFlipped, setContactFlipped] = useState<boolean>(false);
+
+  // Move focus cleanly to the visible face when the Contact 3D card flips
+  useEffect(() => {
+    if (contactFlipped && !wasContactFlippedRef.current) {
+      window.requestAnimationFrame(() => contactBackBtnRef.current?.focus({ preventScroll: true }));
+    } else if (!contactFlipped && wasContactFlippedRef.current) {
+      window.requestAnimationFrame(() => contactTriggerRef.current?.focus({ preventScroll: true }));
+    }
+    wasContactFlippedRef.current = contactFlipped;
+  }, [contactFlipped]);
   const [runtimeEmail, setRuntimeEmail] = useState<string>('');
   const [emailCopied, setEmailCopied] = useState(false);
   const [footerTimeText, setFooterTimeText] = useState<string>('');
@@ -143,7 +162,9 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.target === storyContainerRef.current) {
+          if (entry.target === workSectionRef.current) {
+            setWorkInView(entry.isIntersecting);
+          } else if (entry.target === storyContainerRef.current) {
             setStoryInView(entry.isIntersecting);
           } else if (entry.target === footerContainerRef.current) {
             setFooterInView(entry.isIntersecting);
@@ -152,10 +173,35 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
       },
       { threshold: 0.01 }
     );
+    if (workSectionRef.current) obs.observe(workSectionRef.current);
     if (storyContainerRef.current) obs.observe(storyContainerRef.current);
     if (footerContainerRef.current) obs.observe(footerContainerRef.current);
     return () => obs.disconnect();
   }, []);
+
+  // GSAP 3D Book Flip for the #0D0D0D Contact card
+  useEffect(() => {
+    const inner = contactFlipInnerRef.current;
+    if (!inner) return;
+
+    if (prefersReducedMotion) {
+      gsap.set(inner, { rotateY: 0, y: 0 });
+      return;
+    }
+
+    const tl = gsap.timeline();
+    tl.to(inner, {
+      rotateY: contactFlipped ? 180 : 0,
+      duration: 0.55,
+      ease: 'power3.inOut',
+    }, 0)
+      .to(inner, { y: -8, duration: 0.275, ease: 'power2.out' }, 0)
+      .to(inner, { y: 0, duration: 0.275, ease: 'power2.in' }, 0.275);
+
+    return () => {
+      tl.kill();
+    };
+  }, [contactFlipped, prefersReducedMotion]);
 
   const handleToggleTimeline = (id: string) => {
     setExpandedTimelineIds((prev) =>
@@ -189,6 +235,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
       {/* ================= FOUR ARCHED DOORS INTERACTIVE STAGE ================= */}
       <DoorsShowcaseSection
         lang={lang}
+        theme={theme}
         doorCommand={doorCommand}
         studioHostEl={studioHostEl}
         onActiveDoorChange={onActiveDoorChange}
@@ -199,10 +246,11 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
         onSelectCaseStudy={onSelectCaseStudy}
       />
 
-      {/* ================= ROLE-FILTERED SELECTED WORK MATRIX (GSAP Flip) ================= */}
+      {/* ================= ROLE-FILTERED SELECTED WORK MATRIX (GSAP Flip + 3D Book Flip) ================= */}
       <section
         id="work"
-        className={`relative z-10 border-t border-[var(--border)] bg-[var(--bp-bg)] py-16 sm:py-20 ${
+        ref={workSectionRef}
+        className={`relative z-10 overflow-hidden border-t border-[var(--border)] bg-[var(--bp-bg)] py-16 sm:py-20 ${
           isDoorStudioOpen ? 'hidden' : ''
         }`}
         style={{
@@ -211,17 +259,32 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
           backgroundSize: '36px 36px',
         }}
       >
-        <div className="mx-auto max-w-[82rem] px-5 sm:px-10 md:pr-28">
+        {/* Section-Local Background Animation strictly inside 02 / WORK (paused off-screen) */}
+        <div
+          aria-hidden="true"
+          data-work-local-bg=""
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div
+            className="section-drift-sweep absolute -inset-y-12 left-0 w-[60%]"
+            style={{
+              animationPlayState:
+                !workInView || isDoorStudioOpen || prefersReducedMotion ? 'paused' : 'running',
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1320px] px-[clamp(20px,6vw,96px)] md:pr-28">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--bp-line)] pb-5">
-            <div>
-              <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF5A36]">
-                02 // {convT.workEyebrow}
-              </p>
-              <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--bp-ink)]">
-                {convT.workHeading}
-              </h2>
-            </div>
-            <p className="max-w-md text-xs sm:text-sm leading-relaxed text-[var(--bp-muted)]">
+            <SplitCoordinateHeadline
+              coordinate="02"
+              eyebrow={convT.workEyebrow}
+              lines={[convT.workHeading]}
+              as="h2"
+              eyebrowClassName="text-[var(--bp-muted)]"
+              headingClassName="mt-1.5 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.03em] text-[var(--bp-ink)]"
+            />
+            <p className="max-w-md text-[14px] leading-[1.55] text-[var(--bp-muted)]">
               {convT.workSubheading}
             </p>
           </div>
@@ -301,20 +364,23 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                   </svg>
 
                   <div className="relative z-10">
-                    <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--mute)]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--mute)]" />
-                      <span>{storyT.eyebrow}</span>
-                    </div>
-
-                    <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink)]">
-                      {storyT.heading}
-                    </h2>
+                    <SplitCoordinateHeadline
+                      coordinate="03"
+                      eyebrow={storyT.eyebrow}
+                      lines={[storyT.heading]}
+                      as="h2"
+                      eyebrowClassName="tracking-[0.16em] text-[var(--mute)]"
+                      headingClassName="mt-2 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.03em] text-[var(--ink)]"
+                    />
 
                     {/* Massive 4-Digit Vertical Odometer Reel Year */}
                     <div className="mt-4 flex items-center gap-0.5 font-display text-[72px] sm:text-[96px] font-bold tracking-[-0.04em] text-[var(--ink)] leading-none">
                       {Array.from(activeYearStr).map((digit, dIdx) => (
                         <div key={dIdx} className="relative h-[1em] overflow-hidden">
-                          <AnimatePresence mode="popLayout" initial={false}>
+                          <span aria-hidden="true" className="invisible inline-block tabular-nums">
+                            {digit}
+                          </span>
+                          <AnimatePresence initial={false}>
                             <motion.span
                               key={`${dIdx}-${digit}`}
                               initial={prefersReducedMotion ? { opacity: 0.7 } : { y: '100%', opacity: 0 }}
@@ -324,7 +390,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                                 duration: prefersReducedMotion ? 0.08 : 0.36,
                                 ease: [0.22, 1, 0.36, 1],
                               }}
-                              className="inline-block tabular-nums"
+                              className="absolute inset-0 inline-block tabular-nums"
                             >
                               {digit}
                             </motion.span>
@@ -405,7 +471,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                                 <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--mute)]">
                                   {isJa ? entry.periodJa : entry.periodEn}
                                 </span>
-                                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium uppercase text-[#E63946]">
+                                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium uppercase text-[var(--ink)]">
                                   {isJa ? entry.kindJa : entry.kindEn}
                                 </span>
                               </div>
@@ -419,7 +485,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
 
                             <ChevronDown
                               className={`mt-2 h-5 w-5 text-[var(--mute)] transition-transform duration-200 ${
-                                expanded ? 'rotate-180 text-[#E63946]' : ''
+                                expanded ? 'rotate-180 text-[var(--ink)]' : ''
                               }`}
                             />
                           </button>
@@ -446,112 +512,233 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
       </div>
       </div>
 
-      {/* ================= CONTACT FOOTER (Coordinated Surface & High-Contrast Controls) ================= */}
+      {/* ================= CONTACT FOOTER (Locked #0D0D0D Charcoal Monochrome Surface) ================= */}
       <footer
         id="contact"
         ref={footerContainerRef}
-        className={`relative z-20 -mt-8 overflow-hidden rounded-t-[2rem] border-t border-[var(--border)] bg-[var(--surface)]/86 text-[var(--ink)] pt-16 sm:pt-24 pb-16 shadow-[0_-12px_32px_-16px_rgba(17,17,17,0.12)] ${
+        style={
+          {
+            '--ink': '#F4F4F2',
+            '--mute': '#9A9A95',
+            '--border': 'rgba(244, 244, 242, 0.16)',
+            '--btn-primary-bg': '#F4F4F2',
+            '--btn-primary-ink': '#0D0D0D',
+            '--btn-secondary-bg': '#171717',
+            '--btn-secondary-ink': '#F4F4F2',
+            '--surface-card': '#171717',
+            '--bp-bg': '#141414',
+            '--bp-card': '#1C1C1B',
+            '--bp-ink': '#F4F4F2',
+            '--bp-navy': '#F4F4F2',
+            '--bp-navy-ink': '#0D0D0D',
+            '--bp-steel': '#A8A8A3',
+            '--bp-muted': '#8E8E89',
+            '--bp-line': 'rgba(244, 244, 242, 0.16)',
+            '--bp-grid': 'rgba(244, 244, 242, 0.04)',
+            '--steel': '#A8A8A3',
+            '--navy': '#F4F4F2',
+          } as React.CSSProperties
+        }
+        className={`relative z-20 -mt-8 overflow-hidden rounded-t-[28px] border-t border-white/10 bg-[#0D0D0D] text-[#F4F4F2] pt-16 sm:pt-24 pb-16 shadow-[0_-12px_32px_-16px_rgba(0,0,0,0.45)] ${
           isDoorStudioOpen ? 'hidden' : ''
         }`}
       >
+        {/* Section-Local Dark Architectural Backdrop strictly inside 04 / CONTACT (paused off-screen) */}
+        <div
+          aria-hidden="true"
+          data-contact-local-bg=""
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div
+            className="section-drift-sweep-dark absolute -inset-y-12 right-0 w-[62%]"
+            style={{
+              animationPlayState:
+                !footerInView || isDoorStudioOpen || prefersReducedMotion ? 'paused' : 'running',
+            }}
+          />
+        </div>
 
-        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--mute)]">
-            <span className="relative flex h-2 w-2">
-              <span
-                style={{
-                  animationPlayState:
-                    !footerInView || isDoorStudioOpen || prefersReducedMotion ? 'paused' : 'running',
-                }}
-                className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-70"
-              />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#16A34A]" />
-            </span>
-            <span>{footerBandT.badge}</span>
+        <div className="relative z-10 mx-auto max-w-[1320px] px-[clamp(20px,6vw,96px)]">
+          {/* 3D Book Flip Contact Card wrapped strictly in monochrome rotating BorderBeam */}
+          <div
+            data-contact-border-beam=""
+            data-active={footerInView && !prefersReducedMotion ? 'true' : 'false'}
+            className="contact-mono-beam w-full"
+          >
+            <div
+              className="book-flip-scene w-full rounded-[24px]"
+              data-contact-flip-state={contactFlipped ? 'back' : 'front'}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape' && contactFlipped) {
+                  e.stopPropagation();
+                  setContactFlipped(false);
+                }
+              }}
+            >
+            <div ref={contactFlipInnerRef} className="book-flip-card grid">
+              {/* FRONT FACE: Editorial Lockup + Quick Actions */}
+              <div
+                aria-hidden={contactFlipped}
+                inert={contactFlipped || undefined}
+                className={`book-flip-face col-start-1 row-start-1 rounded-[24px] border border-white/10 bg-[#121211]/85 p-6 sm:p-10 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.65)] ${
+                  contactFlipped ? 'pointer-events-none' : ''
+                } ${prefersReducedMotion && contactFlipped ? 'hidden' : ''}`}
+              >
+                <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[#9A9A95]">
+                  <span className="h-2 w-2 rounded-full bg-[#4ADE80]/90" aria-hidden="true" />
+                  <span>{isJa ? footerBandT.badge : 'AVAILABLE FOR NEW WORK'}</span>
+                </div>
+
+                <SplitCoordinateHeadline
+                  coordinate="04"
+                  eyebrow={headerExtT.navContact}
+                  lines={[footerBandT.headlinePrimary, footerBandT.headlineSecondary]}
+                  as="h2"
+                  className="mt-5"
+                  eyebrowClassName="tracking-[0.18em] text-[#9A9A95]"
+                  headingClassName="mt-2 font-display text-[clamp(2.1rem,4vw,3.6rem)] font-black tracking-[-0.035em] leading-[1.0]"
+                  lineClassNames={['text-[#F4F4F2]', 'text-[#787874]']}
+                />
+
+                <p className="mt-4 max-w-xl text-[14px] sm:text-[15px] leading-[1.55] text-[#9A9A95]">
+                  {footerBandT.subcopy}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <button
+                    ref={contactTriggerRef}
+                    type="button"
+                    aria-expanded={contactFlipped}
+                    tabIndex={contactFlipped ? -1 : 0}
+                    onClick={() => setContactFlipped(true)}
+                    data-contact-flip-trigger=""
+                    className="inline-flex items-center gap-2 rounded-full bg-[#F4F4F2] px-6 py-3 font-mono-tech text-xs font-semibold text-[#0D0D0D] transition hover:opacity-90 cursor-pointer"
+                  >
+                    <span>{isJa ? '問い合わせを開く' : 'Hire me'}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    tabIndex={contactFlipped ? -1 : 0}
+                    onClick={() => onNavigateSection?.('work')}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-5 py-3 font-mono-tech text-xs font-medium text-[#F4F4F2] transition hover:border-white/50 cursor-pointer"
+                  >
+                    <span>{isJa ? '制作実績を見る' : 'See my work'}</span>
+                  </button>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-6">
+                  <motion.button
+                    type="button"
+                    data-no-tactile=""
+                    tabIndex={contactFlipped ? -1 : 0}
+                    onClick={handleCopyEmail}
+                    animate={emailCopied && !prefersReducedMotion ? { scale: EXAGGERATED_POP_SCALE } : { scale: 1 }}
+                    transition={EXAGGERATED_TRANSITION}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-[#1A1A19] px-4 py-2 font-mono-tech text-[11px] font-medium text-[#F4F4F2] transition hover:border-white/45 cursor-pointer"
+                  >
+                    {emailCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                    <span>
+                      {emailCopied ? footerT.copiedEmail : runtimeEmail} ({footerT.copyEmail})
+                    </span>
+                  </motion.button>
+
+                  <button
+                    type="button"
+                    tabIndex={contactFlipped ? -1 : 0}
+                    onClick={() => openSafeMailto(runtimeEmail || getContactEmail())}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-[#1A1A19] px-4 py-2 font-mono-tech text-[11px] font-medium text-[#F4F4F2] transition hover:border-white/45 cursor-pointer"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    <span>{footerT.openMail}</span>
+                  </button>
+
+                  <a
+                    href="/resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={contactFlipped ? -1 : 0}
+                    role="button"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-[#1A1A19] px-4 py-2 font-mono-tech text-[11px] font-medium text-[#F4F4F2] transition hover:border-white/45 cursor-pointer"
+                  >
+                    <FileUser className="h-3.5 w-3.5" />
+                    <span>{footerT.resumeBtn}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    tabIndex={contactFlipped ? -1 : 0}
+                    onClick={() => onOpenWindow('figma')}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-[#1A1A19] px-4 py-2 font-mono-tech text-[11px] font-medium text-[#F4F4F2] transition hover:border-white/45 cursor-pointer"
+                  >
+                    <Layers className="h-3.5 w-3.5" />
+                    <span>{translations[lang].dock.apps.figma.label}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    tabIndex={contactFlipped ? -1 : 0}
+                    onClick={() => onOpenWindow('nihongo')}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-[#1A1A19] px-4 py-2 font-mono-tech text-[11px] font-medium text-[#F4F4F2] transition hover:border-white/45 cursor-pointer"
+                  >
+                    <Languages className="h-3.5 w-3.5" />
+                    <span>{translations[lang].dock.apps.nihongo.label}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    tabIndex={contactFlipped ? -1 : 0}
+                    onClick={() => onOpenWindow('contact')}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-[#1A1A19] px-4 py-2 font-mono-tech text-[11px] font-medium text-[#F4F4F2] transition hover:border-white/45 cursor-pointer"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    <span>{translations[lang].apps.contact.reachOutBtn}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* BACK FACE: Live Web3Forms Intake Form */}
+              <div
+                aria-hidden={!contactFlipped}
+                inert={!contactFlipped || undefined}
+                style={{ transform: prefersReducedMotion ? 'none' : undefined }}
+                className={`book-flip-face ${
+                  prefersReducedMotion ? '' : 'book-flip-face--back'
+                } col-start-1 row-start-1 rounded-[24px] border border-white/15 bg-[#121211] p-4 sm:p-6 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.65)] ${
+                  !contactFlipped ? 'pointer-events-none' : ''
+                } ${prefersReducedMotion && !contactFlipped ? 'hidden' : ''}`}
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#9A9A95]">
+                    04 // {translations[lang].apps.contact.reachOut.heading}
+                  </span>
+                  <button
+                    ref={contactBackBtnRef}
+                    type="button"
+                    aria-expanded={contactFlipped}
+                    tabIndex={contactFlipped ? 0 : -1}
+                    onClick={() => setContactFlipped(false)}
+                    data-contact-flip-back=""
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#1A1A19] px-3.5 py-1.5 font-mono-tech text-[11px] font-medium text-[#F4F4F2] transition hover:border-white/50 cursor-pointer"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <span>{isJa ? '戻る' : 'Back'}</span>
+                  </button>
+                </div>
+                <section id="reach-out" aria-label={translations[lang].apps.contact.reachOut.heading}>
+                  <ReachOutBlueprintForm
+                    lang={lang}
+                    variant="section"
+                    onSubmittingChange={onContactSubmittingChange}
+                  />
+                </section>
+              </div>
+            </div>
+            </div>
           </div>
 
-          <h2 className="mt-5 font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-[-0.035em] leading-[0.98]">
-            <span className="block text-[var(--ink)]">{footerBandT.headlinePrimary}</span>
-            <span className="block text-[var(--mute)]">{footerBandT.headlineSecondary}</span>
-          </h2>
-
-          <p className="mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[var(--mute)]">
-            {footerBandT.subcopy}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <motion.button
-              type="button"
-              data-no-tactile=""
-              onClick={handleCopyEmail}
-              animate={emailCopied && !prefersReducedMotion ? { scale: EXAGGERATED_POP_SCALE } : { scale: 1 }}
-              transition={EXAGGERATED_TRANSITION}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-5 py-3 font-mono-tech text-xs font-semibold text-[var(--btn-primary-ink)] shadow-sm transition-colors hover:bg-[#E63946] hover:text-white cursor-pointer"
-            >
-              {emailCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              <span>
-                {emailCopied ? footerT.copiedEmail : runtimeEmail} ({footerT.copyEmail})
-              </span>
-            </motion.button>
-
-            <button
-              type="button"
-              onClick={() => openSafeMailto(runtimeEmail || getContactEmail())}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-5 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
-            >
-              <Mail className="h-4 w-4 text-[#E63946]" />
-              <span>{footerT.openMail}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              role="button"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[var(--ink)] cursor-pointer"
-            >
-              <FileUser className="h-3.5 w-3.5 text-[#E63946]" />
-              <span>{footerT.resumeBtn}</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => onOpenWindow('figma')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[var(--ink)] cursor-pointer"
-            >
-              <Layers className="h-3.5 w-3.5 text-[#E63946]" />
-              <span>{translations[lang].dock.apps.figma.label}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onOpenWindow('nihongo')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[var(--ink)] cursor-pointer"
-            >
-              <Languages className="h-3.5 w-3.5 text-[#E63946]" />
-              <span>{translations[lang].dock.apps.nihongo.label}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onOpenWindow('contact')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-4 py-3 font-mono-tech text-xs font-medium text-[var(--btn-secondary-ink)] transition-colors hover:border-[#FF5A36] cursor-pointer"
-            >
-              <Send className="h-3.5 w-3.5 text-[#FF5A36]" />
-              <span>{translations[lang].apps.contact.reachOutBtn}</span>
-            </button>
-          </div>
-
-          <section id="reach-out" aria-label={translations[lang].apps.contact.reachOut.heading} className="mt-10">
-            <ReachOutBlueprintForm
-              lang={lang}
-              variant="section"
-              onSubmittingChange={onContactSubmittingChange}
-            />
-          </section>
-
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 border-t border-[var(--border)] pt-12">
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 border-t border-white/10 pt-12">
             <div>
               <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--mute)] mb-4">
                 {footerBandT.colWork}
@@ -562,7 +749,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                     key={d.id}
                     type="button"
                     onClick={() => onOpenDoorDirect?.(d.id)}
-                    className="text-left text-sm font-medium text-[var(--ink)] transition hover:text-[#E63946] cursor-pointer"
+                    className="text-left text-sm font-medium text-[var(--ink)] transition hover:opacity-70 cursor-pointer"
                   >
                     {translations[lang].doorsSection.disciplines[d.id].nameplate}
                   </button>
@@ -580,7 +767,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                     key={navItem.target}
                     type="button"
                     onClick={() => onNavigateSection?.(navItem.target)}
-                    className="text-left text-sm font-medium text-[var(--ink)] transition hover:text-[#E63946] cursor-pointer"
+                    className="text-left text-sm font-medium text-[var(--ink)] transition hover:opacity-70 cursor-pointer"
                   >
                     {navItem.label}
                   </button>
@@ -605,21 +792,21 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                 <a
                   href={safeLinkedinHref}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[#E63946] hover:text-[#E63946]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                 >
                   LinkedIn <ArrowUpRight className="h-3 w-3" />
                 </a>
                 <a
                   href={safeGithubHref}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[#E63946] hover:text-[#E63946]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                 >
                   GitHub <ArrowUpRight className="h-3 w-3" />
                 </a>
                 <a
                   href={safeFigmaHref}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[#E63946] hover:text-[#E63946]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                 >
                   Figma <ArrowUpRight className="h-3 w-3" />
                 </a>
@@ -631,17 +818,10 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             <span>{footerT.copyright}</span>
             <span>{footerBandT.privacyLabel}</span>
             <div className="flex flex-wrap items-center gap-4">
-              {onReplayIntro && (
-                <ReplayIntroTrigger
-                  onReplay={onReplayIntro}
-                  label={convT.replayIntroBtn}
-                  ariaLabel={translations[lang].nav.replayIdAria}
-                />
-              )}
               <button
                 type="button"
                 onClick={() => onNavigateSection?.('top')}
-                className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition hover:text-[#E63946] cursor-pointer"
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition hover:opacity-70 cursor-pointer"
               >
                 <span>{headerExtT.backToTop}</span>
                 <ArrowUp className="h-3.5 w-3.5" />

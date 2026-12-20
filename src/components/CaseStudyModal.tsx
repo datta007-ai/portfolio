@@ -79,7 +79,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             {/* Header Bar */}
             <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface-subtle)] px-5 py-3.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="rounded-[2px] border border-[#E63946]/30 bg-[#E63946]/10 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#E63946]">
+                <span className="rounded-[2px] border border-[var(--ink)]/30 bg-[var(--ink)]/10 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[var(--ink)]">
                   {item.number}
                 </span>
                 <span className="font-mono-tech text-xs font-medium uppercase tracking-wider text-[var(--mute)] truncate">
@@ -91,7 +91,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label={workT.backToProjects}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] text-[var(--btn-secondary-ink)] hover:border-[#E63946] hover:text-[#E63946] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] text-[var(--btn-secondary-ink)] hover:border-[var(--ink)] hover:text-[var(--ink)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -103,7 +103,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 <h3 className="text-2xl font-bold tracking-tight text-[var(--ink)]">
                   {isJa ? item.titleJa : item.titleEn}
                 </h3>
-                <p className="mt-1 font-mono-tech text-xs text-[#E63946]">
+                <p className="mt-1 font-mono-tech text-xs text-[var(--ink)]">
                   {isJa ? item.roleJa : item.roleEn} · {isJa ? item.subtitleJa : item.subtitleEn}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -120,7 +120,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
               <div className="space-y-3 border-t border-[var(--border)] pt-4">
                 <div className="border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
-                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[#E63946]">
+                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[var(--ink)]">
                     {workT.problemLabel}
                   </span>
                   <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
@@ -137,8 +137,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   </p>
                 </div>
 
-                <div className="border border-[#E63946]/30 bg-[var(--surface-subtle)] p-4">
-                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[#E63946]">
+                <div className="border border-[var(--ink)]/30 bg-[var(--surface-subtle)] p-4">
+                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[var(--ink)]">
                     {workT.outcomeLabel}
                   </span>
                   <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
@@ -161,7 +161,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                     href={safeHref}
                     rel="noopener noreferrer"
                     role="button"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-5 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-5 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:opacity-88"
                   >
                     <span>{workT.liveBtn}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

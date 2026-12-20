@@ -8,5 +8,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
-
-.vercel
+test-results/
+playwright-report/
+playwright/.cache/

@@ -58,7 +58,7 @@ export const BootLog: React.FC<BootLogProps> = ({ isOpen, isExiting }) => {
             <li key={entry.atMs} className="flex items-center gap-1.5 leading-tight">
               <span
                 className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                  isLast ? 'bg-[#E63946] animate-pulse' : 'bg-[#111111]'
+                  isLast ? 'bg-[var(--ink)] animate-pulse' : 'bg-[#111111]'
                 }`}
               />
               <span className="truncate">{entry.text}</span>

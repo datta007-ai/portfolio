@@ -10,7 +10,7 @@ interface HeroDotMatrixProps {
 
 /**
  * Hero Architectural Backdrop: Dot Matrix Reveal (#04) + Warped Grid (#08)
- * Harmonized dynamically to light (#111111) / dark (#F5F4F0) theme ink + #E63946 vermilion glow.
+ * Harmonized dynamically to light (#111111) / dark (#F4F4F2) monochrome theme ink.
  */
 export const HeroDotMatrix: React.FC<HeroDotMatrixProps> = ({
   revealKey = 0,

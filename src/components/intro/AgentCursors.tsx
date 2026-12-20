@@ -185,8 +185,8 @@ export const AgentCursors: React.FC<AgentCursorsProps> = ({
           transform: 'translate3d(-120px, -120px, 0)',
         }}
       >
-        <CursorArrowSvg fill="#E63946" />
-        <span className="mt-3 rounded-full bg-[#E63946] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-white shadow-md">
+        <CursorArrowSvg fill="#111111" />
+        <span className="mt-3 rounded-full bg-[var(--ink)] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-white shadow-md">
           Datta
         </span>
       </div>

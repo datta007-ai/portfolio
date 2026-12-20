@@ -1,16 +1,17 @@
-/* Swiss Architectural Blueprint — Motion & Recruiter Conversion Polish */
+/* Swiss Architectural Blueprint — Monochrome + Slate System */
 :root {
   --chalk: #F6F7F4;
-  --navy: #07162B;
-  --steel: #3B6FA8;
-  --coral: #FF5A36;
-  --hairline: rgba(7, 22, 43, 0.16);
+  --navy: #111111;
+  --steel: #6E6E6A;
+  --coral: #111111;
+  --hairline: rgba(17, 17, 17, 0.14);
 }
 
 html[data-theme="dark"] {
-  --navy: #F6F7F4;
-  --steel: #93C5FD;
-  --hairline: rgba(246, 247, 244, 0.18);
+  --navy: #F4F4F2;
+  --steel: #9A9A95;
+  --coral: #F4F4F2;
+  --hairline: rgba(244, 244, 242, 0.16);
 }
 
 /* Portrait rig anchored at bottom center */
@@ -29,27 +30,27 @@ html[data-theme="dark"] {
   user-select: none;
 }
 
-/* Subtle active nav dot coral pulse */
+/* Subtle active nav dot (kept monochrome & scoped strictly where requested) */
 .nav-dot-pulse {
   display: inline-block;
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: var(--navy);
+  background: var(--ink);
   transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
 
 [data-reacting="true"] .nav-dot-pulse,
 .nav-dot-pulse[data-reacting="true"] {
-  background: var(--coral);
-  transform: scale(1.35);
-  box-shadow: 0 0 0 5px rgba(255, 90, 54, 0.22);
+  background: var(--ink);
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.16);
 }
 
-/* Scroll-linked blueprint ruler */
+/* Scroll-linked blueprint ruler — dark ink active + muted slate inactive ticks */
 .blueprint-ruler {
   position: fixed;
-  right: 16px;
+  right: 18px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
@@ -57,7 +58,7 @@ html[data-theme="dark"] {
   flex-direction: column;
   gap: 14px;
   pointer-events: none;
-  color: var(--navy);
+  color: #7A7A76;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 10px;
   letter-spacing: 0.14em;
@@ -69,14 +70,15 @@ html[data-theme="dark"] {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  opacity: 0.48;
+  color: #7A7A76;
+  opacity: 0.78;
   transition: opacity 200ms ease, color 200ms ease;
 }
 
 .blueprint-ruler__item[data-active="true"] {
   opacity: 1;
-  color: var(--coral);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .blueprint-ruler__tick {
@@ -85,6 +87,52 @@ html[data-theme="dark"] {
   background: currentColor;
   transform-origin: right center;
   transform: scaleX(var(--tick-scale, 0.45));
+}
+
+.blueprint-ruler__glider {
+  position: absolute;
+  right: -7px;
+  top: 0;
+  width: 3px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Auto-invert right-edge section rail over the locked #0D0D0D Contact surface */
+.blueprint-ruler[data-over-dark="true"] .blueprint-ruler__item {
+  color: #8E8E89;
+}
+
+.blueprint-ruler[data-over-dark="true"] .blueprint-ruler__item[data-active="true"] {
+  color: #F4F4F2;
+}
+
+.blueprint-ruler[data-over-dark="true"] .blueprint-ruler__glider {
+  background: #F4F4F2;
+}
+
+/* Magnetic Drafting CTA Monochrome Hairline Border Wipe */
+.magnetic-draft {
+  position: relative;
+  overflow: hidden;
+}
+
+.magnetic-wipe-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--ink);
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.magnetic-draft:hover .magnetic-wipe-ring,
+.magnetic-draft:focus-visible .magnetic-wipe-ring {
+  clip-path: inset(0 0% 0 0);
 }
 
 /* Flip-ready project grid */
@@ -106,9 +154,195 @@ html[data-theme="dark"] {
 @media (prefers-reduced-motion: reduce) {
   .portrait-rig,
   .nav-dot-pulse,
-  .blueprint-ruler__tick {
+  .blueprint-ruler__tick,
+  .blueprint-ruler__glider,
+  .magnetic-wipe-ring,
+  .section-drift-sweep,
+  .section-drift-sweep-dark {
     animation: none !important;
     transition: none !important;
-    transform: none !important;
   }
+}
+
+/* 3D Book Flip Utilities (Selected Work Cards & Contact Card) */
+.book-flip-scene {
+  perspective: 1200px;
+}
+
+.book-flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-flip-face--back {
+  transform: rotateY(180deg);
+}
+
+/* Section-local blueprint sheen & hairline drift (scoped strictly to #work & #contact) */
+@keyframes blueprintSweepLight {
+  0% {
+    transform: translate3d(-45%, 0, 0) skewX(-16deg);
+  }
+  50% {
+    transform: translate3d(45%, 0, 0) skewX(-16deg);
+  }
+  100% {
+    transform: translate3d(-45%, 0, 0) skewX(-16deg);
+  }
+}
+
+@keyframes blueprintSweepDark {
+  0% {
+    transform: translate3d(42%, 0, 0) skewX(14deg);
+  }
+  50% {
+    transform: translate3d(-42%, 0, 0) skewX(14deg);
+  }
+  100% {
+    transform: translate3d(42%, 0, 0) skewX(14deg);
+  }
+}
+
+.section-drift-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(17, 17, 17, 0.045) 45%,
+    rgba(17, 17, 17, 0.025) 55%,
+    transparent 100%
+  );
+  animation: blueprintSweepLight 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.section-drift-sweep-dark {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.045) 48%,
+    rgba(255, 255, 255, 0.02) 56%,
+    transparent 100%
+  );
+  animation: blueprintSweepDark 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Physical stacked card deck inside Discipline Rooms */
+.discipline-sheet {
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -28px rgba(17, 17, 17, 0.22), 0 2px 6px rgba(17, 17, 17, 0.04);
+  will-change: transform;
+}
+
+/* Monochrome CSP-safe BorderBeam strictly for 04 / CONTACT (#0D0D0D card) */
+@property --contact-beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes contactBeamSpin {
+  to {
+    --contact-beam-angle: 360deg;
+  }
+}
+
+.contact-mono-beam {
+  position: relative;
+  border-radius: 25px;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--contact-beam-angle),
+    rgba(244, 244, 242, 0.08) 0deg,
+    rgba(244, 244, 242, 0.08) 250deg,
+    rgba(244, 244, 242, 0.6) 318deg,
+    rgba(255, 255, 255, 0.78) 338deg,
+    rgba(244, 244, 242, 0.14) 360deg
+  );
+  animation: contactBeamSpin 4.2s linear infinite;
+}
+
+.contact-mono-beam[data-active="false"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-mono-beam {
+    animation: none !important;
+    background: rgba(244, 244, 242, 0.14);
+  }
+}
+
+/* Spine-Hinged 3D Book Flip Stage for 02 // SELECTED WORK */
+.work-book-stage {
+  perspective: 1600px;
+  perspective-origin: 50% 42%;
+}
+
+.work-folio-slot {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.work-folio-leaf {
+  position: relative;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.work-folio-outgoing {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+  border-radius: 22px;
+  background: var(--bp-card, #ffffff);
+  border: 1px solid var(--bp-line, rgba(17, 17, 17, 0.14));
+  box-shadow: 0 24px 48px -22px rgba(17, 17, 17, 0.28);
+  will-change: transform, opacity;
+}
+
+.work-folio-outgoing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.18) 0%,
+    rgba(17, 17, 17, 0.05) 14%,
+    transparent 38%,
+    rgba(17, 17, 17, 0.06) 100%
+  );
+  pointer-events: none;
+}
+
+.work-spine-crease {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 22px;
+  border-top-left-radius: 22px;
+  border-bottom-left-radius: 22px;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.16) 0%,
+    rgba(17, 17, 17, 0.04) 48%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
 }

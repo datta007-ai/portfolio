@@ -43,8 +43,8 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
               />
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#E63946]/30 bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#E63946]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#E63946]" />
+            <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--ink)]/30 bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" />
               LIVE
             </span>
           </div>
@@ -58,11 +58,11 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
                 ({isJa ? profile.pronounsJa : profile.pronounsEn})
               </span>
             </div>
-            <p className="mt-1 font-mono-tech text-[11px] font-medium text-[#E63946]">
+            <p className="mt-1 font-mono-tech text-[11px] font-medium text-[var(--ink)]">
               {isJa ? profile.roleTagJa : profile.roleTagEn}
             </p>
             <p className="mt-1.5 inline-flex items-center gap-1 font-mono-tech text-[11px] text-[var(--mute)]">
-              <MapPin className="h-3.5 w-3.5 text-[#E63946] shrink-0" />
+              <MapPin className="h-3.5 w-3.5 text-[var(--ink)] shrink-0" />
               <span>{isJa ? profile.locationJa : profile.locationEn}</span>
             </p>
           </div>
@@ -86,7 +86,7 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
             </div>
           </div>
 
-          <div className="mt-3 rounded-[2px] border border-[#E63946]/25 bg-[var(--surface-card)] px-3 py-2 font-mono-tech text-[10px] font-medium text-[var(--ink)]">
+          <div className="mt-3 rounded-[2px] border border-[var(--ink)]/25 bg-[var(--surface-card)] px-3 py-2 font-mono-tech text-[10px] font-medium text-[var(--ink)]">
             {t.openToWorkPill}
           </div>
         </div>
@@ -95,7 +95,7 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
           href={safeLinkedinHref}
           rel="noopener noreferrer"
           role="button"
-          className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF]"
+          className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]"
         >
           <span>{t.openBtn}</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -113,7 +113,7 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
                 key={edu.id}
                 className="flex items-start gap-2.5 border-b last:border-b-0 border-[var(--border)] pb-2.5 last:pb-0"
               >
-                <GraduationCap className="h-4 w-4 text-[#E63946] shrink-0 mt-0.5" />
+                <GraduationCap className="h-4 w-4 text-[var(--ink)] shrink-0 mt-0.5" />
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-[var(--ink)]">
                     {isJa ? edu.titleJa : edu.titleEn}
@@ -121,7 +121,7 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
                   <p className="text-[11px] text-[var(--mute)]">
                     {isJa ? edu.subtitleJa : edu.subtitleEn}
                   </p>
-                  <span className="font-mono-tech text-[10px] text-[#E63946]">
+                  <span className="font-mono-tech text-[10px] text-[var(--ink)]">
                     {isJa ? edu.periodJa : edu.periodEn}
                   </span>
                 </div>
@@ -140,15 +140,15 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
                 key={cert.titleEn}
                 href={safeLinkedinHref}
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-2 border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 hover:border-[#E63946]"
+                className="group flex items-center justify-between gap-2 border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 hover:border-[var(--ink)]"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <Award className="h-3.5 w-3.5 text-[#E63946] shrink-0" />
+                  <Award className="h-3.5 w-3.5 text-[var(--ink)] shrink-0" />
                   <span className="truncate text-xs font-medium text-[var(--ink)]">
                     {isJa ? cert.titleJa : cert.titleEn}
                   </span>
                 </div>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--mute)] group-hover:text-[#E63946] shrink-0" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--mute)] group-hover:text-[var(--ink)] shrink-0" />
               </a>
             ))}
           </div>
@@ -160,13 +160,13 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
               key={hl.id}
               href={safeLinkedinHref}
               rel="noopener noreferrer"
-              className="group border border-[var(--border)] bg-[var(--surface-card)] p-3.5 hover:border-[#E63946] flex flex-col justify-between gap-2"
+              className="group border border-[var(--border)] bg-[var(--surface-card)] p-3.5 hover:border-[var(--ink)] flex flex-col justify-between gap-2"
             >
               <div className="flex items-center justify-between">
-                <span className="rounded-[2px] border border-[#E63946]/30 bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[#E63946]">
+                <span className="rounded-[2px] border border-[var(--ink)]/30 bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[var(--ink)]">
                   {isJa ? hl.tagJa : hl.tagEn}
                 </span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--mute)] group-hover:text-[#E63946]" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--mute)] group-hover:text-[var(--ink)]" />
               </div>
               <p className="text-xs font-bold text-[var(--ink)] leading-snug">
                 {isJa ? hl.titleJa : hl.titleEn}
@@ -193,7 +193,7 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
       <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-card)]">
-            <GitBranch className="h-4 w-4 text-[#E63946]" />
+            <GitBranch className="h-4 w-4 text-[var(--ink)]" />
           </div>
           <div>
             <p className="font-mono-tech text-sm font-bold text-[var(--ink)]">@{github.username}</p>
@@ -215,7 +215,7 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
           href={safeGithubHref}
           rel="noopener noreferrer"
           role="button"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[#E63946] hover:text-[#FFFFFF]"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]"
         >
           <span>{t.openBtn}</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -238,10 +238,10 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold text-[var(--ink)]">
-                      <FileCode2 className="h-4 w-4 text-[#E63946] shrink-0" />
+                      <FileCode2 className="h-4 w-4 text-[var(--ink)] shrink-0" />
                       {isJa ? proj.titleJa : proj.titleEn}
                     </span>
-                    <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[9px] font-medium text-[#E63946]">
+                    <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[9px] font-medium text-[var(--ink)]">
                       {proj.number}
                     </span>
                   </div>
@@ -267,7 +267,7 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
                     href={safeLiveHref}
                     rel="noopener noreferrer"
                     role="button"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3.5 py-2 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:border-[#E63946] hover:bg-[#E63946] hover:text-[#FFFFFF]"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3.5 py-2 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]"
                   >
                     <span>{t.launchBuildBtn}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

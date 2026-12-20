@@ -18,7 +18,7 @@ const EffectCardShell: React.FC<{
     <div className="mb-2.5 flex items-start justify-between gap-2">
       <div>
         <div className="flex items-center gap-2">
-          <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#E63946]">
+          <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[var(--ink)]">
             {num}
           </span>
           <h4 className="text-xs font-bold tracking-tight text-[var(--ink)]">{title}</h4>
@@ -153,7 +153,7 @@ const LiquidDistortionDemo: React.FC = () => {
         style={{ filter: prefersReducedMotion ? undefined : `url(#${filterId})` }}
         className="flex flex-col items-center gap-1 transition-all duration-200"
       >
-        <div className="h-8 w-24 rounded-full bg-gradient-to-r from-[#111111] to-[#E63946] flex items-center justify-center">
+        <div className="h-8 w-24 rounded-full bg-gradient-to-r from-[#111111] to-[#6E6E6A] flex items-center justify-center">
           <span className="font-mono-tech text-[11px] font-bold tracking-[0.2em] text-[#FFFFFF]">
             LIQUID
           </span>
@@ -171,8 +171,8 @@ const RecordWallDemo: React.FC = () => {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const sleeves = [
-    { num: '01', name: 'INVESTMENT CASE', accent: '#E63946' },
-    { num: '02', name: 'KRISHNA CORRIDOR', accent: '#E63946' },
+    { num: '01', name: 'INVESTMENT CASE', accent: '#6E6E6A' },
+    { num: '02', name: 'KRISHNA CORRIDOR', accent: '#6E6E6A' },
     { num: '03', name: 'SWISS UI LAB', accent: '#111111' },
   ];
 
@@ -295,7 +295,7 @@ const ParticleMorphDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
           cur[i].x += (tgt[i].x - cur[i].x) * 0.14;
           cur[i].y += (tgt[i].y - cur[i].y) * 0.14;
         }
-        ctx.fillStyle = shapeRef.current === 2 ? '#E63946' : isDark ? '#F5F4F0' : '#111111';
+        ctx.fillStyle = shapeRef.current === 2 ? '#6E6E6A' : isDark ? '#F5F4F0' : '#111111';
         ctx.beginPath();
         ctx.arc(cur[i].x, cur[i].y, 2, 0, Math.PI * 2);
         ctx.fill();
@@ -326,7 +326,7 @@ const ParticleMorphDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
       className="relative h-[112px] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)] cursor-pointer"
     >
       <canvas ref={canvasRef} className="h-full w-full block" />
-      <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-[2px] bg-[var(--surface-card)]/90 px-1.5 py-0.5 font-mono-tech text-[9px] font-semibold text-[#E63946]">
+      <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-[2px] bg-[var(--surface-card)]/90 px-1.5 py-0.5 font-mono-tech text-[9px] font-semibold text-[var(--ink)]">
         {shapeNames[shapeIdx]}
       </span>
     </button>
@@ -369,7 +369,7 @@ const DotMatrixRevealDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) =>
           const rad = revealed ? 1.3 + band * 2.2 : 0.6;
           ctx.fillStyle =
             band > 0.25
-              ? '#E63946'
+              ? '#6E6E6A'
               : revealed
               ? isDark
                 ? 'rgba(245, 244, 240, 0.5)'
@@ -442,7 +442,7 @@ const FloralScrambleDemo: React.FC = () => {
       className="relative flex h-[112px] items-center justify-center overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)] cursor-pointer"
     >
       <div className="relative h-14 w-14 flex items-center justify-center">
-        <span className="z-10 h-2.5 w-2.5 rounded-full bg-[#E63946]" />
+        <span className="z-10 h-2.5 w-2.5 rounded-full bg-[var(--ink)]" />
         {offsets.map((off, idx) => {
           const baseAngle = idx * 60;
           return (
@@ -478,7 +478,7 @@ const RiftTransitionDemo: React.FC = () => {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onClick={() => setOpen((v) => !v)}
-      className="relative flex h-[112px] items-center justify-center overflow-hidden border border-[rgba(15,23,42,0.1)] bg-[#E63946] cursor-pointer select-none"
+      className="relative flex h-[112px] items-center justify-center overflow-hidden border border-[rgba(15,23,42,0.1)] bg-[var(--ink)] cursor-pointer select-none"
     >
       <div className="text-center font-mono-tech text-[10px] font-semibold tracking-widest text-[#FFFFFF]">
         UNDERLYING // LAYER
@@ -497,7 +497,7 @@ const RiftTransitionDemo: React.FC = () => {
         transition={{ duration: prefersReducedMotion ? 0 : 0.36, ease: SLOW_IN_OUT_EASE }}
         className="absolute inset-y-0 right-0 w-1/2 border-l border-[var(--border)] bg-[var(--surface-card)] flex items-center justify-start pl-2"
       >
-        <span className="font-mono-tech text-[9px] font-bold text-[#E63946]">SEAM</span>
+        <span className="font-mono-tech text-[9px] font-bold text-[var(--ink)]">SEAM</span>
       </motion.div>
     </div>
   );
@@ -529,7 +529,7 @@ const GridCollageDemo: React.FC = () => {
             transition={POSE_SPRING}
             className={`flex items-center justify-center rounded-[2px] border font-mono-tech text-[10px] font-semibold ${
               wide
-                ? 'col-span-2 border-[#E63946] bg-[#E63946] text-[#FFFFFF]'
+                ? 'col-span-2 border-[var(--ink)] bg-[var(--ink)] text-[#FFFFFF]'
                 : 'border-[var(--border)] bg-[var(--surface-card)] text-[var(--ink)]'
             }`}
           >
@@ -625,7 +625,7 @@ const WarpedGridDemo: React.FC<{ tabActive: boolean }> = ({ tabActive }) => {
             ctx.lineTo(nxt.x, nxt.y);
             ctx.stroke();
           }
-          ctx.fillStyle = cur.heat > 0.1 ? '#E63946' : isDark ? '#F5F4F0' : '#111111';
+          ctx.fillStyle = cur.heat > 0.1 ? '#6E6E6A' : isDark ? '#F5F4F0' : '#111111';
           ctx.beginPath();
           ctx.arc(cur.x, cur.y, 1.3 + cur.heat * 2.2, 0, Math.PI * 2);
           ctx.fill();
@@ -690,13 +690,13 @@ const BookFlipDemo: React.FC = () => {
           style={{ backfaceVisibility: 'hidden' }}
           className="absolute inset-0 flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-card)] p-2.5 text-left"
         >
-          <span className="font-mono-tech text-[9px] font-semibold text-[#E63946]">FRONT PAGE</span>
+          <span className="font-mono-tech text-[9px] font-semibold text-[var(--ink)]">FRONT PAGE</span>
           <span className="font-mono-tech text-[10px] font-bold text-[var(--ink)]">FOLIO // 01</span>
         </div>
 
         <div
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-          className="absolute inset-0 flex flex-col justify-between border border-[#E63946] bg-[#E63946] p-2.5 text-left text-[#FFFFFF]"
+          className="absolute inset-0 flex flex-col justify-between border border-[var(--ink)] bg-[var(--ink)] p-2.5 text-left text-[#FFFFFF]"
         >
           <span className="font-mono-tech text-[9px] opacity-85">BACK SPEC</span>
           <span className="font-mono-tech text-[10px] font-bold">ROTATEY(-180)</span>
@@ -728,7 +728,7 @@ const WalkthroughZoomDemo: React.FC<{ zoomLabel: string }> = ({ zoomLabel }) => 
                 idx === 0
                   ? 'h-14 w-32 border-[var(--border)] bg-[var(--surface-subtle)]'
                   : idx === 1
-                  ? 'h-11 w-24 border-[#E63946] bg-[var(--surface-card)] font-semibold text-[#E63946]'
+                  ? 'h-11 w-24 border-[var(--ink)] bg-[var(--surface-card)] font-semibold text-[var(--ink)]'
                   : 'h-7 w-14 border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]'
               }`}
             >
@@ -747,7 +747,7 @@ const WalkthroughZoomDemo: React.FC<{ zoomLabel: string }> = ({ zoomLabel }) => 
           step="0.02"
           value={zoom}
           onChange={(e) => setZoom(Number.parseFloat(e.target.value))}
-          className="h-1 flex-1 accent-[#E63946] cursor-pointer"
+          className="h-1 flex-1 accent-[#111111] cursor-pointer"
         />
         <span className="w-8 text-right font-semibold text-[var(--ink)]">{zoom.toFixed(2)}</span>
       </label>

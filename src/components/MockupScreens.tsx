@@ -14,12 +14,12 @@ export const MockupScreen: React.FC<MockupScreenProps> = ({ theme, lang }) => {
       <div className="relative flex h-full w-full flex-col justify-between border border-[var(--border)] bg-[var(--surface-subtle)] p-3 text-[var(--ink)]">
         <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 bg-[#E63946]" aria-hidden="true" />
+            <span className="h-2 w-2 bg-[var(--ink)]" aria-hidden="true" />
             <span className="font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[var(--ink)]">
               SEC EDGAR // XBRL 10-K
             </span>
           </div>
-          <span className="rounded-[2px] border border-[#E63946]/30 bg-[#E63946]/10 px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[#E63946]">
+          <span className="rounded-[2px] border border-[var(--ink)]/30 bg-[var(--ink)]/10 px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[var(--ink)]">
             {isJa ? '貸借一致 $0.00' : 'BS CHECK $0.00'}
           </span>
         </div>
@@ -36,7 +36,7 @@ export const MockupScreen: React.FC<MockupScreenProps> = ({ theme, lang }) => {
               </div>
               <div className="flex justify-between">
                 <span className="text-[var(--mute)]">FRED 10Y</span>
-                <span className="font-semibold text-[#E63946]">4.18%</span>
+                <span className="font-semibold text-[var(--ink)]">4.18%</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[var(--mute)]">EV/EBITDA</span>
@@ -50,7 +50,7 @@ export const MockupScreen: React.FC<MockupScreenProps> = ({ theme, lang }) => {
               <span className="font-mono-tech text-[8.5px] uppercase tracking-wider text-[var(--mute)]">
                 {isJa ? 'モンテカルロ分布' : 'MONTE CARLO // REVERSE DCF'}
               </span>
-              <span className="font-mono-tech text-[8.5px] font-medium text-[#E63946]">50+ TESTS</span>
+              <span className="font-mono-tech text-[8.5px] font-medium text-[var(--ink)]">50+ TESTS</span>
             </div>
 
             <svg viewBox="0 0 220 58" className="w-full h-12" aria-hidden="true">
@@ -62,7 +62,7 @@ export const MockupScreen: React.FC<MockupScreenProps> = ({ theme, lang }) => {
                   width="14"
                   height={h}
                   rx="1"
-                  fill={i >= 3 && i <= 5 ? '#E63946' : 'var(--border)'}
+                  fill={i >= 3 && i <= 5 ? 'var(--ink)' : 'var(--border)'}
                 />
               ))}
               <line x1="120" y1="2" x2="120" y2="56" stroke="var(--ink)" strokeWidth="1.5" strokeDasharray="3 2" />
@@ -82,12 +82,12 @@ export const MockupScreen: React.FC<MockupScreenProps> = ({ theme, lang }) => {
     <div className="relative flex h-full w-full flex-col justify-between border border-[var(--border)] bg-[var(--surface-card)] p-3 text-[var(--ink)]">
       <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#E63946]" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-[var(--ink)]" aria-hidden="true" />
           <span className="font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[var(--ink)]">
             KRISHNA CORRIDOR // 7 ENGINES
           </span>
         </div>
-        <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[#E63946]">
+        <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[var(--ink)]">
           -34% STATES
         </span>
       </div>
@@ -103,13 +103,13 @@ export const MockupScreen: React.FC<MockupScreenProps> = ({ theme, lang }) => {
         <line x1="58" y1="78" x2="146" y2="74" stroke="var(--border)" strokeWidth="1.2" />
         <line x1="146" y1="74" x2="255" y2="76" stroke="var(--border)" strokeWidth="1.2" />
         <line x1="92" y1="28" x2="92" y2="74" stroke="var(--border)" strokeWidth="2" />
-        <line x1="168" y1="20" x2="168" y2="74" stroke="#E63946" strokeWidth="2.4" />
+        <line x1="168" y1="20" x2="168" y2="74" stroke="var(--ink)" strokeWidth="2.4" />
         <line x1="252" y1="26" x2="252" y2="76" stroke="var(--border)" strokeWidth="2" />
 
         <polyline
           points="36,22 105,28 168,20 168,74 255,76"
           fill="none"
-          stroke="#E63946"
+          stroke="var(--ink)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -130,7 +130,7 @@ export const MockupScreen: React.FC<MockupScreenProps> = ({ theme, lang }) => {
             cx={cx as number}
             cy={cy as number}
             r={keyNode ? 4.2 : 3}
-            fill={keyNode ? '#E63946' : 'var(--ink)'}
+            fill={keyNode ? 'var(--ink)' : 'var(--mute)'}
             stroke="var(--surface-card)"
             strokeWidth="1.2"
           />

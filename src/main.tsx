@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import './styles/portfolio-polish.css';
+import './styles/metal-fx.css';
 import { App } from './App';
 
 // Load editorial Google Fonts on first frame after mount so CSS sheet parsing yields to initial React commit

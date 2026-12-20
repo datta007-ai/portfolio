@@ -1,14 +1,15 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type Lenis from 'lenis';
-import { ArrowUp } from 'lucide-react';
 import type { DisciplineDoorId, SelectedWorkItem, WindowId } from './data/portfolioData';
 import { ensureJaTranslations, LanguageMode, translations } from './data/translations';
 import { getValidatedLanguage, saveValidatedLanguage } from './lib/security';
 import type { LaunchOriginOffset } from './lib/motionPrinciples';
+import { publishLenisVelocity } from './lib/lenisBridge';
 import { useAnyExternalScrollLock } from './lib/scrollLock';
 import { IntroGate } from './components/intro/IntroGate';
 import { Navbar } from './components/Navbar';
 import { ScrollNameBackdrop } from './components/ScrollNameBackdrop';
+import { LiquidScrollTopButton } from './components/controls/LiquidScrollTopButton';
 import type { DoorNavigationCommand, ScrollTargetId } from './components/doors/DoorsShowcaseSection';
 
 const HeroSection = lazy(() =>
@@ -156,7 +157,10 @@ export function App() {
           lenisRef.current = lenis;
           scrollTriggerRefreshRef.current = () => ScrollTriggerMod.refresh();
 
-          lenis.on('scroll', ScrollTriggerMod.update);
+          lenis.on('scroll', (instance: { velocity: number }) => {
+            ScrollTriggerMod.update();
+            publishLenisVelocity(instance.velocity);
+          });
           const tick = (time: number) => {
             lenis.raf(time * 1000);
           };
@@ -164,6 +168,7 @@ export function App() {
           gsapMod.ticker.lagSmoothing(0);
 
           cleanup = () => {
+            publishLenisVelocity(0);
             gsapMod.ticker.remove(tick);
             lenis.destroy();
             lenisRef.current = null;
@@ -214,11 +219,6 @@ export function App() {
 
   const handleConsumeFlipState = useCallback(() => {
     setFlipState(null);
-  }, []);
-
-  const handleReplayIntro = useCallback(() => {
-    setFlipState(null);
-    setIntroOpen(true);
   }, []);
 
   const executeDirectScroll = useCallback((id: ScrollTargetId) => {
@@ -457,7 +457,7 @@ export function App() {
 
   return (
     <div
-      className={`studio-canvas relative min-h-screen w-full bg-[var(--bg)] text-[var(--ink)] selection:bg-[#E63946] selection:text-[#FFFFFF] ${
+      className={`studio-canvas relative min-h-screen w-full overflow-x-clip bg-[var(--bg)] text-[var(--ink)] selection:bg-[var(--ink)] selection:text-[#FFFFFF] ${
         lang === 'ja' ? 'font-jp' : ''
       }`}
     >
@@ -487,6 +487,7 @@ export function App() {
 
       <Navbar
         lang={lang}
+        theme={theme}
         introDismissed={introDismissed}
         flipState={flipState}
         activeDoorId={activeDoorId}
@@ -494,7 +495,6 @@ export function App() {
         reactionActive={reactionActive}
         onConsumeFlipState={handleConsumeFlipState}
         onSetLang={handleSetLang}
-        onReplayIntro={handleReplayIntro}
         onOpenFullscreenMenu={() => setFullscreenMenuOpen(true)}
         onOpenDoorDirect={handleOpenDoorDirect}
         onScrollToSection={handleScrollToSection}
@@ -525,6 +525,7 @@ export function App() {
               <MotionShell>
                 <EditorialSections
                   lang={lang}
+                  theme={theme}
                   doorCommand={doorCommand}
                   isDoorStudioOpen={doorWorkspaceOpen}
                   studioHostEl={studioHostEl}
@@ -536,7 +537,6 @@ export function App() {
                   onNavigateSection={(sec) => handleScrollToSection(sec)}
                   onSelectCaseStudy={setActiveCaseStudy}
                   onOpenWindow={handleOpenWindow}
-                  onReplayIntro={handleReplayIntro}
                   onContactSubmittingChange={setIsContactSubmitting}
                 />
               </MotionShell>
@@ -545,17 +545,13 @@ export function App() {
         </div>
       </main>
 
-      {/* Floating Bottom-Right Back-to-Top Arrow when scrolled down */}
+      {/* Floating Bottom-Right WebGL Liquid-Metal Scroll-to-Top Arrow */}
       {showBackToTop && !anyModalOrTransitionLock && introDismissed && (
-        <button
-          type="button"
+        <LiquidScrollTopButton
           onClick={() => executeDirectScroll('top')}
-          aria-label={translations[lang].headerExt.backToTop}
+          ariaLabel="Scroll to top"
           title={translations[lang].headerExt.backToTop}
-          className="no-print fixed bottom-6 right-6 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] shadow-[0_12px_28px_rgba(17,17,17,0.28)] transition hover:bg-[#E63946] hover:text-white hover:scale-105 cursor-pointer"
-        >
-          <ArrowUp className="h-4 w-4" />
-        </button>
+        />
       )}
 
       <Suspense fallback={null}>
@@ -597,7 +593,6 @@ export function App() {
               onFocusApp={focusApp}
               onCloseApp={handleCloseApp}
               onMinimizeApp={handleMinimizeApp}
-              onReplayIntro={handleReplayIntro}
             />
           )}
         </MotionShell>

@@ -155,7 +155,7 @@ export const jaTranslations = {
           subtitle: 'エディトリアル組版・ポスター構成・ビジュアルアイデンティティ',
           bullets: [
             'Archivo 900の見出しとBodoni Modaイタリックを軸にした力強い対比',
-            '#F8F7F4の生成り紙面、#111111の墨インク、#E63946の朱色を基調とした配色',
+            '#F6F7F4のチョーク紙面、#111111の墨インク、#6E6E6Aのスレートを基調としたモノクローム配色',
             '非対称スイス・ポスター構図とモジュラー型ストーリーテリング',
             '複雑な金融指標や経路データを明快に伝える図解設計力',
             'IDパスからWebインターフェースまで一貫したアートディレクション',
@@ -337,6 +337,8 @@ export const jaTranslations = {
           subheading:
             '知ったきっかけとご用件を選択して、このまま直接メッセージを送信できます。',
           subjectLabel: '送信件名',
+          referrerGreetingPrefix: '流入元として「',
+          referrerGreetingSuffix: '」を自動選択しました（変更も可能です）',
           sourceQuestion: 'どこで私を知りましたか？',
           purposeQuestion: 'どのようなご用件ですか？',
           sources: [
@@ -473,7 +475,7 @@ export const jaTranslations = {
           num: '01',
           category: 'エディトリアル組版 · グリッド設計',
           title: 'スイス組版 & 朱墨ポスター見本',
-          desc: 'Archivo 900の大胆な見出し、Bodoni Modaのイタリック、生成り紙面#F8F7F4と朱色#E63946の緊密な対比を定義したビジュアル指針。',
+          desc: 'Archivo 900の大胆な見出し、Bodoni Modaのイタリック、チョーク紙面#F6F7F4と墨インク#111111の緊密な対比を定義したモノクローム指針。',
           tags: ['Archivo 900', 'Bodoni Moda', '配色規律'],
           theme: 'swiss',
           quote: '節度ある余白、力強いコントラスト、構造で語るデザイン。',
@@ -526,6 +528,10 @@ export const jaTranslations = {
         dataQuant: 'データ・金融定量',
         uiuxSystems: 'UI/UXシステム',
       },
+      specSheetBtn: '仕様シート',
+      hideSpecBtn: '仕様を閉じる',
+      openLiveSite: '公開サイトを開く',
+      sourceProfile: 'ソース・プロフィール',
       projectSummaries: {
         investmentCase:
           'SEC EDGAR XBRL・Finnhub・FRED連携と.xlsx出力を備えたFastAPI + React/TS米国株DCFバリュエーション基盤。',
@@ -535,6 +541,55 @@ export const jaTranslations = {
           'モダンWebスタックで構築した開発者スキル評価・ランキングワークフロー。',
         srmPortal:
           'Figmaで設計した大学ポータルの情報設計刷新・コンポーネントシステム。',
+      },
+      projectSpecs: {
+        investmentCase: [
+          {
+            label: '構成技術',
+            value: 'FastAPI · React · TypeScript · SQLAlchemy · Neon PostgreSQL',
+          },
+          {
+            label: '検証体制',
+            value: '50件以上の自動テスト · 再現性の高いDCF計算',
+          },
+          {
+            label: '出力機能',
+            value: '複数シート構成の.xlsxバリュエーション帳票出力',
+          },
+        ],
+        krishnaCorridor: [
+          { label: '構成技術', value: 'TypeScript · React · Vercel' },
+          {
+            label: '注力領域',
+            value: 'グラフ探索・最短経路ルーティング・段階的可視化',
+          },
+          {
+            label: '応答性能',
+            value: 'クライアント側実行による即時の経路更新',
+          },
+        ],
+        hackRanker: [
+          { label: '構成技術', value: 'React · TypeScript' },
+          {
+            label: '注力領域',
+            value: '構造化スコアリング・絞り込み・リーダーボードUI',
+          },
+          { label: '公開状況', value: 'GitHubにて開発・公開中' },
+        ],
+        srmPortal: [
+          {
+            label: '使用ツール',
+            value: 'Figma · デザインシステムトークン · プロトタイプ',
+          },
+          {
+            label: '注力領域',
+            value: '情報設計の整理・視認性向上・迅速なナビゲーション',
+          },
+          {
+            label: '調査背景',
+            value: 'SRM大学AP校の学生向け施設・導線調査に基づく設計',
+          },
+        ],
       },
     },
 } as const satisfies TranslationBundle;

@@ -6,6 +6,7 @@ import { Lanyard } from './Lanyard';
 import { InkFlower } from './InkFlower';
 import { AgentCursors } from './AgentCursors';
 import { BootLog } from './BootLog';
+import { useMagneticDraft } from '../motion/BlueprintMotionPrimitives';
 
 interface IntroGateProps {
   isOpen: boolean;
@@ -42,6 +43,8 @@ export const IntroGate: React.FC<IntroGateProps> = ({ isOpen, lang, onStartExit,
   const autoPullTimerRef = useRef<number>(0);
   const autoPullStartPosRef = useRef<{ x: number; y: number } | null>(null);
   const autoPullDomRef = useRef<HTMLDivElement | null>(null);
+  const skipBtnRef = useRef<HTMLButtonElement | null>(null);
+  useMagneticDraft(skipBtnRef, 5, !isOpen);
 
   const [bloomActive, setBloomActive] = useState<boolean>(false);
   const [cursorsActive, setCursorsActive] = useState<boolean>(false);
@@ -353,11 +356,14 @@ export const IntroGate: React.FC<IntroGateProps> = ({ isOpen, lang, onStartExit,
       />
 
       <button
+        ref={skipBtnRef}
         type="button"
         onClick={triggerOpenSequence}
-        className="fixed top-5 right-6 z-40 rounded-full border border-black/20 bg-white/95 px-4 py-1.5 font-mono-tech text-[11px] uppercase tracking-widest text-[#111111] transition hover:bg-[#111111] hover:text-[#FFFFFF] cursor-pointer"
+        data-magnetic-cta=""
+        className="magnetic-draft fixed top-5 right-6 z-40 rounded-full border border-black/20 bg-white/95 px-4 py-1.5 font-mono-tech text-[11px] uppercase tracking-widest text-[#111111] transition hover:bg-[#111111] hover:text-[#FFFFFF] cursor-pointer"
       >
-        {t.skipBtn}
+        <span className="magnetic-wipe-ring" aria-hidden="true" />
+        <span>{t.skipBtn}</span>
       </button>
 
       <div ref={bigMaskRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[15]">

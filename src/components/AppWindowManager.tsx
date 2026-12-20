@@ -29,7 +29,6 @@ interface AppWindowManagerProps {
   onFocusApp: (id: WindowId) => void;
   onCloseApp: (id: WindowId) => void;
   onMinimizeApp: (id: WindowId) => void;
-  onReplayIntro: () => void;
 }
 
 interface SingleWindowProps {
@@ -44,7 +43,6 @@ interface SingleWindowProps {
   onFocus: () => void;
   onClose: () => void;
   onMinimize: () => void;
-  onReplayIntro: () => void;
   reducedMotion: boolean;
 }
 
@@ -60,7 +58,6 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
   onFocus,
   onClose,
   onMinimize,
-  onReplayIntro,
   reducedMotion,
 }) => {
   const dragControls = useDragControls();
@@ -79,7 +76,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
       case 'github':
         return <GitHubApp lang={lang} />;
       case 'resume':
-        return <ResumeApp lang={lang} onReplayIntro={onReplayIntro} />;
+        return <ResumeApp lang={lang} />;
       case 'about_txt':
         return <AboutMeWindow lang={lang} />;
       case 'contact':
@@ -105,7 +102,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
           <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-[var(--border)]" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-[#E63946] shrink-0">{renderWindowIcon(windowId, 'h-4 w-4')}</span>
+              <span className="text-[var(--ink)] shrink-0">{renderWindowIcon(windowId, 'h-4 w-4')}</span>
               <span className="font-mono-tech text-xs font-medium text-[var(--ink)] truncate">
                 {appMeta.title}
               </span>
@@ -232,7 +229,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
             }
             className="flex items-center gap-2 min-w-0"
           >
-            <span className="text-[#E63946] shrink-0">{renderWindowIcon(windowId, 'h-3.5 w-3.5')}</span>
+            <span className="text-[var(--ink)] shrink-0">{renderWindowIcon(windowId, 'h-3.5 w-3.5')}</span>
             <span className="font-mono-tech text-[11px] font-medium tracking-wide text-[var(--ink)] truncate">
               {appMeta.title}
             </span>
@@ -252,7 +249,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
                 href={liveUrl}
                 rel="noopener noreferrer"
                 role="button"
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[10px] font-medium text-[var(--btn-secondary-ink)] hover:border-[#E63946] hover:text-[#E63946]"
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[10px] font-medium text-[var(--btn-secondary-ink)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
               >
                 <span>{dockText.openLiveSameTab}</span>
                 <ArrowUpRight className="h-3 w-3" />
@@ -285,7 +282,6 @@ export const AppWindowManager: React.FC<AppWindowManagerProps> = ({
   onFocusApp,
   onCloseApp,
   onMinimizeApp,
-  onReplayIntro,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [maximizedMap, setMaximizedMap] = useState<Partial<Record<WindowId, boolean>>>({});
@@ -337,7 +333,6 @@ export const AppWindowManager: React.FC<AppWindowManagerProps> = ({
             onFocus={() => onFocusApp(id)}
             onClose={() => onCloseApp(id)}
             onMinimize={() => onMinimizeApp(id)}
-            onReplayIntro={onReplayIntro}
             reducedMotion={prefersReducedMotion}
           />
         );

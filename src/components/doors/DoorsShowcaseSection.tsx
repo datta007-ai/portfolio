@@ -30,6 +30,7 @@ function readDoorIdFromHash(): DisciplineDoorId | null {
 
 interface DoorsShowcaseSectionProps {
   lang: LanguageMode;
+  theme?: 'light' | 'dark';
   doorCommand?: DoorNavigationCommand | null;
   studioHostEl?: HTMLElement | null;
   onActiveDoorChange?: (doorId: DisciplineDoorId | null) => void;
@@ -42,6 +43,7 @@ interface DoorsShowcaseSectionProps {
 
 export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
   lang,
+  theme = 'light',
   doorCommand = null,
   studioHostEl = null,
   onActiveDoorChange,
@@ -388,7 +390,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
                     hoveredDoorIdx <= 1 ? 'right-4' : 'left-4'
                   }`}
                 >
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E63946]">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink)]">
                     {doorsT.disciplines[hoveredDoor.id].nameplate}
                   </span>
                   <h3 className="mt-1.5 font-display text-2xl font-bold text-[var(--ink)] leading-snug">
@@ -400,7 +402,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
                         key={b}
                         className="flex items-start gap-2 text-xs leading-snug text-[var(--mute)]"
                       >
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E63946]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink)]" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -543,7 +545,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
                     className="mb-8 flex-1 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/95 p-6 sm:p-7 shadow-[0_24px_48px_-24px_rgba(17,17,17,0.24)]"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#E63946]">
+                      <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[var(--ink)]">
                         <span
                           className="h-2.5 w-2.5 rounded-full"
                           style={{ backgroundColor: activeDoor.wallColorHex }}
@@ -565,7 +567,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
                           key={bullet}
                           className="flex items-start gap-2 text-sm leading-snug text-[var(--mute)]"
                         >
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E63946]" />
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink)]" />
                           <span>{bullet}</span>
                         </li>
                       ))}
@@ -622,6 +624,7 @@ export const DoorsShowcaseSection: React.FC<DoorsShowcaseSectionProps> = ({
             key={`workspace-${activeDoor.id}`}
             door={activeDoor}
             lang={lang}
+            theme={theme}
             reducedMotion={prefersReducedMotion}
             onBackToDoors={() =>
               runCloseDoorSequence(undefined, { restoreFocusToDoor: true })

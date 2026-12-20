@@ -7,6 +7,7 @@ import { HeroDotMatrix } from './HeroDotMatrix';
 import { RoleFlipbook } from './hero/RoleFlipbook';
 import { VideoBackground } from './VideoBackground';
 import { PortraitReactionRig } from './PortfolioMotionPolish';
+import { SplitCoordinateHeadline, useMagneticDraft } from './motion/BlueprintMotionPrimitives';
 
 interface HeroSectionProps {
   lang: LanguageMode;
@@ -37,6 +38,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const portraitRevealRef = useRef<HTMLDivElement | null>(null);
   const portraitBoxRef = useRef<HTMLDivElement | null>(null);
   const portraitImgRef = useRef<HTMLImageElement | null>(null);
+  const hireBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const prefersReducedMotion = usePrefersReducedMotion();
   const profile = portfolioProfile;
@@ -57,6 +59,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   // Cursor-reactive layered 3D head/shoulder tracking disabled cleanly on touch & reduced motion
   const motionDisabled = prefersReducedMotion || isTouchOnly;
+  useMagneticDraft(hireBtnRef, 5, motionDisabled || paused);
 
   useEffect(() => {
     const el = heroRef.current;
@@ -326,23 +329,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }`}
       />
 
-      {/* Main Content Container */}
-      <div className="relative mx-auto flex min-h-[100dvh] lg:h-full max-w-[88rem] flex-col justify-between lg:justify-center px-5 sm:px-14 lg:px-[5.5rem] pt-24 pb-[3.5rem]">
+      {/* Main Content Container (balanced inset canvas margins) */}
+      <div className="relative mx-auto flex min-h-[100dvh] lg:h-full max-w-[1320px] flex-col justify-between lg:justify-center px-[clamp(20px,6vw,96px)] pt-24 pb-[3.5rem]">
         {/* Left Column */}
-        <div ref={headlineRef} className="relative z-20 max-w-[44rem] pt-2 lg:pt-0">
-          <p className="inline-flex items-center gap-2 font-mono-tech text-[11px] sm:text-xs tracking-[0.06em] text-[var(--mute)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--mute)]" aria-hidden="true" />
-            <span>{heroExtT.kicker}</span>
-          </p>
-
-          <h1 className="mt-3 sm:mt-4 font-display tracking-[-0.04em] leading-[1.0]">
-            <span className="hero-title-ink block text-[clamp(44px,5.6vw,84px)] font-bold text-[var(--ink)]">
-              {heroExtT.hiLine}
-            </span>
-            <span className="block text-[clamp(40px,5.1vw,76px)] font-bold text-[var(--mute)]">
-              {heroExtT.iAmALine}
-            </span>
-          </h1>
+        <div ref={headlineRef} className="relative z-20 max-w-[40rem] pt-2 lg:pt-0">
+          <SplitCoordinateHeadline
+            coordinate="01"
+            eyebrow={heroExtT.kicker}
+            lines={[heroExtT.hiLine, heroExtT.iAmALine]}
+            immediateReady={introDismissed}
+            as="h1"
+            eyebrowClassName="tracking-[0.16em] text-[var(--mute)]"
+            headingClassName="mt-3 sm:mt-4 font-display tracking-[-0.04em] leading-[1.0]"
+            lineClassNames={[
+              'hero-title-ink text-[clamp(2.35rem,4.6vw,4.25rem)] font-bold text-[var(--ink)]',
+              'text-[clamp(2.1rem,4vw,3.6rem)] font-bold text-[var(--mute)]',
+            ]}
+          />
 
           {/* 09 Book Flip Spiral Pad */}
           <RoleFlipbook
@@ -351,9 +354,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="mt-3 sm:mt-4 w-[285px] sm:w-[365px] lg:w-[390px]"
           />
 
-          {/* Tactile Squash & Stretch CTAs ("Hire me ->" & "See my work") */}
+          {/* Tactile Magnetic Drafting CTAs ("Hire me ->" & "See my work") */}
           <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
             <button
+              ref={hireBtnRef}
               type="button"
               onClick={() => onNavigateSection('contact')}
               onMouseEnter={() => onHireHoverChange?.(true)}
@@ -361,8 +365,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               onFocus={() => onHireHoverChange?.(true)}
               onBlur={() => onHireHoverChange?.(false)}
               data-hire-me-cta=""
-              className="group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--btn-primary-bg)] pl-6 pr-2.5 text-sm font-medium text-[var(--btn-primary-ink)] shadow-[0_12px_28px_-10px_rgba(17,17,17,0.35)] transition hover:bg-[#E63946] hover:text-white cursor-pointer"
+              data-magnetic-cta=""
+              className="magnetic-draft group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--btn-primary-bg)] pl-6 pr-2.5 text-sm font-medium text-[var(--btn-primary-ink)] shadow-[0_12px_28px_-10px_rgba(17,17,17,0.35)] transition hover:opacity-90 cursor-pointer"
             >
+              <span className="magnetic-wipe-ring" aria-hidden="true" />
               <span>{heroExtT.ctaHire}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--btn-primary-ink)] text-[var(--btn-primary-bg)] transition-transform duration-200 group-hover:translate-x-0.5">
                 <ArrowRight className="h-4 w-4" />
@@ -449,7 +455,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               e.stopPropagation();
               onOpenAbilityCard();
             }}
-            className="absolute left-[8%] bottom-[16%] z-30 inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--clock-bg)] px-4 sm:px-5 py-2.5 text-xs font-medium text-[var(--clock-ink)] shadow-[0_12px_28px_rgba(17,17,17,0.3)] transition hover:bg-[#E63946] hover:text-white hover:scale-105 cursor-pointer"
+            className="absolute left-[8%] bottom-[16%] z-30 inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--clock-bg)] px-4 sm:px-5 py-2.5 text-xs font-medium text-[var(--clock-ink)] shadow-[0_12px_28px_rgba(17,17,17,0.3)] transition hover:scale-105 cursor-pointer"
           >
             {heroExtT.abilityCardPill}
           </button>
@@ -457,8 +463,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Full-Width Bottom Hero Status Bar */}
-      <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-30 h-[3.5rem] border-t border-[var(--border)] bg-transparent px-5 sm:px-14 lg:px-[5.5rem]">
-        <div className="mx-auto flex h-full max-w-[88rem] items-center justify-between font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[var(--mute)]">
+      <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-30 h-[3.5rem] border-t border-[var(--border)] bg-transparent">
+        <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between px-[clamp(20px,6vw,96px)] font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[var(--mute)]">
           <span className="truncate">{heroExtT.barLeft}</span>
           <span className="hidden sm:inline-block truncate">{heroExtT.barCenter}</span>
           <button

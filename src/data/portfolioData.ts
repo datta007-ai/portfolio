@@ -468,10 +468,10 @@ export const portfolioData = {
       liveUrl: EXTERNAL_LINKS.figmaProfile,
       embedUrl: EXTERNAL_LINKS.figmaEmbed,
       tokens: [
-        { nameEn: 'Warm Canvas', nameJa: '背景キャンバス', hex: '#F8F7F4' },
+        { nameEn: 'Warm Canvas', nameJa: '背景キャンバス', hex: '#F6F7F4' },
         { nameEn: 'Surface White', nameJa: 'カード表面白', hex: '#FFFFFF' },
         { nameEn: 'Ink Charcoal', nameJa: 'インク墨黒', hex: '#111111' },
-        { nameEn: 'Vermilion Accent', nameJa: '朱アクセント', hex: '#E63946' },
+        { nameEn: 'Muted Slate', nameJa: 'スレート灰', hex: '#6E6E6A' },
       ],
     },
     linkedin: {
@@ -498,7 +498,7 @@ export const portfolioData = {
       username: 'datta007-ai',
       languages: [
         { name: 'TypeScript', dotColor: '#111111' },
-        { name: 'Python', dotColor: '#E63946' },
+        { name: 'Python', dotColor: '#6E6E6A' },
         { name: 'FastAPI', dotColor: '#0F766E' },
       ],
     },

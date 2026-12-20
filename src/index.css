@@ -48,7 +48,7 @@
 @property --accent {
   syntax: '<color>';
   inherits: true;
-  initial-value: #E63946;
+  initial-value: #111111;
 }
 @property --btn-primary-bg {
   syntax: '<color>';
@@ -154,35 +154,35 @@
 @layer base {
   :root,
   html[data-theme="light"] {
-    --bg: #E8E4E0;
-    --surface: #F5F4F0;
+    --bg: #EFECE6;
+    --surface: #F6F7F4;
     --surface-card: #FFFFFF;
-    --surface-subtle: #F8F7F4;
+    --surface-subtle: #F6F7F4;
     --ink: #111111;
-    --mute: #525252;
+    --mute: #6E6E6A;
     --border: rgba(17, 17, 17, 0.14);
-    --accent: #E63946;
+    --accent: #111111;
     --btn-primary-bg: #111111;
-    --btn-primary-ink: #FFFFFF;
+    --btn-primary-ink: #F4F4F2;
     --btn-secondary-bg: #FFFFFF;
     --btn-secondary-ink: #111111;
-    --clock-bg: rgba(17, 17, 17, 0.9);
-    --clock-ink: #F5F4F0;
-    --clock-label: #D6D3D1;
-    --nav-stuck-bg: rgba(232, 228, 224, 0.92);
-    --nav-studio-bg: rgba(251, 250, 248, 0.94);
-    --story-center-glow: rgba(252, 250, 248, 0.88);
-    --hero-watermark: rgba(255, 255, 255, 0.45);
+    --clock-bg: rgba(255, 255, 255, 0.72);
+    --clock-ink: #111111;
+    --clock-label: #6E6E6A;
+    --nav-stuck-bg: rgba(246, 247, 244, 0.85);
+    --nav-studio-bg: rgba(246, 247, 244, 0.85);
+    --story-center-glow: rgba(246, 247, 244, 0.88);
+    --hero-watermark: rgba(17, 17, 17, 0.045);
     --bp-bg: #F6F7F4;
     --bp-card: #FFFFFF;
-    --bp-ink: #0F172A;
-    --bp-navy: #1E2E4A;
-    --bp-navy-ink: #FFFFFF;
-    --bp-steel: #334155;
-    --bp-muted: #475569;
-    --bp-line: rgba(30, 46, 74, 0.16);
-    --bp-grid: rgba(30, 46, 74, 0.045);
-    --bp-coral: #FF5A36;
+    --bp-ink: #111111;
+    --bp-navy: #111111;
+    --bp-navy-ink: #F4F4F2;
+    --bp-steel: #52524E;
+    --bp-muted: #6E6E6A;
+    --bp-line: rgba(17, 17, 17, 0.14);
+    --bp-grid: rgba(17, 17, 17, 0.04);
+    --bp-coral: #111111;
     --bg-primary: var(--bg);
     --bg-white: var(--surface-subtle);
     --bg-alabaster: var(--bg);
@@ -193,35 +193,35 @@
   }
 
   html[data-theme="dark"] {
-    --bg: #141413;
-    --surface: #181716;
-    --surface-card: #1F1E1C;
-    --surface-subtle: #1B1A19;
-    --ink: #F5F4F0;
-    --mute: #A8A29E;
-    --border: rgba(255, 255, 255, 0.15);
-    --accent: #E63946;
-    --btn-primary-bg: #F5F4F0;
-    --btn-primary-ink: #111111;
-    --btn-secondary-bg: #1F1E1C;
-    --btn-secondary-ink: #F5F4F0;
-    --clock-bg: #FFFFFF;
-    --clock-ink: #111111;
-    --clock-label: #525252;
-    --nav-stuck-bg: rgba(20, 20, 19, 0.92);
-    --nav-studio-bg: rgba(24, 23, 22, 0.94);
-    --story-center-glow: rgba(24, 23, 22, 0.85);
-    --hero-watermark: rgba(255, 255, 255, 0.06);
-    --bp-bg: #0E1626;
-    --bp-card: #152036;
-    --bp-ink: #F6F7F4;
-    --bp-navy: #F6F7F4;
-    --bp-navy-ink: #0F172A;
-    --bp-steel: #CBD5E1;
-    --bp-muted: #94A3B8;
-    --bp-line: rgba(148, 163, 184, 0.24);
-    --bp-grid: rgba(148, 163, 184, 0.07);
-    --bp-coral: #FF5A36;
+    --bg: #0D0D0D;
+    --surface: #111111;
+    --surface-card: #171717;
+    --surface-subtle: #141414;
+    --ink: #F4F4F2;
+    --mute: #9A9A95;
+    --border: rgba(244, 244, 242, 0.14);
+    --accent: #F4F4F2;
+    --btn-primary-bg: #F4F4F2;
+    --btn-primary-ink: #0D0D0D;
+    --btn-secondary-bg: #171717;
+    --btn-secondary-ink: #F4F4F2;
+    --clock-bg: rgba(23, 23, 23, 0.82);
+    --clock-ink: #F4F4F2;
+    --clock-label: #9A9A95;
+    --nav-stuck-bg: rgba(13, 13, 13, 0.85);
+    --nav-studio-bg: rgba(13, 13, 13, 0.88);
+    --story-center-glow: rgba(17, 17, 17, 0.85);
+    --hero-watermark: rgba(244, 244, 242, 0.05);
+    --bp-bg: #0D0D0D;
+    --bp-card: #171717;
+    --bp-ink: #F4F4F2;
+    --bp-navy: #F4F4F2;
+    --bp-navy-ink: #0D0D0D;
+    --bp-steel: #B5B5AF;
+    --bp-muted: #8E8E89;
+    --bp-line: rgba(244, 244, 242, 0.16);
+    --bp-grid: rgba(244, 244, 242, 0.045);
+    --bp-coral: #F4F4F2;
   }
 
   html {

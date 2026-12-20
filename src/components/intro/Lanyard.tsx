@@ -121,7 +121,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
           transformOrigin: '50% 0%',
           transform: 'translate3d(50vw, -450px, 0) translate(-50%, 0)',
         }}
-        className={`fixed z-30 w-[260px] select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E63946] rounded-[16px] will-change-transform ${
+        className={`fixed z-30 w-[260px] select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] rounded-[16px] will-change-transform ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
@@ -159,7 +159,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
                 <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[#111111]">
                   {t.licenseTitle}
                 </span>
-                <span className="font-mono-tech text-[10px] font-medium text-[#E63946]">
+                <span className="font-mono-tech text-[10px] font-medium text-[var(--ink)]">
                   {profile.monogram}-2026
                 </span>
               </div>
@@ -183,7 +183,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
                 </picture>
                 <div
                   aria-hidden="true"
-                  className="absolute bottom-1.5 right-1.5 flex h-7 w-7 rotate-[-6deg] items-center justify-center rounded-[2px] border-2 border-[#E63946] bg-white/95 font-pixel text-[8px] font-bold text-[#E63946]"
+                  className="absolute bottom-1.5 right-1.5 flex h-7 w-7 rotate-[-6deg] items-center justify-center rounded-[2px] border-2 border-[var(--ink)] bg-white/95 font-pixel text-[8px] font-bold text-[var(--ink)]"
                 >
                   DA
                 </div>
@@ -192,7 +192,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
               <h2 className="mt-3 text-lg font-black tracking-tight text-[#111111] leading-none">
                 {profile.nameUpper}
               </h2>
-              <p className="mt-1.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#E63946] font-medium">
+              <p className="mt-1.5 font-mono-tech text-[10px] tracking-[0.14em] text-[var(--ink)] font-medium">
                 {t.role}
               </p>
               <p className="mt-1 font-mono-tech text-[10px] text-[#5C5C5C]">
@@ -221,7 +221,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
                   <div className="h-1 w-full overflow-hidden rounded-full bg-black/10">
                     <div
                       className={`h-full transition-all duration-150 ${
-                        pullProgress >= 95 ? 'bg-[#E63946] scale-y-125' : 'bg-[#111111]'
+                        pullProgress >= 95 ? 'bg-[var(--ink)] scale-y-125' : 'bg-[#111111]'
                       }`}
                       style={{ width: `${pullProgress}%` }}
                     />
@@ -262,7 +262,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
 
             <div className="w-full border-t border-black/10 pt-2.5 font-mono-tech text-[10px] text-[#5C5C5C]">
               <p className="truncate text-[#111111] font-medium">{siteUrl}</p>
-              <p className="mt-0.5 text-[9px] text-[#E63946]">{t.idleHint}</p>
+              <p className="mt-0.5 text-[9px] text-[var(--ink)]">{t.idleHint}</p>
             </div>
           </div>
         </div>

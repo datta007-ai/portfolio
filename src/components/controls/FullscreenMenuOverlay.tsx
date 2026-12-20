@@ -99,7 +99,7 @@ export const FullscreenMenuOverlay: React.FC<FullscreenMenuOverlayProps> = ({
           {/* Top Bar: Spark Identity + Close */}
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
             <div className="inline-flex items-center gap-2.5">
-              <Sparkles className="h-4 w-4 text-[#E63946]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 text-[var(--ink)]" aria-hidden="true" />
               <span className="font-display text-sm sm:text-base font-bold tracking-tight text-[#F5F4F0]">
                 {menuT.badge}
               </span>
@@ -108,7 +108,7 @@ export const FullscreenMenuOverlay: React.FC<FullscreenMenuOverlayProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#F5F4F0] transition hover:border-[#E63946] hover:bg-[#E63946] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#F5F4F0] transition hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
               <span>{menuT.closeBtn}</span>
@@ -137,7 +137,7 @@ export const FullscreenMenuOverlay: React.FC<FullscreenMenuOverlayProps> = ({
                     onClick={() => handleAction(item.action)}
                     className="group flex w-full items-baseline gap-4 sm:gap-6 py-1 text-left transition-transform duration-200 hover:translate-x-3 cursor-pointer"
                   >
-                    <span className="font-mono-tech text-xs sm:text-sm text-[#78716C] group-hover:text-[#E63946] transition-colors">
+                    <span className="font-mono-tech text-xs sm:text-sm text-[#78716C] group-hover:text-[var(--ink)] transition-colors">
                       {item.num}
                     </span>
                     <span className="font-display text-3xl sm:text-5xl lg:text-[52px] font-black tracking-[-0.03em] text-[#E7E5E4] group-hover:text-[#FFFFFF] leading-[1.08] transition-colors">

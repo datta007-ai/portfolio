@@ -94,7 +94,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                   initial={{ scale: 0.85, opacity: 0.45 }}
                   animate={{ scale: 1.35, opacity: 0 }}
                   transition={{ duration: 0.55, ease: SLOW_IN_OUT_EASE }}
-                  className="pointer-events-none absolute inset-0 rounded-full border border-[#E63946]"
+                  className="pointer-events-none absolute inset-0 rounded-full border border-[var(--ink)]"
                 />
               )}
 
@@ -114,8 +114,8 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                   isFocused
                     ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] shadow-sm'
                     : isOpen
-                    ? 'border-[#E63946]/40 bg-[var(--surface-subtle)] text-[#E63946]'
-                    : 'border-transparent bg-transparent text-[var(--ink)] hover:bg-[var(--surface-subtle)] hover:text-[#E63946]'
+                    ? 'border-[var(--ink)]/40 bg-[var(--surface-subtle)] text-[var(--ink)]'
+                    : 'border-transparent bg-transparent text-[var(--ink)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]'
                 }`}
               >
                 {renderWindowIcon(id, 'h-[18px] w-[18px]')}
@@ -132,7 +132,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                       : { delay: FOLLOW_THROUGH_DELAY_SEC, type: 'spring', stiffness: 460, damping: 22 }
                   }
                   className={`absolute -bottom-0.5 h-1 w-1 rounded-full ${
-                    isFocused ? 'bg-[#E63946]' : 'bg-[var(--ink)]'
+                    isFocused ? 'bg-[var(--ink)]' : 'bg-[var(--ink)]'
                   }`}
                 />
               )}

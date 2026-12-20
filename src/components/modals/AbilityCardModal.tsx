@@ -166,7 +166,7 @@ export const AbilityCardModal: React.FC<AbilityCardModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 font-mono-tech text-[11px] text-[#FFFFFF] transition hover:border-[#E63946] hover:bg-[#E63946] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 font-mono-tech text-[11px] text-[#FFFFFF] transition hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
                 <span>{t.close}</span>

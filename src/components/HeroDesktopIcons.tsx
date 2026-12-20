@@ -171,7 +171,7 @@ const FolderItem: React.FC<FolderItemProps> = ({
         zIndex: zBump ? 36 : 30,
         animationDelay: `${delayIdx * 0.55}s`,
       }}
-      className={`group relative flex w-[76px] min-h-[74px] flex-col items-center justify-center rounded-lg px-1 py-1.5 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E63946] transition-colors ${
+      className={`group relative flex w-[76px] min-h-[74px] flex-col items-center justify-center rounded-lg px-1 py-1.5 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] transition-colors ${
         isDesktop ? 'cursor-pointer active:cursor-grabbing' : 'cursor-pointer'
       } ${prefersReducedMotion ? '' : 'animate-folder-idle'} ${
         selected ? 'bg-[#111111]/[0.06] ring-1 ring-black/15' : 'hover:bg-[#111111]/[0.03]'

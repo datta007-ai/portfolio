@@ -1,5 +1,9 @@
 import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollNameBackdropProps {
   paused?: boolean;
@@ -11,49 +15,48 @@ export const ScrollNameBackdrop: React.FC<ScrollNameBackdropProps> = ({ paused =
   const prefersReducedMotion = usePrefersReducedMotion();
   const topTrackRef = useRef<HTMLDivElement | null>(null);
   const bottomTrackRef = useRef<HTMLDivElement | null>(null);
-  const pausedRef = useRef<boolean>(paused);
-  pausedRef.current = paused;
 
   useEffect(() => {
     const topEl = topTrackRef.current;
     const bottomEl = bottomTrackRef.current;
     if (!topEl || !bottomEl) return;
 
-    if (prefersReducedMotion) {
-      topEl.style.transform = 'translate3d(-8%, 0, 0)';
-      bottomEl.style.transform = 'translate3d(-18%, 0, 0)';
+    if (prefersReducedMotion || paused) {
+      gsap.set(topEl, { x: '-8%', y: 0 });
+      gsap.set(bottomEl, { x: '-18%', y: 0 });
       return;
     }
 
-    let rafId = 0;
+    // Routed cleanly through App's single GSAP ticker + Lenis ScrollTrigger loop
+    // Combines opposite horizontal tracks with slower ambient vertical depth parallax (Z-depth behind portrait)
+    const setTopX = gsap.quickSetter(topEl, 'x', 'px');
+    const setTopY = gsap.quickSetter(topEl, 'y', 'px');
+    const setBottomX = gsap.quickSetter(bottomEl, 'x', 'px');
+    const setBottomY = gsap.quickSetter(bottomEl, 'y', 'px');
 
-    const applyTransform = () => {
-      rafId = 0;
-      const doc = document.documentElement;
-      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const st = ScrollTrigger.create({
+      trigger: document.documentElement,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: true,
+      onUpdate: (self) => {
+        const p = self.progress;
+        const travelPx = p * 680;
+        setTopX(-travelPx);
+        setTopY(-p * 34);
+        setBottomX(travelPx - 680);
+        setBottomY(-p * 22);
+      },
+    });
 
-      // Top track slides left as user scrolls down; bottom track slides right
-      const travelPx = Math.round(progress * 680);
-      topEl.style.transform = `translate3d(${-travelPx}px, 0, 0)`;
-      bottomEl.style.transform = `translate3d(${travelPx - 680}px, 0, 0)`;
-    };
-
-    const scheduleUpdate = () => {
-      if (rafId !== 0 || pausedRef.current) return;
-      rafId = window.requestAnimationFrame(applyTransform);
-    };
-
-    applyTransform();
-    if (paused) return;
-
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    const p0 = st.progress;
+    setTopX(-p0 * 680);
+    setTopY(-p0 * 34);
+    setBottomX(p0 * 680 - 680);
+    setBottomY(-p0 * 22);
 
     return () => {
-      if (rafId !== 0) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
+      st.kill();
     };
   }, [prefersReducedMotion, paused]);
 
@@ -63,7 +66,7 @@ export const ScrollNameBackdrop: React.FC<ScrollNameBackdropProps> = ({ paused =
       data-scroll-name-backdrop=""
       className="pointer-events-none fixed inset-0 z-[1] overflow-hidden select-none flex flex-col justify-between py-[12vh] opacity-[0.07]"
     >
-      {/* Upper Track — Slides Left on Scroll */}
+      {/* Upper Track — Slides Left + Slow Vertical Depth on Scroll */}
       <div className="w-full overflow-hidden">
         <div
           ref={topTrackRef}
@@ -75,7 +78,7 @@ export const ScrollNameBackdrop: React.FC<ScrollNameBackdropProps> = ({ paused =
         </div>
       </div>
 
-      {/* Lower Track — Slides Right on Scroll */}
+      {/* Lower Track — Slides Right + Slow Vertical Depth on Scroll */}
       <div className="w-full overflow-hidden">
         <div
           ref={bottomTrackRef}

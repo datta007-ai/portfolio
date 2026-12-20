@@ -183,7 +183,7 @@ const enTranslations = {
           subtitle: 'Editorial Typography, Poster Grids & Visual Identity Systems',
           bullets: [
             'High-impact display typography pairing Archivo 900 with Bodoni Moda italic',
-            'Disciplined `#F8F7F4` off-white paper canvas, `#111111` ink & `#E63946` vermilion',
+            'Disciplined `#F6F7F4` chalk paper canvas, `#111111` ink & `#6E6E6A` slate',
             'Asymmetric Swiss poster compositions & modular visual storytelling',
             'Technical diagram clarity for complex quantitative & transit narratives',
             'Consistent art direction across interactive web, ID passes & case studies',
@@ -191,7 +191,7 @@ const enTranslations = {
           workspaceTag: 'DISCIPLINE 04 // GRAPHIC & EDITORIAL DIRECTION',
           workspaceHeadline: 'Editorial Poster Geometry, Ink Contrast & Brand Systems',
           workspaceLead:
-            'Every pixel adheres to disciplined print-inspired grid ratios, unmistakable ink contrast, and sharp vermilion focal points.',
+            'Every pixel adheres to disciplined print-inspired grid ratios, unmistakable ink contrast, and sharp monochrome focal points.',
           specimenHeading: 'TYPOGRAPHY & PALETTE SPECIMEN',
           specimenQuote: 'Clarity through restraint, sharp ink weight, and decisive editorial space.',
           channelsHeading: 'CURATED SHOWCASE & DIRECT CONTACT',
@@ -287,7 +287,7 @@ const enTranslations = {
           { id: 'motion', label: 'Motion' },
           { id: 'a11y', label: 'Contrast' },
         ] as const,
-        btnPrimary: 'Vermilion Action',
+        btnPrimary: 'Primary Action',
         btnSecondary: 'Sharp Tag Action',
         btnLive: 'Live Status Cue',
         embedHint: 'Sandboxed frame restricted strictly to figma.com origin.',
@@ -365,6 +365,8 @@ const enTranslations = {
           subheading:
             'Select how we crossed paths and what we can build together — sent straight to my inbox.',
           subjectLabel: 'SUBJECT',
+          referrerGreetingPrefix: 'Looks like you arrived from ',
+          referrerGreetingSuffix: ' — pre-selected below',
           sourceQuestion: 'How did you find me?',
           purposeQuestion: 'What are you looking for?',
           sources: [
@@ -502,7 +504,7 @@ const enTranslations = {
           num: '01',
           category: 'EDITORIAL TYPOGRAPHY · SYSTEM GRID',
           title: 'Swiss Poster & Ink Specimen',
-          desc: 'High-contrast display typography uniting Archivo 900 proportions, Bodoni Moda editorial italics, `#F8F7F4` off-white paper canvas, and vermilion `#E63946` focal geometry.',
+          desc: 'High-contrast display typography uniting Archivo 900 proportions, Bodoni Moda editorial italics, `#F6F7F4` chalk paper canvas, and `#111111` ink focal geometry.',
           tags: ['Archivo 900', 'Bodoni Moda', 'Color Systems'],
           theme: 'swiss',
           quote: 'Clarity through restraint, ink contrast & decisive negative space.',
@@ -555,6 +557,10 @@ const enTranslations = {
         dataQuant: 'Data & Quant',
         uiuxSystems: 'UI/UX Systems',
       },
+      specSheetBtn: 'Spec Sheet',
+      hideSpecBtn: 'Hide Spec',
+      openLiveSite: 'Open Live Site',
+      sourceProfile: 'Source / Profile',
       projectSummaries: {
         investmentCase:
           'FastAPI + React/TS DCF valuation platform with SEC EDGAR XBRL, Finnhub, FRED, and .xlsx export.',
@@ -563,6 +569,55 @@ const enTranslations = {
         hackRanker: 'Developer evaluation and ranking workflow built with modern web tooling.',
         srmPortal:
           'Architectural campus portal redesign and component system crafted in Figma.',
+      },
+      projectSpecs: {
+        investmentCase: [
+          {
+            label: 'Stack',
+            value: 'FastAPI · React · TypeScript · SQLAlchemy · Neon PostgreSQL',
+          },
+          {
+            label: 'Verification',
+            value: '50+ automated tests · deterministic DCF math',
+          },
+          {
+            label: 'Export',
+            value: 'Multi-sheet .xlsx valuation workbook export',
+          },
+        ],
+        krishnaCorridor: [
+          { label: 'Stack', value: 'TypeScript · React · Vercel' },
+          {
+            label: 'Focus',
+            value: 'Graph traversal, shortest-path routing & step visualization',
+          },
+          {
+            label: 'Latency',
+            value: 'Client-side execution for instant route updates',
+          },
+        ],
+        hackRanker: [
+          { label: 'Stack', value: 'React · TypeScript' },
+          {
+            label: 'Focus',
+            value: 'Structured scoring, filtering & clean leaderboard UX',
+          },
+          { label: 'Status', value: 'Active build on GitHub' },
+        ],
+        srmPortal: [
+          {
+            label: 'Tooling',
+            value: 'Figma · Design System Tokens · Interactive Prototype',
+          },
+          {
+            label: 'Focus',
+            value: 'Information hierarchy, reduced clutter & quick navigation',
+          },
+          {
+            label: 'Research',
+            value: 'Informed by SRM University AP student facility study',
+          },
+        ],
       },
     },
 } as const;
