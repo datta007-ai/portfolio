@@ -108,6 +108,7 @@ function MagneticActionLink({
     <a
       ref={linkRef}
       href={href}
+      target="_blank"
       tabIndex={tabIndex}
       rel="noopener noreferrer"
       data-magnetic-cta=""
@@ -280,6 +281,7 @@ function BookFlipProjectCard({
             />
             <a
               href={repoHref}
+              target="_blank"
               tabIndex={isFlipped ? -1 : 0}
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[var(--bp-muted)] underline underline-offset-4 transition hover:text-[var(--bp-ink)]"

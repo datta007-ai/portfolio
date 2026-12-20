@@ -26,7 +26,6 @@ import {
   copyTextSafely,
   getContactEmail,
   openSafeMailto,
-  openSafeUrlSameTab,
 } from '../../lib/security';
 import { GraphicClotheslineGallery } from './GraphicClotheslineGallery';
 import { DisciplineBackgroundVideo } from './DisciplineBackgroundVideo';
@@ -163,10 +162,8 @@ export const DisciplineWorkspaceOverlay: React.FC<DisciplineWorkspaceOverlayProp
   ) => (
     <a
       href={url}
-      onClick={(e) => {
-        e.preventDefault();
-        openSafeUrlSameTab(url);
-      }}
+      target="_blank"
+      rel="noopener noreferrer"
       className={className}
     >
       <span>{label}</span>

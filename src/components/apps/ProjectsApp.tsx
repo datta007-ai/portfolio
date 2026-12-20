@@ -71,7 +71,7 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({ lang }) => {
           {isAllowlistedHttpsUrl(primaryProject.liveUrl) && (
             <a
               href={primaryProject.liveUrl}
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
               role="button"
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]"
             >
@@ -139,7 +139,7 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({ lang }) => {
           {isAllowlistedHttpsUrl(secondaryProject.liveUrl) && (
             <a
               href={secondaryProject.liveUrl}
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
               role="button"
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]"
             >

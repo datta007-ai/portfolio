@@ -159,7 +159,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 {safeHref && (
                   <a
                     href={safeHref}
-                    rel="noopener noreferrer"
+                    target="_blank" rel="noopener noreferrer"
                     role="button"
                     className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-5 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:opacity-88"
                   >

@@ -243,7 +243,7 @@ export const ContactWindow: React.FC<WindowLangProps> = ({ lang }) => {
                 <a
                   key={ch.label}
                   href={href}
-                  rel="noopener noreferrer"
+                  target="_blank" rel="noopener noreferrer"
                   className="group flex items-center justify-between border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 hover:border-[var(--ink)]"
                 >
                   <div>

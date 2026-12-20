@@ -738,27 +738,38 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 border-t border-white/10 pt-12">
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 border-t border-white/10 pt-12 antialiased">
             <div>
-              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--mute)] mb-4">
+              <p className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7A7A76] mb-4">
                 {footerBandT.colWork}
               </p>
               <div className="grid grid-cols-2 gap-y-2.5 gap-x-4">
-                {portfolioData.doors.map((d) => (
-                  <button
-                    key={d.id}
-                    type="button"
-                    onClick={() => onOpenDoorDirect?.(d.id)}
-                    className="text-left text-sm font-medium text-[var(--ink)] transition hover:opacity-70 cursor-pointer"
-                  >
-                    {translations[lang].doorsSection.disciplines[d.id].nameplate}
-                  </button>
-                ))}
+                {portfolioData.doors.map((d) => {
+                  const titleCaseEn: Record<string, string> = {
+                    web: 'Web Development',
+                    app: 'App Development',
+                    uiux: 'UI/UX Design',
+                    graphic: 'Graphic Design',
+                  };
+                  const label = isJa
+                    ? translations[lang].doorsSection.disciplines[d.id].nameplate
+                    : (titleCaseEn[d.id] ?? translations[lang].doorsSection.disciplines[d.id].nameplate);
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => onOpenDoorDirect?.(d.id)}
+                      className="text-left text-[13.5px] font-normal tracking-[-0.01em] text-[#EAEAE6] transition hover:text-white hover:opacity-80 cursor-pointer"
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <div>
-              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--mute)] mb-4">
+              <p className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7A7A76] mb-4">
                 {footerBandT.colNavigate}
               </p>
               <div className="grid grid-cols-2 gap-y-2.5 gap-x-4">
@@ -767,7 +778,7 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                     key={navItem.target}
                     type="button"
                     onClick={() => onNavigateSection?.(navItem.target)}
-                    className="text-left text-sm font-medium text-[var(--ink)] transition hover:opacity-70 cursor-pointer"
+                    className="text-left text-[13.5px] font-normal tracking-[-0.01em] text-[#EAEAE6] transition hover:text-white hover:opacity-80 cursor-pointer"
                   >
                     {navItem.label}
                   </button>
@@ -776,14 +787,14 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
             </div>
 
             <div>
-              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--mute)] mb-4">
+              <p className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7A7A76] mb-4">
                 {footerBandT.colStatus}
               </p>
-              <ul className="space-y-1.5 text-sm font-medium text-[var(--ink)]">
+              <ul className="space-y-1.5 text-[13.5px] font-normal tracking-[-0.01em] text-[#EAEAE6]">
                 {footerBandT.statusLines.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
-                <li className="font-mono-tech text-xs font-normal text-[var(--mute)]">
+                <li className="pt-0.5 font-mono-tech text-[12px] font-normal tabular-nums text-[#8A8A85]">
                   {headerExtT.localTime}: {footerTimeText}
                 </li>
               </ul>
@@ -791,24 +802,36 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
               <div className="mt-4 flex flex-wrap gap-2">
                 <a
                   href={safeLinkedinHref}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#2A2A2A] bg-transparent px-3.5 py-1.5 text-[12px] font-medium text-[#F4F4F2] transition-colors hover:border-[#F4F4F2]/50 hover:bg-white/[0.06]"
                 >
-                  LinkedIn <ArrowUpRight className="h-3 w-3" />
+                  LinkedIn <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
                 <a
                   href={safeGithubHref}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#2A2A2A] bg-transparent px-3.5 py-1.5 text-[12px] font-medium text-[#F4F4F2] transition-colors hover:border-[#F4F4F2]/50 hover:bg-white/[0.06]"
                 >
-                  GitHub <ArrowUpRight className="h-3 w-3" />
+                  GitHub <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
                 <a
                   href={safeFigmaHref}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#2A2A2A] bg-transparent px-3.5 py-1.5 text-[12px] font-medium text-[#F4F4F2] transition-colors hover:border-[#F4F4F2]/50 hover:bg-white/[0.06]"
                 >
-                  Figma <ArrowUpRight className="h-3 w-3" />
+                  Figma <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://haridatta.substack.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-footer-substack=""
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#2A2A2A] bg-transparent px-3.5 py-1.5 text-[12px] font-medium text-[#F4F4F2] transition-colors hover:border-[#F4F4F2]/50 hover:bg-white/[0.06]"
+                >
+                  Substack <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
             </div>

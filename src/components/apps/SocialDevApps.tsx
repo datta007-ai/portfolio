@@ -93,7 +93,7 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
 
         <a
           href={safeLinkedinHref}
-          rel="noopener noreferrer"
+          target="_blank" rel="noopener noreferrer"
           role="button"
           className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]"
         >
@@ -139,7 +139,7 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
               <a
                 key={cert.titleEn}
                 href={safeLinkedinHref}
-                rel="noopener noreferrer"
+                target="_blank" rel="noopener noreferrer"
                 className="group flex items-center justify-between gap-2 border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 hover:border-[var(--ink)]"
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -159,7 +159,7 @@ export const LinkedInApp: React.FC<AppLangProps> = ({ lang }) => {
             <a
               key={hl.id}
               href={safeLinkedinHref}
-              rel="noopener noreferrer"
+              target="_blank" rel="noopener noreferrer"
               className="group border border-[var(--border)] bg-[var(--surface-card)] p-3.5 hover:border-[var(--ink)] flex flex-col justify-between gap-2"
             >
               <div className="flex items-center justify-between">
@@ -213,7 +213,7 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
 
         <a
           href={safeGithubHref}
-          rel="noopener noreferrer"
+          target="_blank" rel="noopener noreferrer"
           role="button"
           className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]"
         >
@@ -265,7 +265,7 @@ export const GitHubApp: React.FC<AppLangProps> = ({ lang }) => {
 
                   <a
                     href={safeLiveHref}
-                    rel="noopener noreferrer"
+                    target="_blank" rel="noopener noreferrer"
                     role="button"
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3.5 py-2 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--btn-secondary-ink)] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]"
                   >

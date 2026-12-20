@@ -231,6 +231,16 @@ test.describe('Portfolio Edge Security, Visual & Interactive Gates', () => {
     await expect(page.locator('[data-replay-intro-trigger]')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /replay id/i })).toHaveCount(0);
     await expect(page.locator('[data-liquid-scroll-top] button[aria-label="Scroll to top"]')).toBeVisible();
+    const substackFloat = page.locator('[data-liquid-scroll-top] a[data-floating-social="substack"]');
+    await expect(substackFloat).toBeVisible();
+    await expect(substackFloat).toHaveAttribute('href', 'https://haridatta.substack.com/');
+    await expect(substackFloat).toHaveAttribute('target', '_blank');
+    await expect(substackFloat).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(substackFloat).toHaveAttribute('aria-label', 'Substack writing');
+    const footerSubstack = page.locator('footer [data-footer-substack]');
+    await expect(footerSubstack).toHaveAttribute('href', 'https://haridatta.substack.com/');
+    await expect(footerSubstack).toHaveAttribute('target', '_blank');
+    await expect(footerSubstack).toHaveAttribute('rel', 'noopener noreferrer');
     const linkedInFloat = page.locator('[data-liquid-scroll-top] a[data-floating-social="linkedin"]');
     const instagramFloat = page.locator('[data-liquid-scroll-top] a[data-floating-social="instagram"]');
     await expect(linkedInFloat).toBeVisible();

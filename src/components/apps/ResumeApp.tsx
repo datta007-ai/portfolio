@@ -142,7 +142,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ lang }) => {
                   <a
                     key={proj.id}
                     href={safeHref}
-                    rel="noopener noreferrer"
+                    target="_blank" rel="noopener noreferrer"
                     className="group border border-[var(--border)] bg-[var(--surface-subtle)] p-3 hover:border-[var(--ink)] flex flex-col justify-between gap-2"
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -186,7 +186,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ lang }) => {
 
                     <a
                       href={verifyHref}
-                      rel="noopener noreferrer"
+                      target="_blank" rel="noopener noreferrer"
                       className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-card)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
                     >
                       {t.verifyBtn} <ArrowUpRight className="h-3 w-3" />

@@ -111,7 +111,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
               {liveUrl && isAllowlistedHttpsUrl(liveUrl) && (
                 <a
                   href={liveUrl}
-                  rel="noopener noreferrer"
+                  target="_blank" rel="noopener noreferrer"
                   role="button"
                   className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-2.5 py-1 font-mono-tech text-[10px] font-medium text-[var(--btn-secondary-ink)]"
                 >
@@ -247,7 +247,7 @@ const SingleAppWindow: React.FC<SingleWindowProps> = ({
             {liveUrl && isAllowlistedHttpsUrl(liveUrl) && (
               <a
                 href={liveUrl}
-                rel="noopener noreferrer"
+                target="_blank" rel="noopener noreferrer"
                 role="button"
                 className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-3 py-1 font-mono-tech text-[10px] font-medium text-[var(--btn-secondary-ink)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
               >

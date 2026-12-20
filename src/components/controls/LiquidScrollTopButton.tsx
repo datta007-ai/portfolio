@@ -3,6 +3,7 @@ import { ArrowUp } from 'lucide-react';
 import { MetalFx, useMetalBend } from 'metal-fx';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
+const SUBSTACK_URL = 'https://haridatta.substack.com/';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/datta-ayyagari-6823022b7/';
 const INSTAGRAM_URL = 'https://www.instagram.com/datta_ayyagari/';
 
@@ -16,8 +17,8 @@ const CIRCLE_CLASS =
   'relative flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#0D0D0D] text-[#F4F4F2] shadow-[0_12px_28px_rgba(0,0,0,0.34)] transition-transform duration-200 motion-reduce:transition-none hover:scale-[1.04] cursor-pointer';
 
 /**
- * Floating bottom-right horizontal cluster: LinkedIn, Instagram, and scroll-to-top (↑).
- * All three share the identical circular `metal-fx` WebGL liquid-metal treatment
+ * Floating bottom-right horizontal cluster: Substack, LinkedIn, Instagram, and scroll-to-top (↑).
+ * All four share the identical circular `metal-fx` WebGL liquid-metal treatment
  * (`variant="circle"`, `preset="silver"`, `theme="dark"`, `strength={0.75}`),
  * separate `useMetalBend` refs, clean WebGL2 fallback, and reduced-motion pause.
  */
@@ -29,6 +30,7 @@ export const LiquidScrollTopButton: React.FC<LiquidScrollTopButtonProps> = ({
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isMounted, setIsMounted] = useState(false);
 
+  const substackMetalRef = useRef<HTMLDivElement | null>(null);
   const linkedInMetalRef = useRef<HTMLDivElement | null>(null);
   const instagramMetalRef = useRef<HTMLDivElement | null>(null);
   const scrollTopMetalRef = useRef<HTMLDivElement | null>(null);
@@ -37,6 +39,7 @@ export const LiquidScrollTopButton: React.FC<LiquidScrollTopButtonProps> = ({
     setIsMounted(true);
   }, []);
 
+  useMetalBend(substackMetalRef);
   useMetalBend(linkedInMetalRef);
   useMetalBend(instagramMetalRef);
   useMetalBend(scrollTopMetalRef);
@@ -48,6 +51,36 @@ export const LiquidScrollTopButton: React.FC<LiquidScrollTopButtonProps> = ({
       data-liquid-scroll-top=""
       className="no-print fixed bottom-6 right-6 z-40 flex items-center gap-2.5"
     >
+      <MetalFx
+        ref={substackMetalRef}
+        variant="circle"
+        preset="silver"
+        theme="dark"
+        innerShadow
+        strength={0.75}
+        paused={paused}
+        className="rounded-full"
+      >
+        <a
+          href={SUBSTACK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Substack writing"
+          title="Substack"
+          data-floating-social="substack"
+          className={CIRCLE_CLASS}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-[14px] w-[14px]"
+            aria-hidden="true"
+          >
+            <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+          </svg>
+        </a>
+      </MetalFx>
+
       <MetalFx
         ref={linkedInMetalRef}
         variant="circle"

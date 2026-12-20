@@ -78,7 +78,7 @@ export const FigmaLabApp: React.FC<FigmaLabAppProps> = ({ lang, isWindowVisible 
 
         <a
           href={safeFigmaUrl}
-          rel="noopener noreferrer"
+          target="_blank" rel="noopener noreferrer"
           role="button"
           className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--btn-primary-ink)] hover:bg-[var(--ink)] hover:text-[var(--surface)] hover:text-[#FFFFFF]"
         >
