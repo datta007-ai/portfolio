@@ -10,7 +10,6 @@ import { HeroDotCursor } from './hero/HeroDotCursor';
 import { VideoBackground } from './VideoBackground';
 import { PortraitReactionRig } from './PortfolioMotionPolish';
 import { SplitCoordinateHeadline, useMagneticDraft } from './motion/BlueprintMotionPrimitives';
-import { RESUME_URL } from '../config/portfolioPolish';
 
 interface HeroSectionProps {
   lang: LanguageMode;
@@ -370,35 +369,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="mt-3 sm:mt-4 w-[285px] sm:w-[365px] lg:w-[390px]"
           />
 
-          {/* Beth Ellen Placement 01 — Architect's Margin Note (hidden on narrow mobile) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden sm:inline-flex items-center gap-2 mt-4 ml-1 text-[rgba(13,13,13,0.72)] select-none"
-            style={{
-              transform: 'rotate(-3deg)',
-              clipPath: introDismissed ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
-              opacity: introDismissed ? 1 : 0,
-              transition: prefersReducedMotion
-                ? 'none'
-                : 'clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.6s ease 0.25s',
-            }}
-          >
-            <svg
-              viewBox="0 0 36 18"
-              className="h-4 w-8 shrink-0 opacity-45"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-            >
-              <path d="M2 15 C 12 4, 24 4, 33 7" />
-              <path d="M28 3 L34 7 L28 11" />
-            </svg>
-            <span className="font-hand text-[14px] lg:text-[15px]">built from scratch.</span>
-          </div>
+          {/* Option 1 Hero Intro Sentence */}
+          <p className="mt-5 sm:mt-6 max-w-[44ch] text-[14.5px] sm:text-[15px] leading-[1.6] text-[#6E6E6A]">
+            Hello, I&apos;m Datta. I work where engineering, data, and design intersect—turning
+            complex systems into interfaces that feel effortless to use.
+          </p>
 
-          {/* Tactile Magnetic Drafting CTAs ("Hire me ->", "See my work", "Résumé ↓") */}
-          <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
+          {/* Single Primary Magnetic Drafting CTA ("Hire me ->") */}
+          <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3">
             <button
               ref={hireBtnRef}
               type="button"
@@ -417,24 +395,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <ArrowRight className="h-4 w-4" />
               </span>
             </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigateSection('doors')}
-              className="inline-flex h-12 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--btn-secondary-bg)] px-6 text-sm font-medium text-[var(--btn-secondary-ink)] transition hover:border-[var(--ink)] cursor-pointer"
-            >
-              {heroExtT.ctaWork}
-            </button>
-
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-hero-resume=""
-              className="inline-flex h-12 items-center justify-center px-2 text-sm font-medium text-[var(--ink)] underline underline-offset-[5px] decoration-[1px] decoration-[var(--border)] transition hover:decoration-[var(--ink)]"
-            >
-              {heroExtT.ctaResume}
-            </a>
           </div>
         </div>
 

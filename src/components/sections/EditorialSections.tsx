@@ -372,12 +372,13 @@ export const EditorialSections: React.FC<EditorialSectionsProps> = ({
                     : 'inset(0 100% 0 0)',
                 opacity: prefersReducedMotion || quoteInView ? 1 : 0,
                 transition: prefersReducedMotion
-                  ? 'none'
-                  : 'clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease',
+                  ? 'opacity 0.12s ease'
+                  : 'clip-path 0.75s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease',
               }}
             >
-              <blockquote className="font-hand text-[20px] sm:text-[26px] lg:text-[30px] leading-[1.6] text-[rgba(13,13,13,0.85)]">
-                “build things that think clearly and feel effortless.”
+              <blockquote className="font-hand text-[20px] sm:text-[26px] lg:text-[32px] leading-[1.6] text-[rgba(13,13,13,0.86)]">
+                <span className="block">Complexity is easy.</span>
+                <span className="block">Making it feel obvious is the craft.</span>
               </blockquote>
               <figcaption className="font-hand mt-3 text-right text-[15px] sm:text-[18px] text-[rgba(13,13,13,0.62)]">
                 — datta.
