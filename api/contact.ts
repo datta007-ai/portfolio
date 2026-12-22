@@ -8,6 +8,8 @@ const WEB3FORMS_SUBMIT_URL = 'https://api.web3forms.com/submit';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ALLOWED_ORIGINS = new Set([
+  'https://ayyagaridatta.is-a.dev',
+  'https://www.ayyagaridatta.is-a.dev',
   'https://datta-ayyagari.vercel.app',
   'http://localhost:5173',
   'http://localhost:4173',
