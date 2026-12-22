@@ -2,6 +2,8 @@ export const config = {
   runtime: 'edge',
 };
 
+declare const process: { env?: Record<string, string | undefined> } | undefined;
+
 const WEB3FORMS_SUBMIT_URL = 'https://api.web3forms.com/submit';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -114,17 +116,18 @@ export default async function handler(req: Request): Promise<Response> {
   const source = ALLOWED_SOURCES.has(rawSource) ? rawSource : 'Other';
   const purpose = ALLOWED_PURPOSES.has(rawPurpose) ? rawPurpose : 'Collaboration';
 
-  const env =
-    (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+  const env = (typeof process !== 'undefined' ? process?.env : undefined) ?? {};
   const accessKey = (
     env.WEB3FORMS_ACCESS_KEY ||
     env.WEB3FORMS_KEY ||
+    env.NEXT_WEB3FORMS_KEY ||
     env.VITE_WEB3FORMS_KEY ||
     env.NEXT_PUBLIC_WEB3FORMS_KEY ||
     ''
   ).trim();
 
   if (!accessKey) {
+    console.error('[api/contact] Missing Web3Forms key in server environment.');
     return jsonResponse(
       { success: false, message: 'Contact service is not configured yet.' },
       503
@@ -150,13 +153,21 @@ export default async function handler(req: Request): Promise<Response> {
       signal: AbortSignal.timeout(5000),
     });
 
-    const data = (await upstream.json().catch(() => null)) as { success?: boolean } | null;
+    const data = (await upstream.json().catch(() => null)) as {
+      success?: boolean;
+      message?: string;
+    } | null;
     if (!upstream.ok || !data?.success) {
+      console.error('[api/contact] Web3Forms rejected submission:', {
+        status: upstream.status,
+        message: data?.message ?? 'unknown',
+      });
       return jsonResponse({ success: false, message: 'Unable to deliver inquiry right now.' }, 502);
     }
 
     return jsonResponse({ success: true }, 200);
-  } catch {
+  } catch (err) {
+    console.error('[api/contact] Upstream fetch error:', err instanceof Error ? err.message : 'unknown');
     return jsonResponse({ success: false, message: 'Unable to deliver inquiry right now.' }, 502);
   }
 }
