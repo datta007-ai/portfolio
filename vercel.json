@@ -7,7 +7,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|videos/|previews/|projects/|resume\\.pdf|llms\\.txt|favicon|apple-touch-icon|og-card\\.png|og-image\\.png|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!api/|assets/|images/|videos/|previews/|projects/|resume\\.pdf|llms\\.txt|googlee666a1cff760cb23\\.html|favicon|apple-touch-icon|og-card\\.png|og-image\\.png|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],
@@ -86,6 +86,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/googlee666a1cff760cb23.html",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
         }
       ]
     },
