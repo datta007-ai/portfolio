@@ -11,7 +11,7 @@ function resolveSiteUrl(mode: string): string {
   const raw =
     loaded.VITE_SITE_URL ||
     procEnv.VITE_SITE_URL ||
-    (prodHost ? `https://${prodHost}` : previewHost ? `https://${previewHost}` : 'https://datta-ayyagari.vercel.app');
+    (prodHost ? `https://${prodHost}` : previewHost ? `https://${previewHost}` : 'https://ayyagaridatta.is-a.dev');
   return raw.replace(/\/+$/, '');
 }
 
@@ -36,6 +36,7 @@ export default defineConfig(({ mode }) => {
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
               '  <url>',
               `    <loc>${siteUrl}/</loc>`,
+              '    <lastmod>2026-12-23</lastmod>',
               '    <changefreq>monthly</changefreq>',
               '    <priority>1.0</priority>',
               '  </url>',
